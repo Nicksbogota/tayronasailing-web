@@ -1,22 +1,22 @@
 ---
-// Página de un tour, en cualquier idioma. Las rutas están en src/pages/tours/[slug].astro (español)
-// y src/pages/[lang]/tours/[slug].astro (inglés, francés, alemán).
+// Página de una experiencia, en cualquier idioma. Mismo orden y formato que la vista de viajero de Travesía
+// (public/admin/index.html → expPage/cbBlocks), con los colores de Tayrona Sailing. Todo sale del catálogo de Travesía.
+// Rutas: src/pages/tours/[slug].astro (español) y src/pages/[lang]/tours/[slug].astro (inglés, francés, alemán).
 import Layout from '../layouts/Layout.astro';
 import Photo from '../components/Photo.astro';
 import TourCard from '../components/TourCard.astro';
-import Scene from '../components/Scene.astro';
 import ReservaBox from '../components/ReservaBox.astro';
 import Reviews from '../components/Reviews.astro';
 import { siteFor } from '../data/site.js';
 import { CONFIG, travesiaOrigin } from '../data/booking.js';
-import { href } from '../i18n/ui.js';
+import { google } from '../data/reviews.js';
+import { href, LOCALE } from '../i18n/ui.js';
 const { lang = 'es', slug } = Astro.props;
-const { tours, fleet, company, cop, rules, T } = siteFor(lang);
-const U = T.tour;
+const { tours, fleet, company, cop, T } = siteFor(lang);
+const U = T.tour, E = T.exp;
 const h = (p) => href(lang, p);
 const t = tours.find((x) => x.slug === slug);
 const others = tours.filter((x) => x.slug !== t.slug).slice(0, 3);
-const showBoats = t.slug !== 'lanchas-yates-privados';
 const P = CONFIG.products;
 const boatSlug = Object.fromEntries(fleet.map((b) => [b.id, b.slug]));
 const price = (n) => (n > 0 ? cop(n) : T.na);
@@ -24,52 +24,98 @@ const opts = t.optionsInfo || null;
 const first = opts ? opts[t.box?.option || 'shared'] || Object.values(opts)[0] : null;
 const photos = first ? first.photos : t.img ? [{ url: t.img, alt: t.imgAlt || t.name }, ...(t.gallery || [])] : [];
 const optJson = opts ? JSON.stringify(opts).replace(/</g, '\\u003c') : null;
-const words = { upTo: T.upTo('§'), photo: U.photo };
+const words = { photo: U.photo };
+const lines = (s) => String(s || '').split('\n').map((x) => x.trim()).filter(Boolean);
+const rating = google?.rating ? E.rating(google.rating.toLocaleString(LOCALE[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 }), google.count.toLocaleString(LOCALE[lang]), company.brand) : null;
+// Mapa: con coordenadas abre el punto exacto; si no, busca por nombre y dirección.
+const loc = t.meetLoc;
+const q = loc ? (loc.lat != null && loc.lng != null ? `${loc.lat},${loc.lng}` : [loc.name, loc.address].filter(Boolean).join(', ')) : null;
+const before = [[E.req, t.requirements], [E.restr, t.restrictions], [E.notes, (t.notices || []).join('\n')]].filter((x) => x[1]);
+const meetNote = t.meeting || (t.local ? null : company.meeting);
 ---
 <Layout title={`${t.seoTitle || t.name} | Tayrona Sailing`} description={U.meta(t.lead, cop(t.from), t.unit)} lang={lang}>
-  <section class="band" style="padding-bottom:0">
-    <div class="wrap">
-      <p class="small"><a href={h('/tours/')}>{T.nav.tours}</a> / {t.name}</p>
-      <span class={t.kindKey === 'private' ? 'tag priv' : 'tag'}>{t.kind}</span>
-      <h1 style="margin-top:10px">{t.name}</h1>
-      <p class="soft" style="font-size:19px" data-o="summary">{first?.summary || t.lead}</p>
-    </div>
-  </section>
-  <section class="band">
-    <div class="wrap split tourgrid">
-      <div>
-        <div class="optphotos" id="fotos">
-          {photos.length ? <img class="photo" data-o="main" src={photos[0].url} alt={photos[0].alt || t.name} /> : <Photo label={t.name} lang={lang} />}
-          <div class="thumbs" data-o="thumbs">{photos.length > 1 && photos.map((ph, i) => <button type="button" class={i ? '' : 'on'} data-i={i} aria-label={`${U.photo} ${i + 1}`}><img src={ph.url} alt="" loading="lazy" /></button>)}</div>
+  <section class="band exp-band">
+    <div class="wrap exp">
+      <div class="exp-main">
+        <p class="small exp-back"><a href={h('/tours/')}>{E.all}</a></p>
+
+        <div class="exp-photo" id="fotos">
+          {photos.length ? <img data-o="main" src={photos[0].url} alt={photos[0].alt || t.name} /> : <Photo label={t.name} lang={lang} />}
+          {t.badges?.length > 0 && <div class="exp-tags">{t.badges.map((b) => <span>{b}</span>)}</div>}
         </div>
-        <div class="trust" style="margin:28px 0">
-          <div><b>{U.boat}</b><span data-o="boat">{first?.boat || t.boatLabel}</span></div>
-          <div><b>{U.capacity}</b><span data-o="cap">{T.upTo(first?.capacity ?? t.pax)}</span></div>
-          <div><b>{U.schedule}</b>{t.duration}</div>
-          <div><b>{U.departure}</b>{U.marina}</div>
+        <div class="thumbs" data-o="thumbs">{photos.length > 1 && photos.map((ph, i) => <button type="button" class={i ? '' : 'on'} data-i={i} aria-label={`${U.photo} ${i + 1}`}><img src={ph.url} alt="" loading="lazy" /></button>)}</div>
+
+        <div class="exp-head">
+          {t.eyebrow && <span class="eyebrow">{t.eyebrow}</span>}
+          <h1>{t.name}</h1>
+          <p class="exp-sub" data-o="summary">{first?.summary || t.lead}</p>
+          {rating && <a class="exp-rating" href="#opiniones">{rating}</a>}
         </div>
 
-        {t.highlight && <p class="tbcnote" style="font-size:16px">{t.highlight}</p>}
-        {(first?.description || t.description || opts) && <p style="font-size:18px" data-o="desc" hidden={!(first?.description || t.description)}>{first?.description || t.description}</p>}
-        {t.highlights?.length > 0 && <ul class="checks" style="margin-bottom:28px">{t.highlights.map((x) => <li><b>{x}</b></li>)}</ul>}
+        {t.facts?.length > 0 && <div class="xfacts">{t.facts.map(([k, label, v]) => <div class="xfact"><span>{label}</span><b data-o={k}>{v}</b></div>)}</div>}
+
+        {(first?.description || t.description || opts) && <p class="exp-desc" data-o="desc" hidden={!(first?.description || t.description)}>{first?.description || t.description}</p>}
+        {t.highlight && <div class="exp-note"><b>{E.highlight}</b><span>{t.highlight}</span></div>}
+
+        {t.highlights?.length > 0 && <div class="exp-sec"><h2>{E.special}</h2>{t.highlights.map((x) => <p>{x}</p>)}</div>}
+
+        {t.schedule?.length > 0 && <div class="exp-sec"><h2>{E.itinerary}</h2><ol class="tl">{t.schedule.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol></div>}
+
+        {(t.includes?.length > 0 || t.excludes?.length > 0) && (
+          <div class="exp-cols">
+            {t.includes?.length > 0 && <div class="exp-sec"><h2>{E.includes}</h2><ul class="list">{t.includes.map((i) => <li>{i}</li>)}</ul></div>}
+            {t.excludes?.length > 0 && <div class="exp-sec"><h2>{E.excludes}</h2><ul class="list">{t.excludes.map((i) => <li>{i}</li>)}</ul></div>}
+          </div>
+        )}
+
+        {t.bring?.length > 0 && <div class="exp-sec"><h2>{E.bring}</h2><ul class="list">{t.bring.map((i) => <li>{i}</li>)}</ul></div>}
+
+        {t.addons?.length > 0 && <div class="exp-sec"><h2>{E.addons}</h2><div class="chips">{t.addons.map(([n, v]) => <span class="chip">{n} · {cop(v)}</span>)}</div></div>}
+
+        {(loc || meetNote || t.checkin) && (
+          <div class="exp-sec">
+            <h2>{E.meeting}</h2>
+            {loc ? (
+              <div class="mapc">
+                <a class="mapv" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`} target="_blank" rel="noopener">
+                  <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" class="m-bg"/><path class="m-sea" d="M0 104 C60 92 92 120 150 112 S250 84 300 98 S370 128 400 116 L400 150 L0 150Z"/><g class="m-road" stroke-width="6"><path d="M-10 40 L410 58"/><path d="M120 -10 L150 104"/><path d="M262 -10 L238 96"/></g><g class="m-road" stroke-width="3"><path d="M-10 78 L410 70"/><path d="M60 -10 L72 100"/><path d="M330 -10 L344 100"/><path d="M190 0 L196 106"/></g></svg>
+                  <span class="mpin"><svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43C17 43 33 27 33 16.5A16 16 0 0 0 1 16.5C1 27 17 43 17 43Z" fill="#d64541" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16.5" r="6" fill="#fff"/></svg></span>
+                  <span class="mtag">{E.meetTag}</span><span class="mopen">{E.openMaps}</span>
+                </a>
+                <div class="mapi">
+                  <div><b>{loc.name}</b>{loc.address && <span class="small soft">{loc.address}</span>}{meetNote && <span class="small">{meetNote}</span>}</div>
+                  <a class="btn ghost sm" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`} target="_blank" rel="noopener">{E.directions}</a>
+                </div>
+              </div>
+            ) : meetNote && <p>{meetNote}</p>}
+            {lines(t.checkin).map((x) => <p>{x}</p>)}
+            {loc && !t.endLoc && <p class="small soft">{E.sameEnd}</p>}
+          </div>
+        )}
+
+        {before.length > 0 && <div class="exp-sec"><h2>{E.before}</h2>{before.map(([k, v]) => <div class="exp-before"><b>{k}</b>{lines(v).map((x) => <p>{x}</p>)}</div>)}</div>}
+
+        {t.faqs?.length > 0 && <div class="exp-sec"><h2>{E.faq}</h2><div>{t.faqs.map(([q2, a]) => <details class="faq"><summary>{q2}</summary><p>{a}</p></details>)}</div></div>}
+
+        {(t.cancellation || t.box) && <div class="exp-sec"><h2>{E.cancel}</h2><p>{t.cancellation || U.cancel(company.cancelHours)} <a href={h('/preguntas/#politicas')}>{U.seePolicies}</a></p></div>}
 
         {t.seasonTable && (
-          <>
-            <h2>{U.prices}</h2>
+          <div class="exp-sec">
+            <h2>{E.seasons}</h2>
             <div class="scroll"><table class="matrix seasons">
               <thead><tr><th></th>{t.seasonTable.seasons.map((x) => <th>{x.name}</th>)}</tr></thead>
               <tbody>{t.seasonTable.rows.map(([l, ...v]) => <tr><td>{l}</td>{v.map((x) => <td class="n">{x ? cop(x) : T.free}</td>)}</tr>)}
                 <tr><td>{T.row.infant}</td>{t.seasonTable.seasons.map(() => <td class="n">{T.free}</td>)}</tr></tbody>
             </table></div>
-            <p class="small soft" style="margin-top:8px">{U.pricesNote}</p>
+            <p class="small soft">{U.pricesNote}</p>
             {t.seasonTable.seasons.filter((x) => x.dates).map((x) => <p class="small soft" style="margin:4px 0"><b>{x.name}:</b> {x.dates.join(' · ')}.</p>)}
             {t.seasonTable.seasons.filter((x) => x.default).map((x) => <p class="small soft" style="margin:4px 0"><b>{x.name}:</b> {U.rest}</p>)}
             {t.examplePrices && <p class="tbcnote">{U.examplePriv}</p>}
-          </>
+          </div>
         )}
 
         {t.privateTable && (
-          <>
+          <div class="exp-sec">
             <h2>{U.byBoat}</h2>
             <div class="scroll"><table class="matrix">
               <thead><tr><th>{U.sailboat}</th><th>{U.day}</th><th>{U.sunset}</th></tr></thead>
@@ -77,43 +123,17 @@ const words = { upTo: T.upTo('§'), photo: U.photo };
                 <tr><td><a href={h(`/flota/${boatSlug[k]}/`)}>{b.name}</a>, {T.upTo(b.cap)}</td><td class="n">{price(P.pasadia?.privates[k])}</td><td class="n">{price(P.sunset?.privates[k])}</td></tr>
               ))}</tbody>
             </table></div>
-            <p class="small soft" style="margin-top:8px">{U.boatNote}</p>
+            <p class="small soft">{U.boatNote}</p>
             {t.examplePrices && <p class="tbcnote">{U.example}</p>}
-          </>
-        )}
-
-        <h2 style="margin-top:36px">{U.how}</h2>
-        <ol class="sched">{t.schedule.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol>
-        {t.slug === 'pasadia-velero-bahia-concha' && <div class="mapbox"><Scene lang={lang} /></div>}
-
-        <h2 style="margin-top:36px">{U.includes}</h2>
-        <ul class="checks">{t.includes.map((i) => <li>{i}</li>)}</ul>
-        {t.excludes?.length > 0 && <><h3>{U.excludes}</h3><ul>{t.excludes.map((i) => <li>{i}</li>)}</ul></>}
-        {t.bring?.length > 0 && <><h2 style="margin-top:36px">{U.bring}</h2><ul>{t.bring.map((i) => <li>{i}</li>)}</ul></>}
-
-        <h2 style="margin-top:36px">{U.meeting}</h2>
-        <p>{t.meeting || company.meeting}</p>
-
-        {t.notices?.length > 0 && <><h2 style="margin-top:36px">{U.important}</h2>{t.notices.map((n) => <p>{n}</p>)}</>}
-
-        {t.faqs?.length > 0 && <><h2 style="margin-top:36px">{U.faq}</h2>{t.faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</>}
-
-        <h2 style="margin-top:36px">{U.before}</h2>
-        <ul>{rules.map((r) => <li>{r}</li>)}</ul>
-
-        {showBoats && (
-          <>
-            <h2 style="margin-top:36px">{U.boats}</h2>
-            <div class="trust">{fleet.map((b) => <div><b><a href={h(`/flota/${b.slug}/`)}>{b.name}</a></b><span class="soft">{U.boatLine(b.model, b.year, b.pax)}</span></div>)}</div>
-          </>
+          </div>
         )}
       </div>
+
       <aside class="booking" id="reservar">
         {t.box ? (
           <>
             {opts && <p class="viewing" data-o="viewing"><a href="#fotos">{U.viewing}: <b data-o="vname">{first.boat}</b> · {U.seePhotos}</a></p>}
             <ReservaBox product={t.box.product} option={t.box.option} tabs={t.box.tabs} lang={lang} />
-            <p class="small soft" style="margin:10px 4px 0">{U.cancel(company.cancelHours)} <a href={h('/preguntas/#politicas')}>{U.seePolicies}</a></p>
           </>
         ) : (
           <>
@@ -125,7 +145,7 @@ const words = { upTo: T.upTo('§'), photo: U.photo };
       </aside>
     </div>
   </section>
-  <Reviews title={U.reviews} max={3} lang={lang} />
+  <div id="opiniones"><Reviews title={U.reviews} max={3} lang={lang} /></div>
   <section class="band panel">
     <div class="wrap"><h2>{U.others}</h2><div class="grid" style="margin-top:24px">{others.map((o) => <TourCard t={o} lang={lang} />)}</div></div>
   </section>
@@ -139,6 +159,7 @@ const words = { upTo: T.upTo('§'), photo: U.photo };
           const frame = document.querySelector('#reservar .reserva iframe');
           let current = null;
           const showPhoto = (ph) => { const m = $('main'); if (m && ph) { m.src = ph.url; m.alt = ph.alt || ''; } };
+          const setText = (k, v) => { const el = $(k); if (el && v) el.textContent = v; };
           function apply(id) {
             const o = data[id]; if (!o || id === current) return; current = id;
             const ph = o.photos || [];
@@ -148,9 +169,9 @@ const words = { upTo: T.upTo('§'), photo: U.photo };
               th.replaceChildren(...(ph.length > 1 ? ph.map((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.className = i ? '' : 'on'; b.setAttribute('aria-label', words.photo + ' ' + (i + 1)); const im = document.createElement('img'); im.src = p.url; im.alt = ''; im.loading = 'lazy'; b.append(im); return b; }) : []));
               th._photos = ph;
             }
-            if ($('boat')) $('boat').textContent = o.boat || '';
-            if ($('cap')) $('cap').textContent = o.capacity ? words.upTo.replace('§', o.capacity) : '';
-            if ($('summary') && o.summary) $('summary').textContent = o.summary;
+            // Duración, grupo y horarios cambian con la opción (cada barco puede tener su horario en Travesía)
+            setText('dur', o.dur); setText('group', o.group); setText('times', o.times);
+            setText('summary', o.summary);
             const d = $('desc'); if (d) { d.textContent = o.description || ''; d.hidden = !o.description; }
             if ($('vname')) $('vname').textContent = id === 'shared' ? (o.label || o.boat) : o.boat;
           }
@@ -160,6 +181,7 @@ const words = { upTo: T.upTo('§'), photo: U.photo };
             const th = b.parentElement; showPhoto((th._photos || [])[+b.dataset.i]);
             th.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
           });
+          let pending = null;
           // Aviso del widget de Travesía (y de la caja de prueba en la vista previa)
           window.addEventListener('message', (ev) => {
             const m = ev.data; if (!m || m.type !== 'travesia:option') return;
@@ -169,7 +191,6 @@ const words = { upTo: T.upTo('§'), photo: U.photo };
             apply(m.option);
           });
           // Enlace directo: ?opcion=dragon
-          let pending = null;
           const want = new URLSearchParams(location.search).get('opcion');
           if (want && data[want]) {
             apply(want); pending = want;

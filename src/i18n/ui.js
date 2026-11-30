@@ -42,9 +42,26 @@ export const hours = (min, lang) => {
   return (lang === 'en' ? String(n) : String(n).replace('.', ',')) + ' h';
 };
 // En español "$256.000" (así lo leen los colombianos); en otros idiomas "COP 256,000" para que no se confunda con dólares.
+// Duración al estilo del modo viajero: "2 h 30 min".
+export const dur = (min, lang) => {
+  if (!min) return '';
+  const h = Math.floor(min / 60), m = min % 60;
+  return lang === 'de' ? [h && `${h} Std.`, m && `${m} Min.`].filter(Boolean).join(' ') : [h && `${h} h`, m && `${m} min`].filter(Boolean).join(' ');
+};
 export const money = (n, lang) => (lang === 'es' ? '$' : 'COP ') + Number(n).toLocaleString(LOCALE[lang]);
 
 const es = {
+  exp: {
+    badges: (h) => [h ? 'Cancelación gratis' : null, 'Confirmación inmediata'],
+    duration: 'Duración', group: 'Grupo', times: 'Horarios', langs: 'Idiomas',
+    sharedOrPrivate: 'Compartido o privado', privateOn: (b, n) => `Privado en ${b}, hasta ${n}`, privateUpTo: (n) => `Privado, hasta ${n}`,
+    langNames: { es: 'Español', en: 'Inglés', fr: 'Francés', de: 'Alemán', pt: 'Portugués', it: 'Italiano' },
+    rating: (r, n, b) => `★ ${r} · ${n} opiniones · ${b}`,
+    highlight: 'Destacado', special: 'Lo que la hace especial', itinerary: 'Itinerario', includes: 'Incluye', excludes: 'No incluye', bring: 'Qué llevar',
+    addons: 'Adicionales que puedes agregar', meeting: 'Punto de encuentro y check-in', meetTag: 'Punto de encuentro', openMaps: 'Abrir en Google Maps ↗',
+    directions: 'Cómo llegar', sameEnd: 'Termina en el mismo punto de partida.', before: 'Antes de reservar', req: 'Requisitos', restr: 'Restricciones',
+    notes: 'Ten en cuenta', faq: 'Preguntas frecuentes', cancel: 'Cancelación', seasons: 'Precios por temporada', all: '← Todas las experiencias',
+  },
   nav: { tours: 'Tours', fleet: 'Flota', about: 'Nosotros', blog: 'Blog', faq: 'Preguntas', main: 'Principal', book: 'Reservar', language: 'Idioma' },
   theme: 'Cambiar a modo claro u oscuro',
   foot: { tagline: 'Paseos en velero por la bahía de Santa Marta y el Parque Nacional Natural Tayrona.', contact: 'Contacto', explore: 'Explora', policies: 'Políticas de reserva' },
@@ -142,6 +159,17 @@ const es = {
 };
 
 const en = {
+  exp: {
+    badges: (h) => [h ? 'Free cancellation' : null, 'Instant confirmation'],
+    duration: 'Duration', group: 'Group', times: 'Times', langs: 'Languages',
+    sharedOrPrivate: 'Shared or private', privateOn: (b, n) => `Private on ${b}, up to ${n}`, privateUpTo: (n) => `Private, up to ${n}`,
+    langNames: { es: 'Spanish', en: 'English', fr: 'French', de: 'German', pt: 'Portuguese', it: 'Italian' },
+    rating: (r, n, b) => `★ ${r} · ${n} reviews · ${b}`,
+    highlight: 'Highlight', special: 'What makes it special', itinerary: 'Itinerary', includes: 'Included', excludes: 'Not included', bring: 'What to bring',
+    addons: 'Add-ons you can include', meeting: 'Meeting point and check-in', meetTag: 'Meeting point', openMaps: 'Open in Google Maps ↗',
+    directions: 'Get directions', sameEnd: 'Ends back at the meeting point.', before: 'Before you book', req: 'Requirements', restr: 'Restrictions',
+    notes: 'Good to know', faq: 'Frequently asked questions', cancel: 'Cancellation', seasons: 'Prices by season', all: '← All experiences',
+  },
   nav: { tours: 'Tours', fleet: 'Fleet', about: 'About us', blog: 'Blog', faq: 'FAQ', main: 'Main', book: 'Book now', language: 'Language' },
   theme: 'Switch light or dark mode',
   foot: { tagline: 'Sailing trips around Santa Marta bay and Tayrona National Park.', contact: 'Contact', explore: 'Explore', policies: 'Booking policy' },
@@ -239,6 +267,17 @@ const en = {
 };
 
 const fr = {
+  exp: {
+    badges: (h) => [h ? 'Annulation gratuite' : null, 'Confirmation immédiate'],
+    duration: 'Durée', group: 'Groupe', times: 'Horaires', langs: 'Langues',
+    sharedOrPrivate: 'Partagé ou privé', privateOn: (b, n) => `Privé sur ${b}, jusqu’à ${n}`, privateUpTo: (n) => `Privé, jusqu’à ${n}`,
+    langNames: { es: 'Espagnol', en: 'Anglais', fr: 'Français', de: 'Allemand', pt: 'Portugais', it: 'Italien' },
+    rating: (r, n, b) => `★ ${r} · ${n} avis · ${b}`,
+    highlight: 'À la une', special: 'Ce qui la rend unique', itinerary: 'Programme', includes: 'Inclus', excludes: 'Non inclus', bring: 'À emporter',
+    addons: 'Suppléments à ajouter', meeting: 'Point de rendez-vous et accueil', meetTag: 'Point de rendez-vous', openMaps: 'Ouvrir dans Google Maps ↗',
+    directions: 'Itinéraire', sameEnd: 'Retour au point de départ.', before: 'Avant de réserver', req: 'Conditions', restr: 'Restrictions',
+    notes: 'À savoir', faq: 'Questions fréquentes', cancel: 'Annulation', seasons: 'Tarifs par saison', all: '← Toutes les expériences',
+  },
   nav: { tours: 'Excursions', fleet: 'Flotte', about: 'Qui sommes-nous', blog: 'Blog', faq: 'FAQ', main: 'Principal', book: 'Réserver', language: 'Langue' },
   theme: 'Passer en mode clair ou sombre',
   foot: { tagline: 'Sorties en voilier dans la baie de Santa Marta et le parc national Tayrona.', contact: 'Contact', explore: 'Découvrir', policies: 'Conditions de réservation' },
@@ -336,6 +375,17 @@ const fr = {
 };
 
 const de = {
+  exp: {
+    badges: (h) => [h ? 'Kostenlose Stornierung' : null, 'Sofortige Bestätigung'],
+    duration: 'Dauer', group: 'Gruppe', times: 'Zeiten', langs: 'Sprachen',
+    sharedOrPrivate: 'Geteilt oder privat', privateOn: (b, n) => `Privat auf der ${b}, bis zu ${n}`, privateUpTo: (n) => `Privat, bis zu ${n}`,
+    langNames: { es: 'Spanisch', en: 'Englisch', fr: 'Französisch', de: 'Deutsch', pt: 'Portugiesisch', it: 'Italienisch' },
+    rating: (r, n, b) => `★ ${r} · ${n} Bewertungen · ${b}`,
+    highlight: 'Highlight', special: 'Das macht sie besonders', itinerary: 'Ablauf', includes: 'Inklusive', excludes: 'Nicht inklusive', bring: 'Mitbringen',
+    addons: 'Zusätzlich buchbar', meeting: 'Treffpunkt und Check-in', meetTag: 'Treffpunkt', openMaps: 'In Google Maps öffnen ↗',
+    directions: 'Route', sameEnd: 'Endet am Treffpunkt.', before: 'Vor der Buchung', req: 'Voraussetzungen', restr: 'Einschränkungen',
+    notes: 'Gut zu wissen', faq: 'Häufige Fragen', cancel: 'Stornierung', seasons: 'Preise nach Saison', all: '← Alle Erlebnisse',
+  },
   nav: { tours: 'Touren', fleet: 'Flotte', about: 'Über uns', blog: 'Blog', faq: 'FAQ', main: 'Hauptmenü', book: 'Buchen', language: 'Sprache' },
   theme: 'Hellen oder dunklen Modus wählen',
   foot: { tagline: 'Segeltörns in der Bucht von Santa Marta und im Tayrona-Nationalpark.', contact: 'Kontakt', explore: 'Entdecken', policies: 'Buchungsbedingungen' },

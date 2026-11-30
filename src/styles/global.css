@@ -2,10 +2,11 @@
 VOICE: un capitán que te invita a su barco: directo, cálido, sin lujo impostado.
 IDEA: la carta náutica — rumbo trazado, puntos de paso, profundidades del Caribe.
 PICTURE: escena de la costa del Tayrona con la Sierra detrás y el rumbo punteado de la marina a Bahía Concha.
-COLOUR and TYPE: mar profundo #0b3a52 dominante, turquesa #2aa6b4, arena #f1e4cc, amarillo bandera #f5c242; Red Hat Display + Red Hat Text.
+COLOUR and TYPE: mar profundo #0b3a52 dominante, turquesa #2aa6b4, arena #f1e4cc, amarillo bandera #f5c242; Bricolage Grotesque (títulos) + Figtree (texto), las mismas de Travesía; antes Red Hat Display + Red Hat Text.
 LAYOUT: bandas de color a todo el ancho; títulos a la izquierda; tarjetas de tour como fichas de bitácora.
 */
 :root{
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;--body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:light dark;
   --sea:#0b3a52;--sea2:#0e4d6b;--turq:#01a2ac;--sand:#f1e4cc;--flag:#fecb4b;
   --bg:#ffffff;--ink:#10283a;--soft:#4c6372;--panel:#eef6f7;--line:#d4e3e7;
@@ -16,8 +17,8 @@ LAYOUT: bandas de color a todo el ancho; títulos a la izquierda; tarjetas de to
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#07202d;--ink:#e9f2f5;--soft:#a9c0ca;--panel:#0c2e40;--line:#1d4559;--tbc:#4a3c0d;--tbcInk:#ffe08a;--sandbg:#1a2f38;--tagInk:var(--turq);color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Red Hat Display',system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(34px,5.4vw,58px);font-weight:700}
 h2{font-size:clamp(28px,3.6vw,42px);font-weight:750}
 h3{font-size:21px;font-weight:700;}
@@ -44,7 +45,7 @@ img{max-width:100%;display:block}
 /* cabecera */
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sea) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:19px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:19px}
 .logo img{width:44px;height:44px}
 .nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;align-items:center}
 .nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 0;opacity:.92}
@@ -85,7 +86,7 @@ img{max-width:100%;display:block}
 .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft)}
 .card .price{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.card .price b{font-size:20px;white-space:nowrap;font-family:'Red Hat Display',system-ui,sans-serif}
+.card .price b{font-size:20px;white-space:nowrap;font-family:var(--display)}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--panel);color:var(--tagInk)}
 :root[data-theme=dark] .tag{color:var(--turq)}
 .tag.priv{background:var(--flag);color:#1d1600}
@@ -122,7 +123,7 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
 /* confianza */
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
 .trust div{border-top:3px solid var(--flag);padding-top:12px}
-.trust b{display:block;font-family:'Red Hat Display',system-ui,sans-serif;font-size:19px;margin-bottom:4px}
+.trust b{display:block;font-family:var(--display);font-size:19px;margin-bottom:4px}
 
 /* preguntas */
 details{border-bottom:1px solid var(--line);padding:14px 0}
@@ -133,7 +134,7 @@ details p{margin:10px 0 0}
 
 /* reservar fijo en tour */
 .booking{position:sticky;top:90px;border:1.5px solid var(--line);border-radius:16px;padding:22px;background:var(--bg)}
-.booking .big{font-family:'Red Hat Display',system-ui,sans-serif;font-size:30px;font-weight:800}
+.booking .big{font-family:var(--display);font-size:30px;font-weight:800}
 
 /* blog */
 .post{max-width:720px}
@@ -160,7 +161,7 @@ details p{margin:10px 0 0}
 .sched{list-style:none;margin:0;padding:0;border-left:3px dashed var(--turq);margin-left:9px}
 .sched li{position:relative;padding:0 0 18px 24px;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 16px}
 .sched li::before{content:"";position:absolute;left:-11px;top:.3em;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--turq)}
-.sched b{font-family:'Red Hat Display',system-ui,sans-serif;white-space:nowrap}
+.sched b{font-family:var(--display);white-space:nowrap}
 @media(max-width:600px){.sched li{grid-template-columns:1fr}}
 .boats{display:flex;flex-wrap:wrap;gap:8px}
 
@@ -192,7 +193,7 @@ img.photo.tall{aspect-ratio:4/5}
 .bookstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-34px;position:relative}
 .bookstrip a{display:flex;flex-direction:column;gap:2px;background:var(--bg);color:var(--ink);text-decoration:none;border-radius:16px;padding:16px 18px;box-shadow:0 18px 40px -20px #0008;border:1.5px solid var(--line)}
 .bookstrip a:hover{border-color:var(--turq)}
-.bookstrip b{font-family:'Red Hat Display',system-ui,sans-serif;font-size:18px}
+.bookstrip b{font-family:var(--display);font-size:18px}
 .bookstrip span{font-size:14px;color:var(--soft)}
 @media(max-width:760px){.bookstrip{grid-template-columns:1fr}}
 
@@ -200,7 +201,7 @@ img.photo.tall{aspect-ratio:4/5}
 .rev-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;margin-bottom:24px}
 .rev-head h2{margin-bottom:8px}
 .rev-score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0}
-.rev-score b{font-family:'Red Hat Display',system-ui,sans-serif;font-size:40px;line-height:1}
+.rev-score b{font-family:var(--display);font-size:40px;line-height:1}
 .rev-stars{color:#f2a900;letter-spacing:2px;font-size:18px}
 .rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
 .rev{margin:0;border:1.5px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
@@ -213,7 +214,7 @@ img.photo.tall{aspect-ratio:4/5}
 /* banner de Instagram */
 .ig{background:var(--turq);color:#fff}
 .ig-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px;align-items:center;padding-top:40px;padding-bottom:40px}
-.ig-handle{display:flex;align-items:center;gap:10px;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:700;font-size:clamp(26px,3vw,34px);margin:0 0 8px}
+.ig-handle{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,34px);margin:0 0 8px}
 .ig-handle svg{width:34px;height:34px;flex:none}
 .ig-text p{color:#eafcfd}
 .ig-photos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
@@ -233,3 +234,64 @@ img.photo.tall{aspect-ratio:4/5}
 .viewing{display:none;margin:0 0 8px;padding:10px 14px;border-radius:12px;background:var(--panel);font-size:15px}
 .viewing a{text-decoration:none}
 @media(max-width:820px){.viewing{display:block;position:sticky;top:76px;z-index:5}}
+
+/* Ficha de experiencia: mismo formato que el modo viajero de Travesía, con los colores de Tayrona */
+.exp-band{padding-top:20px}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:40px;align-items:start}
+@media(max-width:820px){.exp{grid-template-columns:1fr}}
+.exp-main{display:flex;flex-direction:column;gap:22px;min-width:0}
+.exp-main p{margin:0;max-width:65ch}
+.exp-back{margin:0}
+.exp-back a{text-decoration:none;font-weight:600;color:var(--sea2)}
+:root[data-theme=dark] .exp-back a{color:var(--turq)}
+.exp-photo{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/8;background:var(--panel)}
+.exp-photo>img,.exp-photo>.photo{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+.exp-tags{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
+.exp-tags span{background:rgba(255,255,255,.94);color:var(--sea);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.exp-main .thumbs{margin-top:-10px}
+.exp-main .thumbs button{width:120px;height:90px}
+@media(max-width:600px){.exp-main .thumbs button{width:88px;height:66px}.exp-photo{aspect-ratio:4/3}}
+.exp-head{display:flex;flex-direction:column;gap:8px}
+.exp-head h1{font-size:clamp(30px,4.2vw,44px);margin:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.exp-sub{font-size:19px}
+.exp-rating{color:var(--soft);text-decoration:none;font-size:15px}
+.exp-rating:hover{color:var(--ink)}
+.xfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.xfact{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;background:var(--panel)}
+.xfact span{font-size:13px;color:var(--soft)}
+.xfact b{font-size:16px;line-height:1.35}
+.exp-desc{font-size:18px}
+.exp-note{display:grid;gap:4px;border-radius:12px;padding:12px 16px;background:color-mix(in srgb,var(--flag) 22%,var(--bg));border:1px solid color-mix(in srgb,var(--flag) 55%,var(--bg))}
+.exp-note b{font-size:13px;color:var(--sea)}
+:root[data-theme=dark] .exp-note b{color:var(--flag)}
+.exp-sec{display:flex;flex-direction:column;gap:10px}
+.exp-sec h2{font-size:21px;font-weight:700;margin:0}
+.exp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}
+.list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.tl{list-style:none;margin:0;padding:0;display:grid}
+.tl li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:14px}
+.tl li b{color:var(--sea2);padding-top:8px;font-family:var(--display);white-space:nowrap;font-size:15px}
+:root[data-theme=dark] .tl li b{color:var(--turq)}
+.tl li span{border-left:2px solid var(--line);padding:8px 0 8px 16px;position:relative}
+.tl li span::before{content:"";position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--turq)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
+.mapc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.mapv{position:relative;display:block;height:150px;color:var(--ink);text-decoration:none}
+.mapv>svg{position:absolute;inset:0;width:100%;height:100%}
+.m-bg{fill:var(--panel)}.m-sea{fill:color-mix(in srgb,var(--turq) 28%,var(--panel))}.m-road{fill:none;stroke:var(--bg);stroke-linecap:round}
+.mpin{position:absolute;left:50%;top:50%;transform:translate(-50%,-92%);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.mtag,.mopen{position:absolute;background:var(--bg);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600}
+.mtag{left:10px;top:10px}.mopen{right:10px;bottom:10px}
+.mapv:hover .mopen,.mapv:focus-visible .mopen{background:var(--sea);color:#fff}
+.mapi{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 14px}
+.mapi>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mapi .small{display:block}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px;flex:none}
+.exp-before{display:flex;flex-direction:column;gap:4px}
+.exp-before b{font-size:14px}
+details.faq{border-bottom:1px solid var(--line);padding:8px 0}
+details.faq summary{font-size:16px;font-weight:600;min-height:40px;align-items:center}
+details.faq p{color:var(--soft);margin-top:6px}
+.exp .booking{top:84px}

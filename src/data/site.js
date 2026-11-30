@@ -2,7 +2,7 @@
 // Aquí solo se adapta al formato que usan las páginas, en el idioma pedido. No escribir precios ni textos de tours aquí.
 // Los textos fijos (títulos, botones, etiquetas) están en src/i18n/ui.js.
 import { catalog, tx, priceOf, resource, seasonsFor, safeSlug } from './catalog.js';
-import { t as ui, money, time, hours } from '../i18n/ui.js';
+import { t as ui, money, time, hours, dur } from '../i18n/ui.js';
 
 const op = catalog.operator;
 const cache = {};
@@ -34,9 +34,31 @@ export function siteFor(L = 'es') {
   const seasons = seasonsFor(L);
   const privRow = (o) => T.row.priv(resource(o.resource).name, resource(o.resource).capacity);
 
+  const E = T.exp;
+  // Datos de cada opción como los muestra el modo viajero (duración, grupo, horarios). Si la opción no trae
+  // su propio horario o duración, se usa el del producto.
+  const timesOf = (o, p) => (o.times?.length ? o.times : o.start_time ? [o.start_time] : p.times?.length ? p.times : p.start_time ? [p.start_time] : []);
+  const optFacts = (o, p, hasPriv) => {
+    const r = o.resource ? resource(o.resource) : null;
+    const cap = o.capacity ?? r?.capacity ?? mainCapacity;
+    return {
+      dur: dur(o.duration_min ?? p.duration_min, L),
+      group: o.type === 'per_boat' ? E.privateOn(r ? r.name : tx(o.label, L), cap) : hasPriv ? E.sharedOrPrivate : T.upTo(cap),
+      times: timesOf(o, p).map((x) => time(x, L)).join(' · '),
+    };
+  };
+  const langsOf = (p) => {
+    const v = p.languages ?? op.languages;
+    if (!v) return null;
+    if (Array.isArray(v)) return v.map((c) => E.langNames[c] || c).join(', ');
+    return tx(v, L);
+  };
+  const factList = (f, langs) => [['dur', E.duration, f.dur], ['group', E.group, f.group], ['times', E.times, f.times], ['langs', E.langs, langs]].filter((x) => x[2]);
+
   const fromProduct = (p) => {
     const shared = p.options.find((o) => o.type === 'per_person');
     const priv = p.options.filter((o) => o.type === 'per_boat');
+    const langs = langsOf(p);
     const sp = priceOf(shared);
     const cover = p.photos.find((x) => x.cover) || p.photos[0];
     const kindKey = priv.length ? 'both' : 'shared';
@@ -64,6 +86,13 @@ export function siteFor(L = 'es') {
       schedule: list(p.itinerary).map((s) => [s.time, s.text]),
       includes: list(p.includes), excludes: list(p.excludes), bring: list(p.bring), notices: list(p.notices),
       faqs: list(p.faqs).map((f) => [f.q, f.a]),
+      // Lo que muestra el modo viajero de Travesía
+      eyebrow: [p.place, p.destination, p.category].map((x) => tx(x, L)).filter(Boolean).join(' · ') || op.city || null,
+      badges: E.badges(op.free_cancellation_hours ?? 24).filter(Boolean),
+      facts: factList(optFacts(shared, p, priv.length > 0), langs),
+      checkin: tx(p.checkin, L), requirements: tx(p.requirements, L), restrictions: tx(p.restrictions, L), cancellation: tx(p.cancellation, L),
+      meetLoc: p.meeting_location || null, endLoc: p.end_location || null,
+      addons: (p.addons || []).map((a) => [tx(a.name, L), a.price]),
       // Info por opción (cambia la parte izquierda al escoger otra opción en el widget). Null = la del producto.
       optionsInfo: Object.fromEntries(p.options.map((o) => {
         const r = o.resource ? resource(o.resource) : null;
@@ -74,6 +103,7 @@ export function siteFor(L = 'es') {
           summary: tx(o.summary, L) ?? tx(p.summary, L),
           description: tx(o.description, L) ?? tx(p.description, L),
           photos: o.photos?.length ? photosOf(o.photos) : photosOf(p.photos),
+          ...optFacts(o, p, priv.length > 0),
         }];
       })),
     };
@@ -94,6 +124,9 @@ export function siteFor(L = 'es') {
     examplePrices: catalog.products.some((p) => p.options.some((o) => o.example_price)),
     schedule: catalog.products.map((p) => [tx(p.name, L), T.priv.line(hours(p.duration_min, L), time(p.start_time, L))]),
     includes: T.priv.includes, excludes: [], bring: [], notices: [], faqs: [],
+    eyebrow: op.city || null, badges: E.badges(op.free_cancellation_hours ?? 24).filter(Boolean),
+    facts: factList({ dur: T.priv.duration, group: E.privateUpTo(Math.max(...fleet.map((b) => b.pax))),
+      times: [...new Set(catalog.products.flatMap((p) => timesOf({}, p)))].sort().map((x) => time(x, L)).join(' · ') }, null),
   };
 
   // Lanchas y yates: todavía NO está en Travesía. Contenido local (pendiente de decidir si se queda).
@@ -104,6 +137,8 @@ export function siteFor(L = 'es') {
     box: null, from: 1800000, unit: T.unit.quote,
     schedule: T.boats.schedule, includes: T.boats.includes, excludes: T.boats.excludes,
     bring: [], notices: [], faqs: [], local: true,
+    eyebrow: op.city || null, badges: [],
+    facts: factList({ dur: T.boats.duration, group: E.privateUpTo(35), times: '' }, null),
   };
 
   const byId = Object.fromEntries(catalog.products.map((p) => [p.id, p]));

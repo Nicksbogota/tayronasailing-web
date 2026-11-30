@@ -65,6 +65,13 @@ Toda la información de las experiencias sale del **catálogo de Travesía** (el
 | `/en/…`, `/fr/…`, `/de/…` | Las mismas páginas (menos el blog) en inglés, francés y alemán | Con `lang=en` (el widget aún no tiene francés ni alemán) |
 | `/reserva/` | La caja de reserva de prueba (la usan las páginas en un iframe) | — |
 
+## Ficha de experiencia (igual al modo viajero de Travesía)
+
+- `src/views/Tour.astro` sigue el orden de la vista de viajero de Travesía (`public/admin/index.html` → `expPage`/`cbBlocks`): foto con etiquetas, miniaturas, categoría, título, resumen, calificación de Google, cajitas (Duración, Grupo, Horarios, Idiomas), descripción, Destacado, Lo que la hace especial, Itinerario, Incluye/No incluye, Qué llevar, Adicionales, Punto de encuentro y check-in (mapa), Antes de reservar, Preguntas, Cancelación. Al final, lo propio de la web: precios por temporada, reseñas y otros tours. Sin tarjeta de anfitrión.
+- Mismas letras que Travesía (Bricolage Grotesque y Figtree) en toda la web, con los colores de Tayrona.
+- Duración, grupo y horarios cambian con la opción escogida en la caja. Si la opción no trae `times`/`start_time`/`duration_min`, se usan los del producto.
+- Campos opcionales que la web ya usa si Travesía los manda: `options[].times`, `options[].start_time`, `options[].duration_min`, `languages`, `place`/`destination`/`category`, `addons`, `end_location`.
+
 ## Idiomas
 
 - Español (sin prefijo), inglés (`/en/`), francés (`/fr/`) y alemán (`/de/`). El blog solo está en español.
