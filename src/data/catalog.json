@@ -456,7 +456,11 @@
               "infant": 0
             }
           },
-          "example_price": false
+          "example_price": false,
+          "summary": null,
+          "description": null,
+          "photos": null,
+          "capacity": null
         },
         {
           "id": "sonata",
@@ -475,7 +479,11 @@
               "boat": 5500000
             }
           },
-          "example_price": true
+          "example_price": true,
+          "summary": null,
+          "description": null,
+          "photos": null,
+          "capacity": null
         },
         {
           "id": "dragon",
@@ -494,7 +502,11 @@
               "boat": 0
             }
           },
-          "example_price": true
+          "example_price": true,
+          "summary": null,
+          "description": null,
+          "photos": null,
+          "capacity": null
         },
         {
           "id": "anna",
@@ -513,7 +525,11 @@
               "boat": 0
             }
           },
-          "example_price": true
+          "example_price": true,
+          "summary": null,
+          "description": null,
+          "photos": null,
+          "capacity": null
         }
       ],
       "from_price": {
@@ -628,7 +644,11 @@
               "infant": 0
             }
           },
-          "example_price": false
+          "example_price": false,
+          "summary": null,
+          "description": null,
+          "photos": null,
+          "capacity": null
         },
         {
           "id": "sonata",
@@ -647,7 +667,11 @@
               "boat": 0
             }
           },
-          "example_price": true
+          "example_price": true,
+          "summary": null,
+          "description": null,
+          "photos": null,
+          "capacity": null
         },
         {
           "id": "dragon",
@@ -666,7 +690,11 @@
               "boat": 0
             }
           },
-          "example_price": true
+          "example_price": true,
+          "summary": null,
+          "description": null,
+          "photos": null,
+          "capacity": null
         },
         {
           "id": "anna",
@@ -685,7 +713,11 @@
               "boat": 0
             }
           },
-          "example_price": true
+          "example_price": true,
+          "summary": null,
+          "description": null,
+          "photos": null,
+          "capacity": null
         }
       ],
       "from_price": {

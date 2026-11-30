@@ -30,6 +30,9 @@ export const fleet = catalog.resources.map((r) => ({
 
 const list = (v) => tx(v, L) || [];
 
+const photosOf = (arr) => [...(arr || [])].sort((a, b) => (b.cover ? 1 : 0) - (a.cover ? 1 : 0)).map((x) => ({ url: x.url, alt: tx(x.alt, L) || '' }));
+const mainCapacity = catalog.resources[0]?.capacity ?? null; // compartido: el barco principal
+
 const fromProduct = (p) => {
   const shared = p.options.find((o) => o.type === 'per_person');
   const priv = p.options.filter((o) => o.type === 'per_boat');
@@ -40,7 +43,7 @@ const fromProduct = (p) => {
     gallery: p.photos.filter((x) => x !== cover).map((x) => ({ url: x.url, alt: tx(x.alt, L) })),
     name: tx(p.name, L), en: tx(p.name, 'en'), seoTitle: tx(p.seo?.title, L),
     kind: priv.length ? 'Compartido o privado' : 'Compartido',
-    boatLabel: tx(shared.boat_label, L), pax: Math.max(...priv.map((o) => resource(o.resource).capacity), 0) || null,
+    boatLabel: tx(shared.boat_label, L), pax: shared.capacity ?? mainCapacity,
     duration: `${hours(p.duration_min)} · salida ${fmt12(p.start_time)}`,
     lead: tx(p.summary, L), description: tx(p.description, L), highlight: tx(p.highlight, L), highlights: list(p.highlights),
     box: { product: p.id },
@@ -63,6 +66,18 @@ const fromProduct = (p) => {
     includes: list(p.includes), excludes: list(p.excludes), bring: list(p.bring), notices: list(p.notices),
     faqs: list(p.faqs).map((f) => [f.q, f.a]),
     goesToTayrona: p.id === 'pasadia',
+    // Info por opción (cambia la parte izquierda al escoger otra opción en el widget). Null = la del producto.
+    optionsInfo: Object.fromEntries(p.options.map((o) => {
+      const r = o.resource ? resource(o.resource) : null;
+      return [o.id, {
+        label: tx(o.label, L), resource: o.resource || null,
+        boat: r ? r.name : tx(o.boat_label, L),
+        capacity: o.capacity ?? r?.capacity ?? mainCapacity,
+        summary: tx(o.summary, L) ?? tx(p.summary, L),
+        description: tx(o.description, L) ?? tx(p.description, L),
+        photos: o.photos?.length ? photosOf(o.photos) : photosOf(p.photos),
+      }];
+    })),
   };
 };
 

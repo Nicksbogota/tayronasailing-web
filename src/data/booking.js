@@ -26,6 +26,7 @@ export const CONFIG = { products, boats };
 const bookingUrl = catalog.products.find((p) => p.booking_url)?.booking_url;
 const widgetBase = !process.env.PREVIEW_LOCAL_WIDGET && bookingUrl ? new URL('/widget/', bookingUrl).href : null;
 export const usesTravesiaWidget = !!widgetBase;
+export const travesiaOrigin = bookingUrl ? new URL(bookingUrl).origin : null;
 export const boxUrl = ({ product = 'pasadia', option = 'shared', tabs = false, lang } = {}) =>
   widgetBase
     ? `${widgetBase}?operator=${catalog.operator.slug}&product=${product}&option=${option}&tabs=${tabs ? 1 : 0}${lang ? `&lang=${lang}` : ''}`

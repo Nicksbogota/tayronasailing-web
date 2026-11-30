@@ -6,7 +6,7 @@ import Scene from '../../components/Scene.astro';
 import ReservaBox from '../../components/ReservaBox.astro';
 import Reviews from '../../components/Reviews.astro';
 import { tours, fleet, company, cop, rules } from '../../data/site.js';
-import { CONFIG } from '../../data/booking.js';
+import { CONFIG, travesiaOrigin } from '../../data/booking.js';
 export function getStaticPaths() {
   return tours.map((t) => ({ params: { slug: t.slug }, props: { t } }));
 }
@@ -15,6 +15,11 @@ const others = tours.filter((x) => x.slug !== t.slug).slice(0, 3);
 const showBoats = t.slug !== 'lanchas-yates-privados';
 const P = CONFIG.products;
 const boatSlug = Object.fromEntries(fleet.map((b) => [b.id, b.slug]));
+const price = (n) => (n > 0 ? cop(n) : 'No disponible');
+const opts = t.optionsInfo || null;
+const first = opts ? opts[t.box?.option || 'shared'] || Object.values(opts)[0] : null;
+const photos = first ? first.photos : t.img ? [{ url: t.img, alt: t.imgAlt || t.name }, ...(t.gallery || [])] : [];
+const optJson = opts ? JSON.stringify(opts).replace(/</g, '\\u003c') : null;
 ---
 <Layout title={`${t.seoTitle || t.name} | Tayrona Sailing`} description={`${t.lead} Desde ${cop(t.from)} COP ${t.unit}. Salida desde la Marina Santa Marta.`}>
   <section class="band" style="padding-bottom:0">
@@ -22,22 +27,25 @@ const boatSlug = Object.fromEntries(fleet.map((b) => [b.id, b.slug]));
       <p class="small"><a href="/tours/">Tours</a> / {t.name}</p>
       <span class={t.kind === 'Privado' ? 'tag priv' : 'tag'}>{t.kind}</span>
       <h1 style="margin-top:10px">{t.name}</h1>
-      <p class="soft" style="font-size:19px">{t.lead}</p>
+      <p class="soft" style="font-size:19px" data-o="summary">{first?.summary || t.lead}</p>
     </div>
   </section>
   <section class="band">
     <div class="wrap split tourgrid">
       <div>
-        <Photo label={t.imgAlt || t.name} src={t.img} eager />
+        <div class="optphotos" id="fotos">
+          {photos.length ? <img class="photo" data-o="main" src={photos[0].url} alt={photos[0].alt || t.name} /> : <Photo label={t.name} />}
+          <div class="thumbs" data-o="thumbs">{photos.length > 1 && photos.map((ph, i) => <button type="button" class={i ? '' : 'on'} data-i={i} aria-label={`Ver foto ${i + 1}`}><img src={ph.url} alt="" loading="lazy" /></button>)}</div>
+        </div>
         <div class="trust" style="margin:28px 0">
-          <div><b>Embarcación</b>{t.boatLabel}</div>
-          <div><b>Capacidad</b>Hasta {t.pax} personas</div>
+          <div><b>Embarcación</b><span data-o="boat">{first?.boat || t.boatLabel}</span></div>
+          <div><b>Capacidad</b><span data-o="cap">Hasta {first?.capacity ?? t.pax} personas</span></div>
           <div><b>Horario</b>{t.duration}</div>
           <div><b>Salida</b>Marina Santa Marta</div>
         </div>
 
         {t.highlight && <p class="tbcnote" style="font-size:16px">{t.highlight}</p>}
-        {t.description && <p style="font-size:18px">{t.description}</p>}
+        {(first?.description || t.description || opts) && <p style="font-size:18px" data-o="desc" hidden={!(first?.description || t.description)}>{first?.description || t.description}</p>}
         {t.highlights?.length > 0 && <ul class="checks" style="margin-bottom:28px">{t.highlights.map((h) => <li><b>{h}</b></li>)}</ul>}
 
         {t.seasonTable && (
@@ -61,7 +69,7 @@ const boatSlug = Object.fromEntries(fleet.map((b) => [b.id, b.slug]));
             <div class="scroll"><table class="matrix">
               <thead><tr><th>Velero</th><th>Pasadía</th><th>Atardecer</th></tr></thead>
               <tbody>{Object.entries(CONFIG.boats).map(([k, b]) => (
-                <tr><td><a href={`/flota/${boatSlug[k]}/`}>{b.name}</a>, hasta {b.cap}</td><td class="n">{cop(P.pasadia.privates[k])}</td><td class="n">{cop(P.sunset.privates[k])}</td></tr>
+                <tr><td><a href={`/flota/${boatSlug[k]}/`}>{b.name}</a>, hasta {b.cap}</td><td class="n">{price(P.pasadia?.privates[k])}</td><td class="n">{price(P.sunset?.privates[k])}</td></tr>
               ))}</tbody>
             </table></div>
             <p class="small soft" style="margin-top:8px">Precios en pesos colombianos por el barco completo.</p>
@@ -77,7 +85,6 @@ const boatSlug = Object.fromEntries(fleet.map((b) => [b.id, b.slug]));
         <ul class="checks">{t.includes.map((i) => <li>{i}</li>)}</ul>
         {t.excludes?.length > 0 && <><h3>No incluye</h3><ul>{t.excludes.map((i) => <li>{i}</li>)}</ul></>}
         {t.bring?.length > 0 && <><h2 style="margin-top:36px">Qué llevar</h2><ul>{t.bring.map((i) => <li>{i}</li>)}</ul></>}
-        {t.gallery?.length > 0 && <div class="gallery" style="grid-template-columns:repeat(2,minmax(0,1fr))">{t.gallery.map((g) => <img src={g.url} alt={g.alt} loading="lazy" />)}</div>}
 
         <h2 style="margin-top:36px">Punto de encuentro</h2>
         <p>{t.meeting || company.meeting}</p>
@@ -99,6 +106,7 @@ const boatSlug = Object.fromEntries(fleet.map((b) => [b.id, b.slug]));
       <aside class="booking" id="reservar">
         {t.box ? (
           <>
+            {opts && <p class="viewing" data-o="viewing"><a href="#fotos">Viendo: <b data-o="vname">{first.boat}</b> · ver fotos ↑</a></p>}
             <ReservaBox product={t.box.product} option={t.box.option} tabs={t.box.tabs} />
             <p class="small soft" style="margin:10px 4px 0">Cancelación sin costo hasta {company.cancelHours} horas antes del inicio de la actividad. <a href="/preguntas/#politicas">Ver políticas</a></p>
           </>
@@ -116,4 +124,54 @@ const boatSlug = Object.fromEntries(fleet.map((b) => [b.id, b.slug]));
   <section class="band panel">
     <div class="wrap"><h2>Otros tours</h2><div class="grid" style="margin-top:24px">{others.map((o) => <TourCard t={o} />)}</div></div>
   </section>
+  {optJson && (
+    <>
+      <script type="application/json" id="optdata" set:html={optJson} />
+      <script is:inline define:vars={{ travesiaOrigin, defaultOption: t.box?.option || 'shared' }}>
+        {
+          const data = JSON.parse(document.getElementById('optdata').textContent);
+          const $ = (k) => document.querySelector(`[data-o="${k}"]`);
+          const frame = document.querySelector('#reservar .reserva iframe');
+          let current = null;
+          const showPhoto = (ph) => { const m = $('main'); if (m && ph) { m.src = ph.url; m.alt = ph.alt || ''; } };
+          function apply(id) {
+            const o = data[id]; if (!o || id === current) return; current = id;
+            const ph = o.photos || [];
+            showPhoto(ph[0]);
+            const th = $('thumbs');
+            if (th) {
+              th.replaceChildren(...(ph.length > 1 ? ph.map((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.className = i ? '' : 'on'; b.setAttribute('aria-label', 'Ver foto ' + (i + 1)); const im = document.createElement('img'); im.src = p.url; im.alt = ''; im.loading = 'lazy'; b.append(im); return b; }) : []));
+              th._photos = ph;
+            }
+            if ($('boat')) $('boat').textContent = o.boat || '';
+            if ($('cap')) $('cap').textContent = o.capacity ? `Hasta ${o.capacity} personas` : '';
+            if ($('summary') && o.summary) $('summary').textContent = o.summary;
+            const d = $('desc'); if (d) { d.textContent = o.description || ''; d.hidden = !o.description; }
+            if ($('vname')) $('vname').textContent = id === 'shared' ? (o.label || o.boat) : o.boat;
+          }
+          const th0 = $('thumbs'); if (th0) th0._photos = (data[defaultOption] || {}).photos || [];
+          document.addEventListener('click', (ev) => {
+            const b = ev.target.closest('[data-o="thumbs"] button'); if (!b) return;
+            const th = b.parentElement; showPhoto((th._photos || [])[+b.dataset.i]);
+            th.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+          });
+          // Aviso del widget de Travesía (y de la caja de prueba en la vista previa)
+          window.addEventListener('message', (ev) => {
+            const m = ev.data; if (!m || m.type !== 'travesia:option') return;
+            if (ev.origin !== travesiaOrigin && ev.origin !== location.origin) return;
+            if (!frame || ev.source !== frame.contentWindow) return;
+            if (pending) { if (m.option !== pending) { frame.contentWindow.postMessage({ type: 'travesia:set-option', option: pending }, '*'); return; } pending = null; }
+            apply(m.option);
+          });
+          // Enlace directo: ?opcion=dragon
+          let pending = null;
+          const want = new URLSearchParams(location.search).get('opcion');
+          if (want && data[want]) {
+            apply(want); pending = want;
+            if (frame) { const u = new URL(frame.getAttribute('src'), location.href); u.searchParams.set('option', want); frame.setAttribute('src', u.href); }
+          } else apply(defaultOption);
+        }
+      </script>
+    </>
+  )}
 </Layout>

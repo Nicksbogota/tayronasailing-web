@@ -172,6 +172,13 @@ function render(){
     + '<input type="tel" id="ph" placeholder="'+L.phone+'" value="'+esc(S.phone)+'" autocomplete="tel">'
     + '<button class="cta" data-act="go"'+(missing?' disabled':'')+'>'+(missing || L.cta)+'</button>'
     + '<div class="hint">'+L.hint+'</div>';
+  emitOption();
+}
+// Igual que el widget de Travesía: avisa a la página qué opción está escogida
+let lastOpt = '';
+function emitOption(){
+  const k = S.product + '|' + S.option; if (k === lastOpt) return; lastOpt = k;
+  try { parent.postMessage({ type: 'travesia:option', product: S.product, option: S.option, resource: S.option === 'shared' ? null : S.option }, '*'); } catch (e) {}
 }
 function send(){
   const L = t(), p = P(), boat = isPriv() ? CONFIG.boats[S.option].name : null;
@@ -222,7 +229,14 @@ render();
   const post = () => { try { parent.postMessage({ type: 'ts-reserva-height', h: document.documentElement.scrollHeight }, '*'); } catch (e) {} };
   try { new ResizeObserver(post).observe(document.body); } catch (e) {}
   window.addEventListener('load', post);
-  window.addEventListener('message', ev => { if (ev.data && ev.data.type === 'ts-theme') document.documentElement.classList.toggle('dark', !!ev.data.dark); });
+  window.addEventListener('message', ev => {
+    if (ev.data && ev.data.type === 'ts-theme') document.documentElement.classList.toggle('dark', !!ev.data.dark);
+    if (ev.data && ev.data.type === 'travesia:set-option') { // igual que el widget de Travesía
+      if (ev.data.product && CONFIG.products[ev.data.product]) S.product = ev.data.product;
+      const o = ev.data.option; if (o === 'shared' || CONFIG.boats[o]) { S.option = o; if (o !== 'shared') { S.ni = 0; S.be = 0; S.ad = Math.min(Math.max(S.ad, 1), cap()); } }
+      render();
+    }
+  });
 }
 </script>
 </body>

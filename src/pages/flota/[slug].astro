@@ -27,7 +27,7 @@ const P = CONFIG.products;
         <Photo label={`Velero ${b.name}`} src={b.img} eager />
         <h2 style="margin-top:32px">Precios en privado</h2>
         <table><tbody>
-          {tours.filter((t) => t.box && t.kind !== 'Privado').map((t) => <tr><td><a href={`/tours/${t.slug}/`}>{t.name}</a> · {t.duration}</td><td class="n">{cop(P[t.id].privates[k])}</td></tr>)}
+          {tours.filter((t) => t.box && t.kind !== 'Privado').map((t) => <tr><td><a href={`/tours/${t.slug}/`}>{t.name}</a> · {t.duration}</td><td class="n">{P[t.id]?.privates[k] > 0 ? cop(P[t.id].privates[k]) : 'No disponible'}</td></tr>)}
         </tbody></table>
         <p class="small soft" style="margin-top:8px">Precio en pesos colombianos por el barco completo, hasta {b.pax} personas.</p>
         {catalog.products.some((p) => p.options.some((o) => o.resource === k && o.example_price)) && <p class="tbcnote">Precios de ejemplo, por confirmar.</p>}
