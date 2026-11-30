@@ -122,7 +122,15 @@
   },
   "seasons": [
     {
-      "id": "alta",
+      "id": "baja",
+      "name": {
+        "es": "Temporada baja",
+        "en": "Low season"
+      },
+      "default": true
+    },
+    {
+      "id": "temporada-alta",
       "name": {
         "es": "Temporada alta",
         "en": "High season"
@@ -130,25 +138,62 @@
       "ranges": [
         [
           "2026-12-20",
-          "2027-01-16"
+          "2027-01-15"
         ],
         [
-          "2027-03-21",
-          "2027-03-28"
+          "2027-03-19",
+          "2027-03-29"
         ],
         [
-          "2027-06-15",
+          "2027-06-16",
           "2027-08-31"
+        ],
+        [
+          "2027-12-20",
+          "2028-01-15"
+        ],
+        [
+          "2028-03-19",
+          "2028-03-29"
+        ],
+        [
+          "2028-06-16",
+          "2028-08-31"
         ]
       ]
     },
     {
-      "id": "baja",
+      "id": "cierre-parque-tayrona",
       "name": {
-        "es": "Temporada baja",
-        "en": "Low season"
+        "es": "Cierre Parque Tayrona",
+        "en": "Parque Tayrona closed"
       },
-      "default": true
+      "ranges": [
+        [
+          "2027-02-01",
+          "2027-02-15"
+        ],
+        [
+          "2027-06-01",
+          "2027-06-15"
+        ],
+        [
+          "2027-10-19",
+          "2027-11-02"
+        ],
+        [
+          "2028-02-01",
+          "2028-02-15"
+        ],
+        [
+          "2028-06-01",
+          "2028-06-15"
+        ],
+        [
+          "2028-10-19",
+          "2028-11-02"
+        ]
+      ]
     }
   ],
   "resources": [
@@ -236,186 +281,244 @@
       "slug": "pasadia-velero-bahia-concha",
       "name": {
         "es": "Velero a Bahía Concha en el Parque Tayrona",
-        "en": "Sailboat to Bahía Concha, Tayrona Park"
+        "en": "Sailboat to Bahía Concha in Parque Tayrona"
       },
       "summary": {
-        "es": "Un día en velero hasta Bahía Concha, en el Parque Tayrona, con tiempo para nadar, hacer snorkel, salir en paddle board y almorzar a bordo.",
-        "en": "A day sailing to Bahía Concha in Tayrona National Park: swim, snorkel, paddle board and lunch on board."
+        "es": "Un día completo de sol, mar y descanso a bordo de un velero clásico.",
+        "en": "A full day of sun, sea, and rest on board a classic sailboat."
       },
       "subtitle": {
-        "es": "Un día en velero hasta Bahía Concha, en el Parque Tayrona, con tiempo para nadar, hacer snorkel, salir en paddle board y almorzar a bordo.",
-        "en": "A day sailing to Bahía Concha in Tayrona National Park: swim, snorkel, paddle board and lunch on board."
+        "es": "Un día completo de sol, mar y descanso a bordo de un velero clásico.",
+        "en": "A full day of sun, sea, and rest on board a classic sailboat."
       },
       "description": {
-        "es": "Zarpamos desde la marina de Santa Marta y navegamos por la costa hasta Bahía Concha, dentro del Parque Nacional Natural Tayrona. Fondeamos frente a la playa: bajas nadando o en el bote auxiliar y tienes la tarde para el mar.",
-        "en": "We set sail from the marina of Santa Marta and navigate along the coast to Bahía Concha, within Parque Nacional Natural Tayrona. We anchor in front of the beach: jump in for a swim or take the auxiliary boat and have the afternoon for the sea."
+        "es": "Navega en un velero clásico por la costa del Parque Tayrona hasta Bahía Concha. Snorkel, paddle board, playa y almuerzo.",
+        "en": "Sail on a classic sailboat along the coast of Parque Tayrona to Bahía Concha. Snorkel, paddle board, beach, and lunch."
       },
-      "highlight": null,
+      "highlight": {
+        "es": "Pide tus bebidas adicionales por adelantado y obtén descuento: six-pack de cerveza nacional.",
+        "en": "Order your additional drinks in advance and get a discount: six-pack of national beer."
+      },
       "highlights": {
         "es": [
-          "Navegación en velero clásico por la costa del Tayrona",
-          "Snorkel y paddle board en Bahía Concha",
-          "Almuerzo a bordo"
+          "Lo especial de este día es la sensación de subir a un velero clásico y dejar atrás el ruido de la ciudad. Desde que zarpamos todo se vuelve más tranquilo y más cerca de la naturaleza.",
+          "Nadie va de simple pasajero: puedes descansar en cubierta, preguntar sobre la navegación o disfrutar la brisa y el sonido del agua.",
+          "La costa del Parque Tayrona es impresionante, pero verla desde el mar la hace inolvidable: montañas, playas y fauna desde una perspectiva que no se tiene desde tierra.",
+          "Quienes llegan como desconocidos terminan compartiendo historias. No es solo un paseo a la playa: es un día vivido de otra manera."
         ],
         "en": [
-          "Sailing on a classic sailboat along the Tayrona coast",
-          "Snorkel and paddle board in Bahía Concha",
-          "Lunch on board"
+          "The special thing about this day is the feeling of boarding a classic sailboat and leaving the city noise behind. From the moment we set sail, everything becomes more peaceful and closer to nature.",
+          "No one goes as just a passenger: you can rest on deck, ask about navigation, or enjoy the breeze and the sound of the water.",
+          "The coast of Parque Tayrona is impressive, but seeing it from the sea makes it unforgettable: mountains, beaches, and wildlife from a perspective that can't be had from land.",
+          "Those who arrive as strangers end up sharing stories. It's not just a trip to the beach: it's a day lived in a different way."
         ]
       },
       "itinerary": {
         "es": [
           {
             "time": "9:30 a. m.",
-            "text": "Encuentro en el Muelle Charter. Pregunta en portería por tu velero; alguien de Tayrona Sailing te recibe."
+            "text": "Llegada a la Marina Internacional, muelle de charters"
           },
           {
             "time": "9:50 a. m.",
-            "text": "Hora límite. Después de esta hora no podemos esperar y no hay reembolso."
+            "text": "Cierre de abordaje"
           },
           {
-            "time": "Aprox. 1 h 15 min",
-            "text": "Navegación a Bahía Concha, en el Parque Tayrona."
+            "time": "10:00 a. m.",
+            "text": "Zarpe a vela hacia Bahía Concha"
           },
           {
-            "time": "Al fondear",
-            "text": "Bajas a la playa nadando o en el bote auxiliar. Tiempo para nadar, snorkel y paddle board."
+            "time": "12:00 p. m.",
+            "text": "Almuerzo en la playa o a bordo (12:00 a 1:00 p.m.)"
           },
           {
-            "time": "1 hora después",
-            "text": "Almuerzo a bordo."
+            "time": "3:20 p. m.",
+            "text": "Todos a bordo para el regreso, a motor y vela según condiciones"
           },
           {
-            "time": "3:30 p. m.",
-            "text": "Todos a bordo para el regreso, a motor y vela."
-          },
-          {
-            "time": "4:30 a 5:00 p. m.",
-            "text": "Llegada a la marina."
+            "time": "4:30 p. m.",
+            "text": "Llegada a la marina (entre 4:30 y 5:00 p.m.)"
           }
         ],
         "en": [
           {
-            "time": "9:30 a.m.",
-            "text": "Meet at Muelle Charter. Ask at the reception for your sailboat; someone from Tayrona Sailing will receive you."
+            "time": "9:30 a. m.",
+            "text": "Arrival at the International Marina, charter dock"
           },
           {
-            "time": "9:50 a.m.",
-            "text": "Latest check-in time. After this time, we cannot wait and there is no refund."
+            "time": "9:50 a. m.",
+            "text": "Boarding closure"
           },
           {
-            "time": "Aprox. 1 h 15 min",
-            "text": "Navigation to Bahía Concha, in Parque Tayrona."
+            "time": "10:00 a. m.",
+            "text": "Sailing departure to Bahía Concha"
           },
           {
-            "time": "Upon anchoring",
-            "text": "You go down to the beach swimming or in the auxiliary boat. Time to swim, snorkel, and paddle board."
+            "time": "12:00 p. m.",
+            "text": "Lunch on the beach or on board (12:00 a 1:00 p.m.)"
           },
           {
-            "time": "1 hour later",
-            "text": "Lunch on board."
+            "time": "3:20 p. m.",
+            "text": "All aboard for the return, motor and sail according to conditions"
           },
           {
-            "time": "3:30 p.m.",
-            "text": "All on board for the return, by motor and sail."
-          },
-          {
-            "time": "4:30 to 5:00 p.m.",
-            "text": "Arrival at the marina."
+            "time": "4:30 p. m.",
+            "text": "Arrival at the marina (between 4:30 and 5:00 p.m.)"
           }
         ]
       },
       "includes": {
         "es": [
-          "Código QR de entrada a la marina",
-          "Almuerzo",
-          "Bebida",
-          "Snack y fruta",
-          "Paddle board",
-          "Snorkel",
-          "Seguro de asistencia médica del Parque Tayrona",
-          "Chalecos salvavidas"
+          "Agua embotellada y fruta",
+          "Almuerzo: pescado a la parrilla con arroz, ensalada y patacón",
+          "1 cerveza o bebida sin alcohol",
+          "Paddle board y snorkel",
+          "Baño a bordo",
+          "Entrada a Bahía Concha, impuestos y seguro marítimo"
         ],
         "en": [
-          "QR code for marina entry",
-          "Lunch",
-          "Drink",
-          "Snack and fruit",
-          "Paddle board",
-          "Snorkel",
-          "Parque Tayrona medical assistance insurance",
-          "Life jackets"
+          "Bottled water and fruit",
+          "Lunch: grilled fish with rice, salad and patacón",
+          "1 beer or non-alcoholic drink",
+          "Paddle board and snorkel",
+          "Onboard bathroom",
+          "Entrance to Bahía Concha, taxes and maritime insurance"
         ]
       },
       "excludes": {
         "es": [
-          "Bebidas adicionales (a bordo desde $6.000)"
+          "Sillas de playa (aprox. COP 8.000)",
+          "Bebidas adicionales",
+          "Wifi a bordo (COP 10.000)"
         ],
         "en": [
-          "Additional drinks (onboard from $6.000)"
+          "Beach chairs (approx. COP 8.000)",
+          "Additional drinks",
+          "Wifi onboard (COP 10.000)"
         ]
       },
       "bring": {
         "es": [
           "Vestido de baño",
-          "Protector solar biodegradable",
+          "Bloqueador biodegradable",
           "Toalla",
-          "Gorra y gafas de sol"
+          "Gafas de sol y gorra",
+          "Efectivo para extras"
         ],
         "en": [
           "Swimwear",
           "Biodegradable sunscreen",
           "Towel",
-          "Hat and sunglasses"
+          "Sunglasses and hat",
+          "Cash for extras"
         ]
       },
-      "checkin": null,
+      "checkin": {
+        "es": "Llega a las 9:30 a.m. al muelle de charters, al final de la zona de restaurantes de la Marina Internacional de Santa Marta, y pregunta por Tayrona Sailing: te indicamos tu velero. El abordaje cierra a las 9:50 a.m.; quien llegue tarde no tiene reembolso.",
+        "en": "Arrive at 9:30 a.m. at the charter dock, at the end of the restaurant area of the Santa Marta International Marina, and ask for Tayrona Sailing: we'll show you your sailboat. Boarding closes at 9:50 a.m.; late arrivals are not eligible for a refund."
+      },
       "notices": {
         "es": [
-          "Del 1 al 15 de febrero, del 1 al 15 de junio y del 19 de octubre al 2 de noviembre el Parque Tayrona está cerrado a la navegación. En esas fechas vamos a bahías cercanas habilitadas, como Taganga e Inca Inca."
+          "Si la Capitanía de Puerto restringe la navegación al Parque Tayrona por clima, visitamos bahías cercanas.",
+          "Durante los cierres del Parque Tayrona (1–15 feb, 1–15 jun y 19 sep–2 oct) vamos a Taganga (medio día) e Inca Inca (medio día).",
+          "Operamos 3 veleros: si uno entra en mantenimiento, podemos pasar a los pasajeros a otro."
         ],
-        "en": null
+        "en": [
+          "If the Capitanía de Puerto restricts navigation to Parque Tayrona due to weather, we visit nearby bays.",
+          "During Parque Tayrona closures (Feb 1-15, Jun 1-15, and Sep 19 - Oct 2) we go to Taganga (half day) and Inca Inca (half day).",
+          "We operate 3 sailboats: if one is under maintenance, we can move passengers to another."
+        ]
       },
       "faqs": {
         "es": [
           {
             "q": "¿A qué hora debo llegar?",
-            "a": "A las 9:30 a. m. al Muelle Charter. Zarpamos sin esperar después de las 9:50, y llegar tarde no tiene reembolso."
+            "a": "A las 9:30 a.m. al muelle de charters de la Marina Internacional de Santa Marta. El abordaje cierra a las 9:50 a.m."
           },
           {
-            "q": "¿Puedo llevar comida o bebidas?",
-            "a": "No. La Marina Santa Marta no permite entrar alimentos ni bebidas. El almuerzo, la bebida, el snack y la fruta van incluidos."
+            "q": "¿Dónde es el punto de encuentro?",
+            "a": "En el muelle de charter de la Marina Internacional de Santa Marta, al final de la zona de restaurantes. Pregunta por Tayrona Sailing y te indicamos tu velero."
+          },
+          {
+            "q": "¿Hay wifi a bordo?",
+            "a": "Sí, por COP 10.000, o gratis si compras la gorra de Tayrona Sailing.\nNo Garantizamos que el servicio siempre este disponible."
+          },
+          {
+            "q": "¿Toman fotos o videos durante el paseo?",
+            "a": "Podemos tomar fotos con fines promocionales. Si prefieres no aparecer, avísale a la tripulación antes de zarpar."
+          },
+          {
+            "q": "¿En qué velero voy?",
+            "a": "En el compartido salimos primero en Sonata, un velero clásico de 58 pies. Si se llena, abrimos Dragon Lady o Anna Lezah. Te confirmamos tu velero el día antes. Si quieres un barco solo para tu grupo, escoge la opción Privado."
+          },
+          {
+            "q": "¿Qué pasa si llueve o hay mal clima?",
+            "a": "Si llueve, nos mojamos. Si el clima empeora y el capitan considera que hay un riesgo, se puede modificar el horario o destino siempre con el fin de salvaguardar la vida human en el mar."
           }
         ],
-        "en": null
+        "en": [
+          {
+            "q": "What time should I arrive?",
+            "a": "At 9:30 a.m. at the charter dock of the Marina Internacional de Santa Marta. Boarding closes at 9:50 a.m."
+          },
+          {
+            "q": "Where is the meeting point?",
+            "a": "At the charter dock of the Marina Internacional de Santa Marta, at the end of the restaurant area. Ask for Tayrona Sailing and we'll show you your sailboat."
+          },
+          {
+            "q": "Is there wifi on board?",
+            "a": "Yes, for COP 10,000, or free if you buy the Tayrona Sailing cap.\nWe do not guarantee that the service is always available."
+          },
+          {
+            "q": "Do you take photos or videos during the tour?",
+            "a": "We may take photos for promotional purposes. If you prefer not to appear, let the crew know before departure."
+          },
+          {
+            "q": "Which sailboat will I be on?",
+            "a": "On the shared tour, we set sail first on Sonata, a 58-foot classic sailboat. If it's full, we open Dragon Lady or Anna Lezah. We'll confirm your sailboat the day before. If you want a boat just for your group, choose the Private option."
+          },
+          {
+            "q": "What if it rains or there's bad weather?",
+            "a": "If it rains, we get wet. If the weather worsens and the captain considers there's a risk, the schedule or destination may be changed, always with the goal of safeguarding human life at sea."
+          }
+        ]
       },
       "photos": [
         {
-          "url": "https://travesia-8fv.pages.dev/fotos/pasadia.jpg",
-          "alt": {
-            "es": "Pasajeras en la playa de Bahía Concha con el velero Sonata fondeado",
-            "en": null
-          },
+          "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-1-aerea.jpg",
+          "alt": null,
           "cover": true,
           "order": 0
         },
         {
-          "url": "https://travesia-8fv.pages.dev/fotos/paddle.jpg",
-          "alt": {
-            "es": "Pasajeros en paddle board frente a Bahía Concha",
-            "en": null
-          },
+          "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-2-playa.jpg",
+          "alt": null,
           "cover": false,
           "order": 1
         },
         {
-          "url": "https://travesia-8fv.pages.dev/fotos/almuerzo.jpg",
-          "alt": {
-            "es": "Almuerzo de pescado con patacón y arroz",
-            "en": null
-          },
+          "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-3-bahia.jpg",
+          "alt": null,
           "cover": false,
           "order": 2
+        },
+        {
+          "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-4-paddle.jpg",
+          "alt": null,
+          "cover": false,
+          "order": 3
+        },
+        {
+          "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-5-bote.jpg",
+          "alt": null,
+          "cover": false,
+          "order": 4
+        },
+        {
+          "url": "https://travesia-8fv.pages.dev/fotos/exp/comun-almuerzo.jpg",
+          "alt": null,
+          "cover": false,
+          "order": 5
         }
       ],
       "seo": {
@@ -425,11 +528,29 @@
         },
         "description": null
       },
-      "start_time": "10:00",
-      "duration_min": 450,
+      "start_time": "09:30",
+      "duration_min": 420,
       "meeting_point": {
         "es": "Muelle de charters, al final de la zona de restaurantes de la Marina Internacional de Santa Marta. Llega a las 9:30 a.m.",
         "en": "Charter dock, at the end of the restaurant area of Marina Internacional de Santa Marta. Arrive at 9:30 a.m."
+      },
+      "meeting_location": {
+        "name": "Tayrona Sailing",
+        "address": "MUELLE CHARTER Marina internacional de, Santa Marta, Magdalena",
+        "lat": 11.242237,
+        "lng": -74.216661
+      },
+      "requirements": {
+        "es": "Menores de 18 años deben ir acompañados de su padre, madre o acudiente.",
+        "en": "Minors under 18 must be accompanied by their father, mother, or guardian."
+      },
+      "restrictions": {
+        "es": "No se recomienda para personas con lesiones de columna. No se permite ingresar comida ni bebidas a la marina. Si te mareas con facilidad, toma Mareol antes de zarpar (lo venden en el minimercado de la marina).",
+        "en": "Not recommended for people with spinal injuries. No outside food or drinks are allowed in the marina. If you get seasick easily, take Mareol before departing (available at the marina's minimarket)."
+      },
+      "cancellation": {
+        "es": "Cancelación gratis hasta 24 h antes. Si la Capitanía restringe toda la navegación: reembolso total. Si solo está cerrado el parque, vamos a otras bahías y no hay reembolso.",
+        "en": "Free cancellation up to 24 hours in advance. If the Capitanía restricts all navigation: full refund. If only the park is closed, we visit other bays and there's no refund."
       },
       "options": [
         {
@@ -446,21 +567,129 @@
           },
           "prices": {
             "baja": {
-              "adult": 246000,
-              "child": 220000,
+              "adult": 256000,
+              "child": 186000,
               "infant": 0
             },
-            "alta": {
-              "adult": 256000,
-              "child": 0,
+            "temporada-alta": {
+              "adult": 266000,
+              "child": 196000,
+              "infant": 0
+            },
+            "cierre-parque-tayrona": {
+              "adult": 210000,
+              "child": 180000,
               "infant": 0
             }
           },
           "example_price": false,
-          "summary": null,
-          "description": null,
-          "photos": null,
-          "capacity": null
+          "seasons": [
+            {
+              "id": "temporada-alta",
+              "ranges": [
+                [
+                  "2026-12-20",
+                  "2027-01-15"
+                ],
+                [
+                  "2027-03-19",
+                  "2027-03-29"
+                ],
+                [
+                  "2027-06-16",
+                  "2027-08-31"
+                ],
+                [
+                  "2027-12-20",
+                  "2028-01-15"
+                ],
+                [
+                  "2028-03-19",
+                  "2028-03-29"
+                ],
+                [
+                  "2028-06-16",
+                  "2028-08-31"
+                ]
+              ]
+            },
+            {
+              "id": "cierre-parque-tayrona",
+              "ranges": [
+                [
+                  "2027-02-01",
+                  "2027-02-15"
+                ],
+                [
+                  "2027-06-01",
+                  "2027-06-15"
+                ],
+                [
+                  "2027-10-19",
+                  "2027-11-02"
+                ],
+                [
+                  "2028-02-01",
+                  "2028-02-15"
+                ],
+                [
+                  "2028-06-01",
+                  "2028-06-15"
+                ],
+                [
+                  "2028-10-19",
+                  "2028-11-02"
+                ]
+              ]
+            }
+          ],
+          "capacity": 26,
+          "summary": {
+            "es": "Un día completo de sol, mar y descanso a bordo de un velero clásico.",
+            "en": "A full day of sun, sea, and rest on board a classic sailboat."
+          },
+          "description": {
+            "es": "Navega en un velero clásico por la costa del Parque Tayrona hasta Bahía Concha. Snorkel, paddle board, playa y almuerzo.",
+            "en": "Sail on a classic sailboat along the coast of Parque Tayrona to Bahía Concha. Snorkel, paddle board, beach, and lunch."
+          },
+          "photos": [
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-1-aerea.jpg",
+              "alt": null,
+              "cover": true,
+              "order": 0
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-2-playa.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 1
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-3-bahia.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 2
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-4-paddle.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 3
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-5-bote.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 4
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/comun-almuerzo.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 5
+            }
+          ]
         },
         {
           "id": "sonata",
@@ -475,15 +704,97 @@
             "baja": {
               "boat": 4800000
             },
-            "alta": {
-              "boat": 5500000
+            "temporada-alta": {
+              "boat": 4800000
+            },
+            "cierre-parque-tayrona": {
+              "boat": 4800000
             }
           },
-          "example_price": true,
-          "summary": null,
-          "description": null,
-          "photos": null,
-          "capacity": null
+          "example_price": false,
+          "seasons": [
+            {
+              "id": "temporada-alta",
+              "ranges": [
+                [
+                  "2026-12-20",
+                  "2027-01-15"
+                ],
+                [
+                  "2027-03-19",
+                  "2027-03-29"
+                ],
+                [
+                  "2027-06-15",
+                  "2027-08-31"
+                ]
+              ]
+            },
+            {
+              "id": "cierre-parque-tayrona",
+              "ranges": [
+                [
+                  "2027-02-01",
+                  "2027-02-15"
+                ],
+                [
+                  "2027-06-01",
+                  "2027-06-15"
+                ],
+                [
+                  "2027-10-19",
+                  "2027-11-02"
+                ]
+              ]
+            }
+          ],
+          "capacity": 26,
+          "summary": {
+            "es": "Todo el velero Sonata para tu grupo, hasta 26 personas.",
+            "en": "The entire sailboat Sonata for your group, up to 26 people."
+          },
+          "description": {
+            "es": "Navega en un velero clásico por la costa del Parque Tayrona hasta Bahía Concha. Snorkel, paddle board, playa y almuerzo.",
+            "en": "Sail on a classic sailboat along the coast of Parque Tayrona to Bahía Concha. Snorkel, paddle board, beach, and lunch."
+          },
+          "photos": [
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-1-aerea.jpg",
+              "alt": null,
+              "cover": true,
+              "order": 0
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-2-playa.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 1
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-3-bahia.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 2
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-4-paddle.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 3
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-5-bote.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 4
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/comun-almuerzo.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 5
+            }
+          ]
         },
         {
           "id": "dragon",
@@ -498,15 +809,91 @@
             "baja": {
               "boat": 4600000
             },
-            "alta": {
-              "boat": 0
+            "temporada-alta": {
+              "boat": 4600000
+            },
+            "cierre-parque-tayrona": {
+              "boat": 4600000
             }
           },
-          "example_price": true,
-          "summary": null,
-          "description": null,
-          "photos": null,
-          "capacity": null
+          "example_price": false,
+          "seasons": [
+            {
+              "id": "temporada-alta",
+              "ranges": [
+                [
+                  "2026-12-20",
+                  "2027-01-15"
+                ],
+                [
+                  "2027-03-19",
+                  "2027-03-29"
+                ],
+                [
+                  "2027-06-15",
+                  "2027-08-31"
+                ]
+              ]
+            },
+            {
+              "id": "cierre-parque-tayrona",
+              "ranges": [
+                [
+                  "2027-02-01",
+                  "2027-02-15"
+                ],
+                [
+                  "2027-06-01",
+                  "2027-06-15"
+                ],
+                [
+                  "2027-10-19",
+                  "2027-11-02"
+                ]
+              ]
+            }
+          ],
+          "capacity": 20,
+          "summary": {
+            "es": "Todo el velero Dragon Lady para tu grupo, hasta 20 personas.",
+            "en": "The entire Dragon Lady sailboat for your group, up to 20 people."
+          },
+          "description": {
+            "es": "Navega en un velero clásico por la costa del Parque Tayrona hasta Bahía Concha. Snorkel, paddle board, playa y almuerzo.",
+            "en": "Sail on a classic sailboat along the coast of Parque Tayrona to Bahía Concha. Snorkel, paddle board, beach, and lunch."
+          },
+          "photos": [
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/dragon-pasadia-1-proa.jpg",
+              "alt": null,
+              "cover": true,
+              "order": 0
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/dragon-pasadia-3-genoa.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 1
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/dragon-pasadia-2-popa.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 2
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/comun-almuerzo.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 3
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-4-paddle.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 4
+            }
+          ]
         },
         {
           "id": "anna",
@@ -521,19 +908,95 @@
             "baja": {
               "boat": 4400000
             },
-            "alta": {
-              "boat": 0
+            "temporada-alta": {
+              "boat": 4400000
+            },
+            "cierre-parque-tayrona": {
+              "boat": 4400000
             }
           },
-          "example_price": true,
-          "summary": null,
-          "description": null,
-          "photos": null,
-          "capacity": null
+          "example_price": false,
+          "seasons": [
+            {
+              "id": "temporada-alta",
+              "ranges": [
+                [
+                  "2026-12-20",
+                  "2027-01-15"
+                ],
+                [
+                  "2027-03-19",
+                  "2027-03-29"
+                ],
+                [
+                  "2027-06-15",
+                  "2027-08-31"
+                ]
+              ]
+            },
+            {
+              "id": "cierre-parque-tayrona",
+              "ranges": [
+                [
+                  "2027-02-01",
+                  "2027-02-15"
+                ],
+                [
+                  "2027-06-01",
+                  "2027-06-15"
+                ],
+                [
+                  "2027-10-19",
+                  "2027-11-02"
+                ]
+              ]
+            }
+          ],
+          "capacity": 12,
+          "summary": {
+            "es": "Todo el velero Anna Lezah para tu grupo, hasta 12 personas.",
+            "en": "The entire Anna Lezah sailboat for your group, up to 12 people."
+          },
+          "description": {
+            "es": "Navega en un velero clásico por la costa del Parque Tayrona hasta Bahía Concha. Snorkel, paddle board, playa y almuerzo.",
+            "en": "Sail on a classic sailboat along the coast of Parque Tayrona to Bahía Concha. Snorkel, paddle board, beach, and lunch."
+          },
+          "photos": [
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/anna-pasadia-1-bahia.jpg",
+              "alt": null,
+              "cover": true,
+              "order": 0
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/anna-pasadia-2-vela.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 1
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/anna-pasadia-0-navegando.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 2
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/comun-almuerzo.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 3
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-pasadia-4-paddle.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 4
+            }
+          ]
         }
       ],
       "from_price": {
-        "amount": 246000,
+        "amount": 256000,
         "unit": "adult",
         "season": "baja"
       },
@@ -544,69 +1007,198 @@
       "slug": "atardecer-velero-santa-marta",
       "name": {
         "es": "Atardecer en velero por la bahía de Santa Marta",
-        "en": "Sunset sail in Santa Marta bay"
+        "en": "Sunset sailing in the bay of Santa Marta"
       },
       "summary": {
-        "es": "Zarpamos de la marina a vela y motor, pasamos El Morro y fondeamos en la bahía de Taganga para ver la puesta de sol.",
-        "en": "Sail past El Morro and anchor in Taganga bay for the sunset. Two drinks and a snack included."
+        "es": "Navega a vela frente a Santa Marta y Taganga mientras cae el sol.",
+        "en": "Sail in front of Santa Marta and Taganga as the sun sets."
       },
       "subtitle": {
-        "es": "Zarpamos de la marina a vela y motor, pasamos El Morro y fondeamos en la bahía de Taganga para ver la puesta de sol.",
-        "en": "Sail past El Morro and anchor in Taganga bay for the sunset. Two drinks and a snack included."
+        "es": "Navega a vela frente a Santa Marta y Taganga mientras cae el sol.",
+        "en": "Sail in front of Santa Marta and Taganga as the sun sets."
       },
-      "description": null,
-      "highlight": null,
+      "description": {
+        "es": "Zarpa en un velero clásico desde la Marina Internacional, recorre la bahía de Santa Marta hasta Taganga y mira el atardecer desde el mar, con bebidas y snacks a bordo.",
+        "en": "Set sail on a classic sailboat from the International Marina, cruise the bay of Santa Marta to Taganga and watch the sunset from the sea, with drinks and snacks on board."
+      },
+      "highlight": {
+        "es": "Pide tus bebidas adicionales por adelantado y obtén descuento: six-pack de cerveza nacional.",
+        "en": "Order your additional drinks in advance and get a discount: six-pack of national beer."
+      },
       "highlights": {
         "es": [
-          "Puesta de sol desde el agua",
-          "Navegación a vela pasando El Morro"
+          "Es la mejor hora para estar en el mar: baja el calor, sube la brisa y la ciudad se ve distinta desde el agua.",
+          "Recorremos la bahía de Santa Marta y la costa hasta Taganga a vela, sin afán, con música suave y algo de tomar.",
+          "El momento fuerte es cuando el sol se esconde detrás del horizonte y el cielo cambia de color: llévate la cámara.",
+          "Ideal para parejas, amigos o para cerrar el viaje con algo especial."
+        ],
+        "en": [
+          "It's the best time to be at sea: the heat drops, the breeze picks up and the city looks different from the water.",
+          "We sail the bay of Santa Marta and the coast to Taganga, effortlessly, with soft music and something to drink.",
+          "The highlight is when the sun hides behind the horizon and the sky changes color: bring your camera.",
+          "Ideal for couples, friends or to end the trip with something special."
         ]
       },
       "itinerary": {
         "es": [
           {
             "time": "4:30 p. m.",
-            "text": "Salida desde la marina, a vela y motor, pasando El Morro."
+            "text": "Llegada al muelle de charters de la Marina Internacional"
           },
           {
-            "time": "Atardecer",
-            "text": "Fondeamos en la bahía de Taganga para ver la puesta de sol."
+            "time": "4:45 p. m.",
+            "text": "Zarpe a vela por la bahía de Santa Marta"
           },
           {
-            "time": "7:00 p. m. aprox.",
-            "text": "Regreso a la marina."
+            "time": "5:15 p. m.",
+            "text": "Navegación frente a Taganga"
+          },
+          {
+            "time": "5:45 p. m.",
+            "text": "Atardecer desde el mar"
+          },
+          {
+            "time": "7:00 p. m.",
+            "text": "Regreso a la marina"
+          }
+        ],
+        "en": [
+          {
+            "time": "4:30 p. m.",
+            "text": "Arrival at the charter dock of the International Marina"
+          },
+          {
+            "time": "4:45 p. m.",
+            "text": "Sailing departure through the bay of Santa Marta"
+          },
+          {
+            "time": "5:15 p. m.",
+            "text": "Sailing in front of Taganga"
+          },
+          {
+            "time": "5:45 p. m.",
+            "text": "Sunset from the sea"
+          },
+          {
+            "time": "7:00 p. m.",
+            "text": "Return to the marina"
           }
         ]
       },
       "includes": {
         "es": [
-          "Código QR de entrada a la marina",
-          "2 bebidas",
-          "Snack",
-          "Chalecos salvavidas"
+          "2 cervezas o bebidas sin alcohol",
+          "Snacks",
+          "Baño a bordo",
+          "Tripulación profesional",
+          "Impuestos, tasas y seguro marítimo"
+        ],
+        "en": [
+          "2 beers or non-alcoholic drinks",
+          "Snacks",
+          "Onboard bathroom",
+          "Professional crew",
+          "Taxes, fees, and maritime insurance"
         ]
       },
-      "excludes": null,
-      "bring": null,
-      "checkin": null,
-      "notices": null,
-      "faqs": null,
+      "excludes": {
+        "es": [
+          "Bebidas adicionales",
+          "Wifi a bordo (COP 10.000)"
+        ],
+        "en": [
+          "Additional drinks",
+          "Wifi onboard (COP 10.000)"
+        ]
+      },
+      "bring": {
+        "es": [
+          "Ropa cómoda",
+          "Chaqueta liviana o buzo",
+          "Gafas de sol",
+          "Efectivo para extras"
+        ],
+        "en": [
+          "Comfortable clothing",
+          "Light jacket or sweater",
+          "Sunglasses",
+          "Cash for extras"
+        ]
+      },
+      "checkin": {
+        "es": "Llega a las 4:30 p.m. al muelle de charters, al final de la zona de restaurantes de la Marina Internacional de Santa Marta, y pregunta por Tayrona Sailing: te indicamos tu velero.",
+        "en": "Arrive at 4:30 p.m. at the charter dock, at the end of the restaurant area of the Santa Marta International Marina, and ask for Tayrona Sailing: we'll show you your sailboat."
+      },
+      "notices": {
+        "es": [
+          "Depende del clima: si la Capitanía restringe la navegación, te ofrecemos otra fecha o el reembolso total.",
+          "Operamos 3 veleros: el barco puede cambiar según la ocupación."
+        ],
+        "en": [
+          "Depends on the weather: if the Capitanía de Puerto restricts navigation, we offer you another date or a full refund.",
+          "We operate 3 sailboats: the boat may change depending on occupancy."
+        ]
+      },
+      "faqs": {
+        "es": [
+          {
+            "q": "¿A qué hora debo llegar?",
+            "a": "A las 4:30 p.m. al muelle de charters de la Marina Internacional de Santa Marta."
+          },
+          {
+            "q": "¿Se puede nadar?",
+            "a": "No, el atardecer es solo de navegación por la bahía."
+          },
+          {
+            "q": "¿En qué velero voy?",
+            "a": "Salimos primero en Sonata; si se llena, abrimos Dragon Lady o Anna Lezah. Si quieres el barco solo para tu grupo, escoge la opción Privado."
+          }
+        ],
+        "en": [
+          {
+            "q": "What time should I arrive?",
+            "a": "At 4:30 p.m. at the charter dock of the Marina Internacional de Santa Marta."
+          },
+          {
+            "q": "Is swimming allowed?",
+            "a": "No, the sunset is just a navigation through the bay."
+          },
+          {
+            "q": "Which sailboat will I be on?",
+            "a": "We set sail first on Sonata; if it's full, we open Dragon Lady or Anna Lezah. If you want the boat just for your group, choose the Private option."
+          }
+        ]
+      },
       "photos": [
         {
-          "url": "https://travesia-8fv.pages.dev/fotos/atardecer.jpg",
-          "alt": {
-            "es": "Velero al atardecer en la bahía"
-          },
+          "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-1.jpg",
+          "alt": null,
           "cover": true,
           "order": 0
         },
         {
-          "url": "https://travesia-8fv.pages.dev/fotos/dragon-lady.jpg",
-          "alt": {
-            "es": "Veleros al atardecer frente a Santa Marta"
-          },
+          "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-2.jpg",
+          "alt": null,
           "cover": false,
           "order": 1
+        },
+        {
+          "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-3.jpg",
+          "alt": null,
+          "cover": false,
+          "order": 2
+        },
+        {
+          "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-4-noche.jpg",
+          "alt": null,
+          "cover": false,
+          "order": 3
+        },
+        {
+          "url": "https://travesia-8fv.pages.dev/fotos/exp/comun-sunset-flota.jpg",
+          "alt": null,
+          "cover": false,
+          "order": 4
         }
       ],
       "seo": {
@@ -618,6 +1210,24 @@
       "meeting_point": {
         "es": "Muelle de charters, al final de la zona de restaurantes de la Marina Internacional de Santa Marta. Llega a las 4:30 p.m.",
         "en": "Charter dock, at the end of the restaurant area of Marina Internacional de Santa Marta. Arrive at 4:30 p.m."
+      },
+      "meeting_location": {
+        "name": "Tayrona Sailing",
+        "address": "ENTRADA PRINCIPAL Marina internacional de, Santa Marta, Magdalena",
+        "lat": 11.240311,
+        "lng": -74.216705
+      },
+      "requirements": {
+        "es": "Desde 3 años. Menores de 18 deben ir con su padre, madre o acudiente.",
+        "en": "From 3 years old. Minors under 18 must be accompanied by their father, mother, or guardian."
+      },
+      "restrictions": {
+        "es": "No se recomienda para personas con lesiones de columna. No se permite ingresar comida ni bebidas a la marina.",
+        "en": "Not recommended for people with spinal injuries. No outside food or drinks are allowed in the marina."
+      },
+      "cancellation": {
+        "es": "Cancelación gratis hasta 24 h antes. Si se cancela por clima o Capitanía: otra fecha o reembolso total.",
+        "en": "Free cancellation up to 24 hours in advance. If canceled due to weather or Capitanía: alternative date or full refund."
       },
       "options": [
         {
@@ -638,17 +1248,60 @@
               "child": 110000,
               "infant": 0
             },
-            "alta": {
-              "adult": 0,
-              "child": 0,
+            "temporada-alta": {
+              "adult": 140000,
+              "child": 110000,
+              "infant": 0
+            },
+            "cierre-parque-tayrona": {
+              "adult": 140000,
+              "child": 110000,
               "infant": 0
             }
           },
           "example_price": false,
-          "summary": null,
-          "description": null,
-          "photos": null,
-          "capacity": null
+          "seasons": [],
+          "capacity": 26,
+          "summary": {
+            "es": "Navega a vela frente a Santa Marta y Taganga mientras cae el sol.",
+            "en": "Sail in front of Santa Marta and Taganga as the sun sets."
+          },
+          "description": {
+            "es": "Zarpa en un velero clásico desde la Marina Internacional, recorre la bahía de Santa Marta hasta Taganga y mira el atardecer desde el mar, con bebidas y snacks a bordo.",
+            "en": "Set sail on a classic sailboat from the International Marina, cruise the bay of Santa Marta to Taganga and watch the sunset from the sea, with drinks and snacks on board."
+          },
+          "photos": [
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-1.jpg",
+              "alt": null,
+              "cover": true,
+              "order": 0
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-2.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 1
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-3.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 2
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-4-noche.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 3
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/comun-sunset-flota.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 4
+            }
+          ]
         },
         {
           "id": "sonata",
@@ -663,15 +1316,56 @@
             "baja": {
               "boat": 1800000
             },
-            "alta": {
-              "boat": 0
+            "temporada-alta": {
+              "boat": 1800000
+            },
+            "cierre-parque-tayrona": {
+              "boat": 1800000
             }
           },
-          "example_price": true,
-          "summary": null,
-          "description": null,
-          "photos": null,
-          "capacity": null
+          "example_price": false,
+          "seasons": [],
+          "capacity": 26,
+          "summary": {
+            "es": "Todo el velero Sonata para tu grupo, hasta 26 personas.",
+            "en": "The entire sailboat Sonata for your group, up to 26 people."
+          },
+          "description": {
+            "es": "Zarpa en un velero clásico desde la Marina Internacional, recorre la bahía de Santa Marta hasta Taganga y mira el atardecer desde el mar, con bebidas y snacks a bordo.",
+            "en": "Set sail on a classic sailboat from the International Marina, cruise the bay of Santa Marta to Taganga and watch the sunset from the sea, with drinks and snacks on board."
+          },
+          "photos": [
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-1.jpg",
+              "alt": null,
+              "cover": true,
+              "order": 0
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-2.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 1
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-3.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 2
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/sonata-sunset-4-noche.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 3
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/comun-sunset-flota.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 4
+            }
+          ]
         },
         {
           "id": "dragon",
@@ -686,15 +1380,44 @@
             "baja": {
               "boat": 1600000
             },
-            "alta": {
-              "boat": 0
+            "temporada-alta": {
+              "boat": 1600000
+            },
+            "cierre-parque-tayrona": {
+              "boat": 1600000
             }
           },
-          "example_price": true,
-          "summary": null,
-          "description": null,
-          "photos": null,
-          "capacity": null
+          "example_price": false,
+          "seasons": [],
+          "capacity": 20,
+          "summary": {
+            "es": "Todo el velero Dragon Lady para tu grupo, hasta 20 personas.",
+            "en": "The entire Dragon Lady sailboat for your group, up to 20 people."
+          },
+          "description": {
+            "es": "Zarpa en un velero clásico desde la Marina Internacional, recorre la bahía de Santa Marta hasta Taganga y mira el atardecer desde el mar, con bebidas y snacks a bordo.",
+            "en": "Set sail on a classic sailboat from the International Marina, cruise the bay of Santa Marta to Taganga and watch the sunset from the sea, with drinks and snacks on board."
+          },
+          "photos": [
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/dragon-sunset-1-clientes.jpg",
+              "alt": null,
+              "cover": true,
+              "order": 0
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/comun-sunset-flota.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 1
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/dragon-sunset-2-panorama.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 2
+            }
+          ]
         },
         {
           "id": "anna",
@@ -709,15 +1432,44 @@
             "baja": {
               "boat": 1400000
             },
-            "alta": {
-              "boat": 0
+            "temporada-alta": {
+              "boat": 1400000
+            },
+            "cierre-parque-tayrona": {
+              "boat": 1400000
             }
           },
-          "example_price": true,
-          "summary": null,
-          "description": null,
-          "photos": null,
-          "capacity": null
+          "example_price": false,
+          "seasons": [],
+          "capacity": 12,
+          "summary": {
+            "es": "Todo el velero Anna Lezah para tu grupo, hasta 12 personas.",
+            "en": "The entire Anna Lezah sailboat for your group, up to 12 people."
+          },
+          "description": {
+            "es": "Zarpa en un velero clásico desde la Marina Internacional, recorre la bahía de Santa Marta hasta Taganga y mira el atardecer desde el mar, con bebidas y snacks a bordo.",
+            "en": "Set sail on a classic sailboat from the International Marina, cruise the bay of Santa Marta to Taganga and watch the sunset from the sea, with drinks and snacks on board."
+          },
+          "photos": [
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/anna-sunset-1.jpg",
+              "alt": null,
+              "cover": true,
+              "order": 0
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/comun-sunset-flota.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 1
+            },
+            {
+              "url": "https://travesia-8fv.pages.dev/fotos/exp/anna-pasadia-0-navegando.jpg",
+              "alt": null,
+              "cover": false,
+              "order": 2
+            }
+          ]
         }
       ],
       "from_price": {
@@ -728,5 +1480,5 @@
       "booking_url": "https://travesia-8fv.pages.dev/widget/?operator=tayrona-sailing&product=sunset"
     }
   ],
-  "updated_at": "2026-11-30T07:23:55.749Z"
+  "updated_at": "2026-11-30T18:27:05.565Z"
 }
