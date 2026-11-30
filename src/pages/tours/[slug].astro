@@ -1,0 +1,111 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import TourCard from '../../components/TourCard.astro';
+import Scene from '../../components/Scene.astro';
+import ReservaBox from '../../components/ReservaBox.astro';
+import { tours, fleet, company, cop, rules } from '../../data/site.js';
+import { CONFIG } from '../../data/booking.js';
+export function getStaticPaths() {
+  return tours.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props;
+const others = tours.filter((x) => x.slug !== t.slug).slice(0, 3);
+const showBoats = t.slug !== 'lanchas-yates-privados';
+const P = CONFIG.products;
+const boatSlug = { sonata: 'sonata', dragon: 'dragon-lady', anna: 'anna-lezah' };
+---
+<Layout title={`${t.seoTitle || t.name} | Tayrona Sailing`} description={`${t.lead} Desde ${cop(t.from)} COP ${t.unit}. Salida desde la Marina Santa Marta.`}>
+  <section class="band" style="padding-bottom:0">
+    <div class="wrap">
+      <p class="small"><a href="/tours/">Tours</a> / {t.name}</p>
+      <span class={t.kind === 'Privado' ? 'tag priv' : 'tag'}>{t.kind}</span>
+      <h1 style="margin-top:10px">{t.name}</h1>
+      <p class="soft" style="font-size:19px">{t.lead}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split tourgrid">
+      <div>
+        <Photo label={t.imgAlt || t.name} src={t.img} eager />
+        <div class="trust" style="margin:28px 0">
+          <div><b>Embarcación</b>{t.boatLabel}</div>
+          <div><b>Capacidad</b>Hasta {t.pax} personas</div>
+          <div><b>Horario</b>{t.duration}</div>
+          <div><b>Salida</b>Marina Santa Marta</div>
+        </div>
+
+        {t.highlight && <p class="tbcnote" style="font-size:16px">{t.highlight}</p>}
+        {t.description && <p style="font-size:18px">{t.description}</p>}
+        {t.highlights?.length > 0 && <ul class="checks" style="margin-bottom:28px">{t.highlights.map((h) => <li><b>{h}</b></li>)}</ul>}
+
+        {t.prices.length > 0 && (
+          <>
+            <h2>Precios</h2>
+            <table><tbody>{t.prices.map(([l, v]) => <tr><td>{l}</td><td class="n">{v ? cop(v) : 'Gratis'}</td></tr>)}</tbody></table>
+            <p class="small soft" style="margin-top:8px">Precios en pesos colombianos. Los compartidos son por persona; los privados, por el barco completo.</p>
+            {t.examplePrices && <p class="tbcnote">Precios de los privados de ejemplo, por confirmar.</p>}
+          </>
+        )}
+
+        {t.privateTable && (
+          <>
+            <h2>Precios por barco</h2>
+            <div class="scroll"><table class="matrix">
+              <thead><tr><th>Velero</th><th>Pasadía</th><th>Atardecer</th></tr></thead>
+              <tbody>{Object.entries(CONFIG.boats).map(([k, b]) => (
+                <tr><td><a href={`/flota/${boatSlug[k]}/`}>{b.name}</a>, hasta {b.cap}</td><td class="n">{cop(P.pasadia.privates[k])}</td><td class="n">{cop(P.sunset.privates[k])}</td></tr>
+              ))}</tbody>
+            </table></div>
+            <p class="small soft" style="margin-top:8px">Precios en pesos colombianos por el barco completo.</p>
+            {t.examplePrices && <p class="tbcnote">Precios de ejemplo, por confirmar.</p>}
+          </>
+        )}
+
+        <h2 style="margin-top:36px">Cómo es</h2>
+        <ol class="sched">{t.schedule.map(([h, d]) => <li><b>{h}</b><span>{d}</span></li>)}</ol>
+        {t.slug === 'pasadia-velero-bahia-concha' && <div class="mapbox"><Scene /></div>}
+
+        <h2 style="margin-top:36px">Qué incluye</h2>
+        <ul class="checks">{t.includes.map((i) => <li>{i}</li>)}</ul>
+        {t.excludes?.length > 0 && <><h3>No incluye</h3><ul>{t.excludes.map((i) => <li>{i}</li>)}</ul></>}
+        {t.bring?.length > 0 && <><h2 style="margin-top:36px">Qué llevar</h2><ul>{t.bring.map((i) => <li>{i}</li>)}</ul></>}
+        {t.gallery?.length > 0 && <div class="gallery" style="grid-template-columns:repeat(2,minmax(0,1fr))">{t.gallery.map((g) => <img src={g.url} alt={g.alt} loading="lazy" />)}</div>}
+
+        <h2 style="margin-top:36px">Punto de encuentro</h2>
+        <p>{company.meeting}</p>
+
+        {t.notices?.length > 0 && <><h2 style="margin-top:36px">Importante</h2>{t.notices.map((n) => <p>{n}</p>)}</>}
+
+        {t.faqs?.length > 0 && <><h2 style="margin-top:36px">Preguntas frecuentes</h2>{t.faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</>}
+
+        <h2 style="margin-top:36px">Antes de ir</h2>
+        <ul>{rules.map((r) => <li>{r}</li>)}</ul>
+
+        {showBoats && (
+          <>
+            <h2 style="margin-top:36px">Los veleros</h2>
+            <div class="trust">{fleet.map((b) => <div><b><a href={`/flota/${b.slug}/`}>{b.name}</a></b><span class="soft">{b.model}, {b.year}. Hasta {b.pax} personas.</span></div>)}</div>
+          </>
+        )}
+      </div>
+      <aside class="booking" id="reservar">
+        {t.box ? (
+          <>
+            <ReservaBox product={t.box.product} option={t.box.option} tabs={t.box.tabs} />
+            <p class="small soft" style="margin:10px 4px 0">Cancelación sin costo hasta 72 horas antes. <a href="/preguntas/#politicas">Ver políticas</a></p>
+          </>
+        ) : (
+          <>
+            <p class="soft small" style="margin:0">Desde, {t.unit}</p>
+            <p class="big" style="margin:0 0 12px">{cop(t.from)} <span class="small soft">COP</span></p>
+            <a class="btn wa" style="width:100%" href={`https://wa.me/${company.wa}?text=${encodeURIComponent('Hola, quiero cotizar: ' + t.name)}`}>Cotizar por WhatsApp</a>
+          </>
+        )}
+      </aside>
+    </div>
+  </section>
+  <section class="band panel">
+    <div class="wrap"><h2>Otros tours</h2><div class="grid" style="margin-top:24px">{others.map((o) => <TourCard t={o} />)}</div></div>
+  </section>
+</Layout>

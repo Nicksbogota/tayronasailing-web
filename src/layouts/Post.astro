@@ -1,0 +1,21 @@
+---
+import Layout from './Layout.astro';
+import { company } from '../data/site.js';
+const { frontmatter } = Astro.props;
+---
+<Layout title={`${frontmatter.title} | Tayrona Sailing`} description={frontmatter.description}>
+  <article class="band">
+    <div class="wrap post">
+      <p class="small"><a href="/blog/">Blog</a></p>
+      <h1>{frontmatter.title}</h1>
+      <p class="soft" style="font-size:19px">{frontmatter.description}</p>
+      <slot />
+      <div class="panel" style="padding:22px;border-radius:16px;margin-top:40px">
+        <h3>¿Listo para navegar?</h3>
+        <p>Pasadías, atardeceres y veleros privados desde la Marina Santa Marta.</p>
+        <a class="btn primary" href="/tours/">Ver tours</a>
+        <a class="btn wa" href={`https://wa.me/${company.wa}`} style="margin-left:8px">WhatsApp</a>
+      </div>
+    </div>
+  </article>
+</Layout>

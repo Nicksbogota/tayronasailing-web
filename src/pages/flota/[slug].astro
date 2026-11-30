@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import ReservaBox from '../../components/ReservaBox.astro';
+import { fleet, cop, tours } from '../../data/site.js';
+import { catalog } from '../../data/catalog.js';
+import { CONFIG, boatKey } from '../../data/booking.js';
+export function getStaticPaths() {
+  return fleet.map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+const { b } = Astro.props;
+const k = boatKey[b.name];
+const P = CONFIG.products;
+---
+<Layout title={`Velero ${b.name} privado en Santa Marta | Tayrona Sailing`} description={`Alquila el velero ${b.name} para tu grupo, hasta ${b.pax} personas: pasadía a Bahía Concha o atardecer por la bahía de Santa Marta.`}>
+  <section class="band" style="padding-bottom:0">
+    <div class="wrap">
+      <p class="small"><a href="/flota/">Flota</a> / {b.name}</p>
+      <span class="tag priv">Privado</span>
+      <h1 style="margin-top:10px">Velero {b.name}</h1>
+      <p class="soft" style="font-size:19px">{b.note}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split tourgrid">
+      <div>
+        <Photo label={`Velero ${b.name}`} src={b.img} eager />
+        <h2 style="margin-top:32px">Precios en privado</h2>
+        <table><tbody>
+          {tours.filter((t) => t.box && t.kind !== 'Privado').map((t) => <tr><td><a href={`/tours/${t.slug}/`}>{t.name}</a> · {t.duration}</td><td class="n">{cop(P[t.id].privates[k])}</td></tr>)}
+        </tbody></table>
+        <p class="small soft" style="margin-top:8px">Precio en pesos colombianos por el barco completo, hasta {b.pax} personas.</p>
+        {catalog.products.some((p) => p.options.some((o) => o.resource === k && o.example_price)) && <p class="tbcnote">Precios de ejemplo, por confirmar.</p>}
+        <h2 style="margin-top:32px">Ficha del barco</h2>
+        <table><tbody>
+          <tr><td>Modelo</td><td class="n">{b.model}</td></tr>
+          <tr><td>Año</td><td class="n">{b.year}</td></tr>
+          <tr><td>Eslora</td><td class="n">{b.length ?? <span class="tbc">por confirmar</span>}</td></tr>
+          <tr><td>Capacidad</td><td class="n">{b.pax} personas</td></tr>
+          <tr><td>Aparejo</td><td class="n">{b.rig ?? <span class="tbc">por confirmar</span>}</td></tr>
+        </tbody></table>
+        <p style="margin-top:24px">Qué incluye y cómo es cada recorrido: en la página de cada tour (enlaces en la tabla).</p>
+      </div>
+      <aside class="booking" id="reservar">
+        <ReservaBox product="pasadia" option={k} tabs={true} />
+      </aside>
+    </div>
+  </section>
+</Layout>

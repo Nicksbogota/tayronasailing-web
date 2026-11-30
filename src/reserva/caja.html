@@ -1,0 +1,229 @@
+<!doctype html>
+<!-- ============================================================
+  Caja de reserva · Tayrona Sailing (versión de prueba)
+  Pega TODO este código en tu página (Wix: Agregar › Código embebido › Insertar HTML).
+  Esta versión NO cobra ni revisa cupos: la reserva llega a tu WhatsApp para confirmarla.
+  Para cambiar precios, horarios o con qué opción abre, edita solo el bloque CONFIG.
+
+  Ajustes para tayronasailing.com (no cambian cómo funciona en Wix):
+  - Se puede abrir con parámetros en la dirección, que mandan sobre "start":
+      ?product=pasadia|sunset  &option=shared|sonata|dragon|anna  &tabs=0  &lang=es|en
+  - Le avisa a la página que la contiene qué alto tiene, para que no quede con barra de desplazamiento.
+  - Colores y letra de la marca, con modo oscuro (sigue al de la página).
+  - Si el navegador bloquea la ventana de WhatsApp, muestra un enlace para abrirla.
+============================================================ -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reserva · Tayrona Sailing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--accent:#0b3a52;--accent-2:#082c3e;--cta:#fecb4b;--ctafg:#1d1600;--fg:#10283a;--muted:#4c6372;--line:#d4e3e7;--bg:#ffffff;--soft:#eef6f7;--card:#ffffff;--dayoff:#b5c4ca;--bad:#b3412e;--ok:#2f7d4f}
+  :root.dark{--accent:#01a2ac;--accent-2:#018a93;--fg:#e9f2f5;--muted:#a9c0ca;--line:#1d4559;--bg:#07202d;--soft:#0c2e40;--card:#0c2e40;--dayoff:#3c5968}
+  html{color-scheme:light}:root.dark{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "Red Hat Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h2,.tabs b,.tot{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif}
+  .box{max-width:460px;margin:0 auto;padding:16px;display:grid;gap:14px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .lang{display:flex;gap:2px;background:var(--soft);border-radius:999px;padding:2px}
+  .lang button{border:0;background:none;padding:4px 10px;border-radius:999px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer}
+  .lang button.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .tabs button,.opt,.day,.qbtn,.cta,.navb{font:inherit;cursor:pointer}
+  .tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px;text-align:left;color:var(--fg)}
+  .tabs button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+  .tabs b{display:block;font-size:14px}.tabs small{color:var(--muted)}
+  h2{margin:0;font-size:20px;line-height:1.2}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .lbl{font-weight:700;font-size:13px;margin-bottom:6px}
+  .opts{display:grid;gap:6px}
+  .opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);text-align:left}
+  .opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+  .opt small{display:block;color:var(--muted)}
+  .opt .p{font-weight:700;white-space:nowrap}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .dow{font-size:11px;color:var(--muted);padding:2px 0}
+  .day{border:0;border-radius:9px;padding:9px 0;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--fg);font-weight:600}
+  .day:disabled{background:none;color:var(--dayoff);cursor:default;font-weight:400}
+  .day.sel{background:var(--accent);color:#fff}
+  .dark .day{background:color-mix(in srgb,var(--accent) 22%,var(--card))}
+  .mrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .navb{border:1px solid var(--line);background:var(--card);border-radius:8px;width:32px;height:32px;color:var(--fg)}
+  .navb:disabled{opacity:.35;cursor:default}
+  .qty{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .qty:last-child{border-bottom:0}
+  .qty small{display:block;color:var(--muted)}
+  .step{display:flex;align-items:center;gap:10px}
+  .qbtn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:18px;color:var(--fg)}
+  .qbtn:disabled{opacity:.35;cursor:default}
+  .num{font-variant-numeric:tabular-nums}
+  .note{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--muted)}
+  .tot{display:flex;justify-content:space-between;font-weight:700;font-size:17px;border-top:1px solid var(--line);padding-top:10px}
+  input[type=text],input[type=tel]{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;color:var(--fg);background:var(--card)}
+  input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
+  .cta{border:0;border-radius:999px;padding:14px;background:var(--cta);color:var(--ctafg);font-weight:700;font-size:16px;width:100%}
+  .cta:disabled{background:var(--soft);color:var(--muted);cursor:default}
+  .walink{display:block;text-align:center;border-radius:999px;padding:13px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none}
+  .hint{font-size:12px;color:var(--muted);text-align:center}
+  .err{color:var(--bad);font-size:13px}
+</style>
+</head>
+<body>
+<div class="box" id="app" aria-live="polite"></div>
+<script>
+/* ======================= CONFIG: edita aquí ======================= */
+const CONFIG = {
+  whatsapp: '573142514625',          // número que recibe las reservas (sin + ni espacios)
+  start: { product: 'pasadia', option: 'shared' },   // con qué abre: product 'pasadia' o 'sunset'; option 'shared', 'sonata', 'dragon', 'anna'
+  showProductTabs: true,             // false = solo muestra el producto de "start" (útil en la página de cada producto)
+  daysAhead: 120,                    // hasta cuántos días adelante se puede reservar
+  minHoursBefore: 12,                // no deja reservar el mismo día si faltan menos de estas horas
+  products: {
+    pasadia: {
+      name: { es: 'Velero a Bahía Concha en el Parque Tayrona', en: 'Sailboat to Bahía Concha, Tayrona Park' },
+      sub:  { es: '7 h · Salida 9:30 a.m. desde la Marina Internacional', en: '7 h · Departs 9:30 a.m. from Marina Internacional' },
+      time: '09:30',
+      shared: { adult: 260000, child: 220000 },       // precio por persona
+      privates: { sonata: 4800000, dragon: 4600000, anna: 4400000 }   // precio por barco
+    },
+    sunset: {
+      name: { es: 'Atardecer en velero por la bahía de Santa Marta', en: 'Sunset sail in Santa Marta bay' },
+      sub:  { es: '2,5 h · Salida 4:30 p.m. desde la Marina Internacional', en: '2.5 h · Departs 4:30 p.m. from Marina Internacional' },
+      time: '16:30',
+      shared: { adult: 140000, child: 110000 },
+      privates: { sonata: 1800000, dragon: 1600000, anna: 1400000 }
+    }
+  },
+  boats: { sonata: { name: 'Sonata', cap: 26 }, dragon: { name: 'Dragon Lady', cap: 20 }, anna: { name: 'Anna Lezah', cap: 12 } }
+};
+/* ================================================================== */
+
+const T = {
+  es: { pick:'Escoge tu opción', shared:'Compartido', sharedSub:'Precio por persona · velero Sonata o similar', from:'desde', priv:'Privado', privSub:n=>'Todo el barco para tu grupo · hasta '+n,
+        date:'Fecha', adults:'Adultos', adultsN:'14 años o más', kids:'Niños', kidsN:'3 a 13 años', babies:'Bebés', babiesN:'Menores de 3, gratis', people:'Personas', peopleN:n=>'Hasta '+n+' en total',
+        total:'Total', name:'Nombre del titular', phone:'Celular (opcional)', cta:'Reservar por WhatsApp', pickDate:'Elige una fecha', addPeople:'Agrega personas', addName:'Escribe tu nombre',
+        hint:'Te confirmamos la disponibilidad por WhatsApp. No se cobra nada todavía.', privNote:'Sujeto a disponibilidad del barco ese día.', max:n=>'Máximo '+n+' personas en este barco.',
+        months:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'], dows:['L','M','M','J','V','S','D'],
+        msg:'Hola Tayrona Sailing, quiero reservar:' },
+  en: { pick:'Choose your option', shared:'Shared', sharedSub:'Price per person · sailboat Sonata or similar', from:'from', priv:'Private', privSub:n=>'The whole boat for your group · up to '+n,
+        date:'Date', adults:'Adults', adultsN:'14 years or older', kids:'Children', kidsN:'3 to 13 years', babies:'Infants', babiesN:'Under 3, free', people:'People', peopleN:n=>'Up to '+n+' in total',
+        total:'Total', name:'Lead traveler name', phone:'Phone (optional)', cta:'Book on WhatsApp', pickDate:'Pick a date', addPeople:'Add people', addName:'Enter your name',
+        hint:'We confirm availability on WhatsApp. Nothing is charged yet.', privNote:'Subject to boat availability that day.', max:n=>'Maximum '+n+' people on this boat.',
+        months:['January','February','March','April','May','June','July','August','September','October','November','December'], dows:['M','T','W','T','F','S','S'],
+        msg:'Hi Tayrona Sailing, I would like to book:' }
+};
+const S = {
+  lang: (navigator.language||'es').toLowerCase().startsWith('es') ? 'es' : 'en',
+  product: CONFIG.start.product, option: CONFIG.start.option,
+  date: null, month: null, ad: 2, ni: 0, be: 0, name: '', phone: ''
+};
+const today = new Date(); today.setHours(0,0,0,0);
+S.month = new Date(today.getFullYear(), today.getMonth(), 1);
+const t = () => T[S.lang];
+const P = () => CONFIG.products[S.product];
+const money = n => 'COP ' + Math.round(n).toLocaleString('es-CO');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const isPriv = () => S.option !== 'shared';
+const cap = () => isPriv() ? CONFIG.boats[S.option].cap : 99;
+const pax = () => S.ad + S.ni;
+function total(){ const p = P(); return isPriv() ? p.privates[S.option] : S.ad * p.shared.adult + S.ni * p.shared.child; }
+function dayOk(d){
+  const last = new Date(today); last.setDate(last.getDate() + CONFIG.daysAhead);
+  if (d < today || d > last) return false;
+  const [h, m] = P().time.split(':').map(Number), dep = new Date(d); dep.setHours(h, m, 0, 0);
+  return dep.getTime() - Date.now() >= CONFIG.minHoursBefore * 3600000;
+}
+function fmtDate(k){ const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString(S.lang === 'es' ? 'es-CO' : 'en-US', {weekday:'long', day:'numeric', month:'long', year:'numeric'}); }
+function fmt12(hm){ const [h,m] = hm.split(':').map(Number); return ((h+11)%12+1)+':'+String(m).padStart(2,'0')+(h<12?' a.m.':' p.m.'); }
+
+function render(){
+  const L = t(), p = P(), a = document.getElementById('app');
+  const tabs = CONFIG.showProductTabs ? '<div class="tabs" role="tablist">' + Object.entries(CONFIG.products).map(([id, x]) =>
+      '<button role="tab" aria-selected="'+(S.product===id)+'" class="'+(S.product===id?'on':'')+'" data-act="prod" data-v="'+id+'"><b>'+esc(x.name[S.lang])+'</b><small>'+esc(fmt12(x.time))+'</small></button>').join('') + '</div>' : '';
+  const opt = (id, lab, sub, price) => '<button class="opt'+(S.option===id?' on':'')+'" data-act="opt" data-v="'+id+'" aria-pressed="'+(S.option===id)+'"><span><b>'+lab+'</b><small>'+sub+'</small></span><span class="p num">'+price+'</span></button>';
+  const opts = opt('shared', L.shared, L.sharedSub, L.from+' '+money(p.shared.adult))
+    + Object.entries(p.privates).map(([b, price]) => opt(b, L.priv+' · '+esc(CONFIG.boats[b].name), L.privSub(CONFIG.boats[b].cap), money(price))).join('');
+  // calendar
+  const m = S.month, first = new Date(m.getFullYear(), m.getMonth(), 1), lead = (first.getDay()+6)%7, days = new Date(m.getFullYear(), m.getMonth()+1, 0).getDate();
+  const prevOk = m > new Date(today.getFullYear(), today.getMonth(), 1), lastD = new Date(today); lastD.setDate(lastD.getDate()+CONFIG.daysAhead);
+  const nextOk = new Date(m.getFullYear(), m.getMonth()+1, 1) <= lastD;
+  let cal = L.dows.map(d => '<span class="dow">'+d+'</span>').join('') + '<span></span>'.repeat(lead);
+  for (let d = 1; d <= days; d++){ const dt = new Date(m.getFullYear(), m.getMonth(), d), k = key(dt), ok = dayOk(dt);
+    cal += '<button class="day'+(S.date===k?' sel':'')+'" data-act="date" data-v="'+k+'"'+(ok?'':' disabled')+' aria-label="'+esc(fmtDate(k))+'">'+d+'</button>'; }
+  const q = (k, lab, note, val, min) => '<div class="qty"><span><b>'+lab+'</b><small>'+note+'</small></span><span class="step"><button class="qbtn" data-act="q" data-v="'+k+'|-1" aria-label="−"'+(val<=min?' disabled':'')+'>−</button><b class="num" style="min-width:18px;text-align:center">'+val+'</b><button class="qbtn" data-act="q" data-v="'+k+'|1" aria-label="+"'+(k!=='be' && pax()>=cap()?' disabled':'')+'>+</button></span></div>';
+  const qtys = isPriv() ? q('ad', L.people, L.peopleN(cap()), S.ad, 1)
+    : q('ad', L.adults, L.adultsN, S.ad, 0) + q('ni', L.kids, L.kidsN, S.ni, 0) + q('be', L.babies, L.babiesN, S.be, 0);
+  const missing = !S.date ? L.pickDate : pax() < 1 ? L.addPeople : !S.name.trim() ? L.addName : '';
+  a.innerHTML = '<div class="top"><span></span><div class="lang"><button class="'+(S.lang==='es'?'on':'')+'" data-act="lang" data-v="es">ES</button><button class="'+(S.lang==='en'?'on':'')+'" data-act="lang" data-v="en">EN</button></div></div>'
+    + tabs
+    + '<div><h2>'+esc(p.name[S.lang])+'</h2><div class="sub">'+esc(p.sub[S.lang])+'</div></div>'
+    + '<div><div class="lbl">'+L.pick+'</div><div class="opts">'+opts+'</div></div>'
+    + '<div><div class="mrow"><b>'+L.months[m.getMonth()]+' '+m.getFullYear()+'</b><span style="display:flex;gap:4px"><button class="navb" data-act="mon" data-v="-1" aria-label="‹"'+(prevOk?'':' disabled')+'>‹</button><button class="navb" data-act="mon" data-v="1" aria-label="›"'+(nextOk?'':' disabled')+'>›</button></span></div><div class="cal">'+cal+'</div>'
+    + (S.date ? '<div class="sub" style="margin-top:6px">'+esc(fmtDate(S.date))+' · '+fmt12(p.time)+'</div>' : '') + '</div>'
+    + '<div>'+qtys+'</div>'
+    + (isPriv() ? '<div class="note">'+L.privNote+'</div>' : '')
+    + '<div class="tot num"><span>'+L.total+(pax()?' · '+pax():'')+'</span><span>'+money(total())+'</span></div>'
+    + '<input type="text" id="nm" placeholder="'+L.name+'" value="'+esc(S.name)+'" autocomplete="name">'
+    + '<input type="tel" id="ph" placeholder="'+L.phone+'" value="'+esc(S.phone)+'" autocomplete="tel">'
+    + '<button class="cta" data-act="go"'+(missing?' disabled':'')+'>'+(missing || L.cta)+'</button>'
+    + '<div class="hint">'+L.hint+'</div>';
+}
+function send(){
+  const L = t(), p = P(), boat = isPriv() ? CONFIG.boats[S.option].name : null;
+  const lines = [L.msg, '', '• '+p.name[S.lang], '• '+(isPriv() ? L.priv+' · '+boat : L.shared), '• '+fmtDate(S.date)+' · '+fmt12(p.time),
+    isPriv() ? '• '+L.people+': '+pax() : '• '+L.adults+': '+S.ad+(S.ni?' · '+L.kids+': '+S.ni:'')+(S.be?' · '+L.babies+': '+S.be:''),
+    '• '+L.total+': '+money(total()), '', S.name.trim()+(S.phone.trim()?' · '+S.phone.trim():'')];
+  const url = 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(lines.join('\n'));
+  let w = null; try { w = window.open(url, '_blank', 'noopener'); } catch (e) {}
+  if (!w) { // si el navegador bloquea la ventana, deja un enlace para abrir WhatsApp
+    const old = document.getElementById('walink'); if (old) old.remove();
+    const a = document.createElement('a'); a.id = 'walink'; a.className = 'walink'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = S.lang === 'es' ? 'Abrir WhatsApp para enviar la reserva' : 'Open WhatsApp to send your booking';
+    document.querySelector('.cta').after(a);
+  }
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const v = b.dataset.v;
+  switch (b.dataset.act){
+    case 'lang': S.lang = v; break;
+    case 'prod': S.product = v; if (S.date && !dayOk(new Date(S.date+'T00:00'))) S.date = null; break;
+    case 'opt': S.option = v; if (v !== 'shared'){ S.ni = 0; S.be = 0; S.ad = Math.min(Math.max(S.ad, 1), cap()); } break;
+    case 'date': S.date = v; break;
+    case 'mon': S.month = new Date(S.month.getFullYear(), S.month.getMonth() + Number(v), 1); break;
+    case 'q': { const [k, d] = v.split('|'); const n = S[k] + Number(d); if (n < 0 || (k === 'ad' && isPriv() && n < 1)) return; if (Number(d) > 0 && k !== 'be' && pax() >= cap()) return; S[k] = n; break; }
+    case 'go': send(); return;
+  }
+  render();
+});
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'nm'){ const had = !!S.name.trim(); S.name = ev.target.value; if (had !== !!S.name.trim()){ const pos = ev.target.selectionStart; render(); const i = document.getElementById('nm'); i.focus(); i.setSelectionRange(pos, pos); } }
+  if (ev.target.id === 'ph') S.phone = ev.target.value;
+});
+{ // parámetros en la dirección (los usa tayronasailing.com)
+  const q = new URLSearchParams(location.search);
+  if (q.get('product')) S.product = q.get('product');
+  if (q.get('option')) S.option = q.get('option');
+  if (q.get('tabs') === '0') CONFIG.showProductTabs = false;
+  if (q.get('tabs') === '1') CONFIG.showProductTabs = true;
+  if (q.get('lang') === 'es' || q.get('lang') === 'en') S.lang = q.get('lang');
+  if (q.get('theme') === 'dark') document.documentElement.classList.add('dark');
+}
+if (!CONFIG.products[S.product]) S.product = 'pasadia';
+if (S.option !== 'shared' && !CONFIG.boats[S.option]) S.option = 'shared';
+{ const m = S.month, n = new Date(m.getFullYear(), m.getMonth()+1, 0).getDate(); let any = false; for (let d = today.getDate(); d <= n; d++) if (dayOk(new Date(m.getFullYear(), m.getMonth(), d))) any = true; if (!any) S.month = new Date(m.getFullYear(), m.getMonth()+1, 1); }
+render();
+{ // alto automático y modo oscuro de la página que la contiene
+  const post = () => { try { parent.postMessage({ type: 'ts-reserva-height', h: document.documentElement.scrollHeight }, '*'); } catch (e) {} };
+  try { new ResizeObserver(post).observe(document.body); } catch (e) {}
+  window.addEventListener('load', post);
+  window.addEventListener('message', ev => { if (ev.data && ev.data.type === 'ts-theme') document.documentElement.classList.toggle('dark', !!ev.data.dark); });
+}
+</script>
+</body>
+</html>

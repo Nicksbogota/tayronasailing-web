@@ -1,2 +1,78 @@
 # tayronasailing-web
-Website tayrona siling
+
+Sitio web de **Tayrona Sailing** (Sonata Más S.A.S., Santa Marta): paseos en velero al Parque Tayrona y por la bahía de Santa Marta. Reemplaza la página actual de Wix (tayronasailing.com).
+
+Hecho con [Astro](https://astro.build) 7 como sitio estático: HTML, CSS y un poco de JavaScript, sin base de datos. Letra Red Hat Display / Red Hat Text, colores del logo, modo claro y oscuro.
+
+## Correrlo localmente
+
+Necesita Node 22 o más reciente.
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # genera el sitio en dist/
+npm run preview   # sirve dist/ para revisarlo
+```
+
+## Publicación
+
+Todavía no está publicado. Plan: **Cloudflare Pages** conectado a este repositorio.
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Variable opcional: `TRAVESIA_CATALOG_URL` (ver abajo)
+- Después: apuntar el dominio tayronasailing.com a Cloudflare, con redirecciones 301 desde las direcciones viejas de Wix, y enviar el mapa del sitio en Google Search Console.
+
+## De dónde salen precios, horarios y contenidos
+
+Toda la información de las experiencias sale del **catálogo de Travesía** (el motor de reservas y OTA, repositorio `Nicksbogota/travesia`). El formato está descrito en el documento del proyecto **"contrato-api-catalogo-web"**.
+
+- `src/data/catalog.js` carga el catálogo:
+  - si existe la variable `TRAVESIA_CATALOG_URL`, lo descarga al publicar (por ejemplo `https://travesia-8fv.pages.dev/api/public/operators/tayrona-sailing/catalog`);
+  - si no, usa `src/data/catalog.json`, un catálogo de prueba con el mismo formato.
+- `src/data/site.js` adapta el catálogo a lo que usan las páginas. **No escribir precios ni textos de tours en el código**: se cambian en Travesía.
+- Del catálogo salen: nombres, resumen, descripción, highlights, itinerario, incluye/no incluye, qué llevar, avisos, preguntas frecuentes, fotos, horarios, opciones, precios, barcos y políticas.
+- Lo único que no sale del catálogo: la página de **lanchas y yates** (no existe en Travesía) y las páginas propias de la web (inicio, nosotros, blog).
+
+**Ojo:** el catálogo que hoy publica Travesía trae precios, temporadas y opciones, pero todavía no trae los campos del Content Builder (descripción, itinerario, fotos, etc.) ni los datos del operador (políticas, NIT, RNT). Hasta que los traiga, no definir `TRAVESIA_CATALOG_URL`: el build fallaría.
+
+## Páginas
+
+| Ruta | Qué es | Caja de reserva |
+|---|---|---|
+| `/` | Inicio: portada, botones "Reservar pasadía / atardecer / privado", tours, galería, flota, preguntas, blog | — (botones a las páginas de tour) |
+| `/tours/` | Lista de tours | — |
+| `/tours/pasadia-velero-bahia-concha/` | Velero a Bahía Concha en el Parque Tayrona | Abierta en `product=pasadia&option=shared`, sin pestañas |
+| `/tours/atardecer-velero-santa-marta/` | Atardecer en velero por la bahía de Santa Marta | Abierta en `product=sunset&option=shared`, sin pestañas |
+| `/tours/velero-privado-santa-marta/` | Velero privado (tabla de precios por barco) | Abierta en `product=pasadia&option=sonata`, con pestañas |
+| `/tours/lanchas-yates-privados/` | Lanchas y yates (contenido local) | No: cotización por WhatsApp |
+| `/flota/` y `/flota/{sonata,dragon-lady,anna-lezah}/` | Flota y página de cada barco | Abierta en el privado de ese barco, con pestañas |
+| `/nosotros/`, `/preguntas/`, `/blog/…` | Empresa, preguntas y políticas, blog | — |
+| `/en/` | Inicio en inglés | Con `lang=en` |
+| `/reserva/` | La caja de reserva de prueba (la usan las páginas en un iframe) | — |
+
+## La caja de reserva
+
+- `src/components/ReservaBox.astro` es **el único lugar** donde se inserta la reserva. Pone un iframe con `?product=…&option=…&tabs=0|1&lang=es|en`, ajusta el alto cuando la caja lo avisa y le pasa el modo oscuro.
+- Hoy apunta a `/reserva/`, la **caja de prueba** (no cobra ni revisa cupos: manda la reserva por WhatsApp al 314 251 4625). Su plantilla es `src/reserva/caja.html` y `src/pages/reserva/index.html.js` le inyecta los precios y horarios del catálogo al publicar.
+- **Para pasar al widget real de Travesía** (`https://travesia-8fv.pages.dev/widget/?product=…&option=…&lang=…`): cambiar la dirección en `src/data/booking.js` (`boxUrl`) y escuchar en `ReservaBox.astro` el aviso de alto `{ type: 'travesia:height' }` (hoy escucha `ts-reserva-height`). Así todas las reservas caen en el mismo calendario de Travesía.
+
+## Estructura
+
+```
+public/            logo, favicon y fotos (fotos/*.jpg, ya recortadas y comprimidas)
+src/
+  components/      Photo, TourCard, Scene (mapa ilustrado del recorrido), ReservaBox
+  data/            catalog.json (prueba), catalog.js (carga), booking.js (caja), site.js (adaptador)
+  layouts/         Layout (cabecera, pie, modo oscuro, SEO), Post (blog)
+  pages/           rutas del sitio (ver tabla)
+  reserva/         caja.html, plantilla de la caja de prueba
+  styles/          global.css
+```
+
+## Reglas
+
+- En la web pública solo va el número corporativo **314 251 4625**.
+- No crear un segundo sistema de reservas ni cobrar por fuera de Travesía.
+- Nombres de productos y opciones iguales a los de Travesía, GetYourGuide y Viator.

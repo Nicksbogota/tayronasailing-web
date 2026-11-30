@@ -1,0 +1,64 @@
+---
+const { lang = 'es' } = Astro.props;
+const L = lang === 'en'
+  ? { marina: 'Santa Marta Marina', morro: 'El Morro', concha: 'Bahía Concha', sierra: 'Sierra Nevada de Santa Marta' }
+  : { marina: 'Marina Santa Marta', morro: 'El Morro', concha: 'Bahía Concha', sierra: 'Sierra Nevada de Santa Marta' };
+---
+<svg class="scene" viewBox="0 0 760 520" role="img" aria-label={`${L.marina} → ${L.morro} → ${L.concha}`}>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fb6d0"/><stop offset=".7" stop-color="#bfe3e6"/><stop offset="1" stop-color="#f6e2b8"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#01a2ac"/><stop offset=".45" stop-color="#16809a"/><stop offset="1" stop-color="#0b3a52"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f7d4f"/><stop offset="1" stop-color="#1b4d36"/>
+    </linearGradient>
+    <linearGradient id="sailg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3eef1"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="300" fill="url(#sky)"/>
+  <circle cx="610" cy="96" r="38" fill="#ffe3a0"/>
+  <circle cx="610" cy="96" r="58" fill="#ffe3a0" opacity=".25"/>
+  <!-- Sierra Nevada -->
+  <path d="M0 230 L90 150 L150 190 L240 92 L300 140 L360 104 L430 170 L520 120 L600 180 L700 140 L760 170 L760 300 L0 300Z" fill="#8fb4c7"/>
+  <path d="M232 100 L240 92 L252 104 L244 108Z M352 110 L360 104 L370 114 L361 116Z" fill="#fff"/>
+  <text x="250" y="80" fill="#0b3a52" font-size="13" font-weight="600" opacity=".8">{L.sierra}</text>
+  <!-- cerros del Tayrona -->
+  <path d="M0 270 C70 230 120 250 170 238 C230 226 260 262 320 262 L320 300 L0 300Z" fill="#3c8a5b"/>
+  <path d="M430 300 C470 240 520 214 590 222 C650 228 700 196 760 204 L760 330 C700 320 640 330 560 318 C500 312 460 314 430 300Z" fill="url(#hill)"/>
+  <!-- playa -->
+  <path d="M470 318 C520 300 600 304 650 318 C600 326 520 328 470 318Z" fill="#f1e4cc"/>
+  <!-- mar -->
+  <rect y="296" width="760" height="224" fill="url(#water)"/>
+  <path d="M470 318 C520 300 600 304 650 318 C600 330 520 332 470 318Z" fill="#f1e4cc"/>
+  <g stroke="#ffffff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M40 350 h40 M120 380 h30 M200 420 h50 M60 460 h36 M620 440 h44 M520 470 h30 M690 380 h30"/>
+  </g>
+  <!-- El Morro -->
+  <path d="M250 312 C258 290 282 284 296 300 L300 316 L246 316Z" fill="#6b6253"/>
+  <rect x="274" y="276" width="6" height="16" fill="#fff"/><rect x="272" y="272" width="10" height="5" fill="#fecb4b"/>
+  <!-- rumbo -->
+  <path id="rumbo" d="M70 490 C140 430 200 380 272 336 C340 300 440 318 548 326" fill="none" stroke="#fecb4b" stroke-width="3.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <circle cx="70" cy="490" r="8" fill="#fecb4b" stroke="#0b3a52" stroke-width="3"/>
+  <circle cx="272" cy="336" r="7" fill="#fecb4b" stroke="#0b3a52" stroke-width="3"/>
+  <circle cx="548" cy="326" r="8" fill="#fecb4b" stroke="#0b3a52" stroke-width="3"/>
+  <g font-size="14" font-weight="700" fill="#0b3a52">
+    <rect x="88" y="474" width="150" height="26" rx="13" fill="#ffffff"/><text x="102" y="492">{L.marina}</text>
+    <rect x="186" y="346" width="78" height="26" rx="13" fill="#ffffff"/><text x="198" y="364">{L.morro}</text>
+    <rect x="520" y="340" width="112" height="26" rx="13" fill="#ffffff"/><text x="533" y="358">{L.concha}</text>
+  </g>
+  <!-- velero (ketch) -->
+  <g transform="translate(372 300)"><g class="sail">
+    <ellipse cx="40" cy="112" rx="78" ry="8" fill="#0b3a52" opacity=".35"/>
+    <path d="M-30 92 L118 92 L100 110 L-14 110Z" fill="#ffffff"/>
+    <path d="M-28 96 L116 96" stroke="#0b3a52" stroke-width="3"/>
+    <rect x="44" y="-12" width="3" height="104" fill="#5a3d22"/>
+    <rect x="88" y="26" width="3" height="66" fill="#5a3d22"/>
+    <path d="M42 -8 L42 88 L-14 88Z" fill="url(#sailg)" stroke="#c9d8dd"/>
+    <path d="M49 -4 L49 88 L84 88Z" fill="#fecb4b"/>
+    <path d="M86 30 L86 88 L60 88Z" fill="url(#sailg)" stroke="#c9d8dd"/>
+  </g></g>
+</svg>

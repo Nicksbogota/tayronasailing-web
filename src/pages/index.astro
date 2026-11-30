@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TourCard from '../components/TourCard.astro';
+import Photo from '../components/Photo.astro';
+import { tours, fleet, faqs, company, cop } from '../data/site.js';
+const posts = Object.values(import.meta.glob('./blog/*.md', { eager: true }));
+---
+<Layout
+  title="Paseos en velero al Parque Tayrona desde Santa Marta | Tayrona Sailing"
+  description="Pasadías, atardeceres y veleros privados al Parque Tayrona desde la Marina Santa Marta. Tres veleros clásicos, capitanes certificados y reserva en línea."
+  alt="/en/">
+  <section class="hero photohero">
+    <img class="herobg" src="/fotos/hero.jpg" alt="El velero Sonata fondeado en Bahía Concha, Parque Tayrona" />
+    <div class="wrap">
+      <div>
+        <h1>Navega a vela al Parque Tayrona</h1>
+        <p>Pasadías, atardeceres y veleros privados desde la Marina Santa Marta, en tres veleros clásicos con capitanes certificados.</p>
+        <div class="cta">
+          <a class="btn primary" href="/tours/">Ver tours y reservar</a>
+          <a class="btn ghost" href={`https://wa.me/${company.wa}`}>Escribir por WhatsApp</a>
+        </div>
+        <ul class="facts">
+          <li><b>3</b> veleros: Sonata, Dragon Lady y Anna Lezah</li>
+          <li>Bahía Concha a <b>1 h 15 min</b></li>
+          <li>RNT <b>{company.rnt}</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="bookstrip" aria-label="Reservar">
+      <a href="/tours/pasadia-velero-bahia-concha/#reservar"><b>Reservar pasadía</b><span>Bahía Concha · 9:30 a. m. · desde {cop(tours[0].from)}</span></a>
+      <a href="/tours/atardecer-velero-santa-marta/#reservar"><b>Reservar atardecer</b><span>Bahía de Santa Marta · 4:30 p. m. · desde {cop(tours[1].from)}</span></a>
+      <a href="/tours/velero-privado-santa-marta/#reservar"><b>Reservar privado</b><span>El velero para tu grupo · desde {cop(tours[2].from)}</span></a>
+    </nav>
+  </div>
+
+  <section class="band" id="tours">
+    <div class="wrap">
+      <h2>Tours en velero</h2>
+      <p class="soft">Dos experiencias en velero, compartidas o privadas, y lanchas para grupos grandes.</p>
+      <div class="grid" style="margin-top:28px">{tours.map((t) => <TourCard t={t} />)}</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Así es un día a bordo</h2>
+      <div class="gallery">
+        <img src="/fotos/aerea-sonata.jpg" alt="Vista aérea del velero Sonata sobre el agua turquesa" loading="lazy" />
+        <img src="/fotos/paddle.jpg" alt="Pasajeros en paddle board frente a Bahía Concha" loading="lazy" />
+        <img src="/fotos/almuerzo.jpg" alt="Almuerzo de pescado con patacón y arroz" loading="lazy" />
+        <img src="/fotos/atardecer.jpg" alt="Velero al atardecer en la bahía" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="band sea">
+    <div class="wrap split">
+      <div>
+        <h2>Reserva directo con el operador</h2>
+        <p class="soft">Somos los dueños y operadores de los barcos. Cuando reservas aquí hablas con quien te va a llevar al mar.</p>
+      </div>
+      <ul class="checks">
+        <li>La tarifa queda fija desde que pagas, aunque después cambien los precios.</li>
+        <li>Cancelación sin costo hasta 72 horas antes.</li>
+        <li>Te recibimos en portería y te guiamos con el código QR de entrada a la marina.</li>
+        <li>Grupos de 8 o más personas: cotización especial.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="flota">
+    <div class="wrap">
+      <h2>Tres veleros clásicos</h2>
+      <p class="soft">Barcos de vela de verdad, no lanchas: navegamos con el viento por la costa del Tayrona.</p>
+      <div class="grid" style="margin-top:28px">
+        {fleet.map((b) => (
+          <a class="card" href="/flota/">
+            <Photo label={`Velero ${b.name}`} src={b.img} />
+            <div class="body">
+              <h3>{b.name}</h3>
+              <div class="meta"><span>{b.model}</span><span>{b.year}</span><span>Hasta {b.pax} personas</span></div>
+              <p class="soft small" style="margin:4px 0 0">{b.note}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band sandband">
+    <div class="wrap">
+      <h2>Seguridad a bordo</h2>
+      <div class="trust" style="margin-top:24px">
+        <div><b>Capitanes certificados</b><span class="soft">Tripulación con décadas de experiencia en estas aguas.</span></div>
+        <div><b>Equipo completo</b><span class="soft">Chaleco para cada pasajero, GPS, radio VHF, luces de navegación y botiquín.</span></div>
+        <div><b>Barcos certificados</b><span class="soft">Certificación marítima anual y mantenimiento riguroso.</span></div>
+        <div><b>Empresa registrada</b><span class="soft">{company.legal}, RNT {company.rnt}, NIT {company.nit}.</span></div>
+      </div>
+      <p class="tbcnote" style="margin-top:28px">Aquí van las reseñas reales con calificación de Google, TripAdvisor, GetYourGuide y Viator (pendiente: enlaces a tus perfiles).</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Preguntas frecuentes</h2>
+        <p class="soft">¿No encuentras tu respuesta? Escríbenos al {company.phone}.</p>
+        <a class="btn ghost" href="/preguntas/">Ver todas</a>
+      </div>
+      <div>{faqs.slice(0, 5).map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="band panel">
+    <div class="wrap">
+      <h2>Del blog</h2>
+      <div class="grid" style="margin-top:24px">
+        {posts.map((p) => (
+          <a class="card" href={p.url + '/'}>
+            <div class="body"><h3>{p.frontmatter.title}</h3><p class="soft small">{p.frontmatter.description}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>

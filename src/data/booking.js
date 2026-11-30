@@ -1,0 +1,27 @@
+// Arma el CONFIG de la caja de reserva de prueba a partir del catálogo de Travesía,
+// para que la caja, las páginas y Travesía muestren siempre lo mismo.
+import { catalog, defaultSeason, priceOf, fmt12, hours, tx } from './catalog.js';
+
+const boats = Object.fromEntries(catalog.resources.map((r) => [r.id, { name: r.name, cap: r.capacity }]));
+const products = Object.fromEntries(catalog.products.map((p) => {
+  const shared = p.options.find((o) => o.type === 'per_person');
+  const sp = priceOf(shared, defaultSeason);
+  const where = catalog.operator.meeting_point.name;
+  return [p.id, {
+    name: { es: tx(p.name, 'es'), en: tx(p.name, 'en') },
+    sub: {
+      es: `${hours(p.duration_min)} · Salida ${fmt12(p.start_time)} desde ${where}`,
+      en: `${hours(p.duration_min).replace(',', '.')} · Departs ${fmt12(p.start_time).replace('a. m.', 'a.m.').replace('p. m.', 'p.m.')} from ${where}`,
+    },
+    time: p.start_time,
+    shared: { adult: sp.adult, child: sp.child },
+    privates: Object.fromEntries(p.options.filter((o) => o.type === 'per_boat').map((o) => [o.resource, priceOf(o, defaultSeason).boat])),
+  }];
+}));
+
+export const CONFIG = { products, boats };
+
+export const boxUrl = ({ product = 'pasadia', option = 'shared', tabs = false, lang } = {}) =>
+  `/reserva/?product=${product}&option=${option}&tabs=${tabs ? 1 : 0}${lang ? `&lang=${lang}` : ''}`;
+
+export const boatKey = Object.fromEntries(catalog.resources.map((r) => [r.name, r.id]));

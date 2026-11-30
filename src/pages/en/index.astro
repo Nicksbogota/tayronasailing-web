@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Scene from '../../components/Scene.astro';
+import Photo from '../../components/Photo.astro';
+import ReservaBox from '../../components/ReservaBox.astro';
+import { tours, fleet, company } from '../../data/site.js';
+const faq = [
+  ['Where do the boats leave from?', 'From Santa Marta Marina. Once your booking is confirmed we send you the check-in time and dock.'],
+  ['What if Tayrona is closed to boats?', 'The park is closed to navigation Feb 1–15, Jun 1–15 and Oct 19–Nov 2. On those dates, or if the authorities restrict access, we sail to other open bays such as Taganga and Inca Inca.'],
+  ['Can I cancel?', 'Yes. Cancel 72 hours or more before departure for a full refund, minus bank fees.'],
+  ['What time should I arrive?', 'Day trips: 9:30 am at the Charter Dock, Santa Marta Marina. We leave without waiting after 9:50 am. Sunset: 4:50 pm, no waiting after 5:10 pm.'],
+  ['Can children come?', 'Yes. Children aged 3 to 13 have a reduced rate on shared tours.'],
+  ['Is it safe?', 'Certified captains and vessels, a life jacket for every guest, GPS, VHF radio, first aid kit and a safety briefing before departure.'],
+];
+---
+<Layout title="Sailing trips to Tayrona National Park from Santa Marta | Tayrona Sailing" description="Day trips, sunset sails and private charters to Tayrona National Park on three classic sailboats, departing from Santa Marta Marina." lang="en" alt="/">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Sail to Tayrona National Park</h1>
+        <p>Day trips, sunset sails and private charters from Santa Marta Marina, on three classic sailboats with certified captains.</p>
+        <div class="cta">
+          <a class="btn primary" href="#book">Book now</a>
+          <a class="btn ghost" href={`https://wa.me/${company.wa}`}>Chat on WhatsApp</a>
+        </div>
+        <ul class="facts"><li><b>3</b> sailboats: Sonata, Dragon Lady and Anna Lezah</li><li>Tourism registry <b>{company.rnt}</b></li></ul>
+      </div>
+      <Scene lang="en" />
+    </div>
+  </section>
+  <section class="band" id="tours">
+    <div class="wrap split tourgrid">
+      <div>
+        <h2>Two sailing trips, shared or private</h2>
+        {tours.filter((t) => t.box && t.kind !== 'Privado').map((t) => (
+          <div style="margin:22px 0 30px">
+            <Photo label={t.en} src={t.img} />
+            <h3 style="margin-top:16px">{t.en}</h3>
+            <p class="soft">{t.slug.startsWith('pasadia') ? '7 hours, departs 9:30 am. Sail to Bahía Concha in Tayrona National Park: swim, snorkel, paddle board and lunch on board.' : '2.5 hours, departs 4:30 pm. Sail past El Morro and anchor in Taganga bay for the sunset. Two drinks and a snack included.'}</p>
+            <p><b>From ${t.from.toLocaleString('en-US')} COP per adult</b>, shared on the sailboat Sonata or similar. Private on Sonata (up to 26), Dragon Lady (up to 20) or Anna Lezah (up to 12).</p>
+          </div>
+        ))}
+      </div>
+      <aside class="booking" id="book"><ReservaBox product="pasadia" tabs={true} lang="en" /></aside>
+    </div>
+  </section>
+  <section class="band panel" id="fleet">
+    <div class="wrap"><h2>Three classic sailboats</h2>
+      <div class="trust" style="margin-top:24px">{fleet.map((b) => <div><b>{b.name}</b><span class="soft">{b.model}, {b.year}. Up to {b.pax} guests.</span></div>)}</div>
+    </div>
+  </section>
+  <section class="band" id="faq">
+    <div class="wrap split"><h2>Questions</h2><div>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div>
+  </section>
+</Layout>

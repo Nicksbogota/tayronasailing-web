@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import { company } from '../data/site.js';
+---
+<Layout title="Quiénes somos | Tayrona Sailing, Santa Marta" description="Tayrona Sailing es una empresa de navegantes de Santa Marta que opera tres veleros clásicos al Parque Tayrona.">
+  <section class="band sea">
+    <div class="wrap"><h1>Navegantes de Santa Marta</h1><p class="soft">Llevamos viajeros al Tayrona en veleros de verdad, con el viento como motor.</p></div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Nuestra historia</h2>
+        <p>Todo empezó con Sonata, un velero Formosa construido en 1979 que restauramos para navegar la costa de Santa Marta. Hoy la flota tiene tres veleros clásicos: Sonata, Dragon Lady y Anna Lezah.</p>
+        <p>Navegamos con cuidado: grupos pequeños, sin dejar rastro y respetando los ecosistemas del parque.</p>
+        <p class="tbcnote">Pendiente: la historia en tus palabras: cómo nació Tayrona Sailing, el año en que empezó la empresa y la experiencia del capitán (licencia, cruces del Atlántico y del Pacífico). Ojo: el sitio actual dice "fundada en 1979", pero 1979 es el año de construcción de Sonata.</p>
+      </div>
+      <img class="photo tall" src="/fotos/capitan.jpg" alt="Capitán al timón de un velero de Tayrona Sailing" loading="lazy" />
+    </div>
+  </section>
+  <section class="band sandband">
+    <div class="wrap">
+      <h2>Lo que nos importa</h2>
+      <div class="trust" style="margin-top:24px">
+        <div><b>Seguridad</b><span class="soft">Capitanes y barcos certificados, equipo completo y charla de seguridad.</span></div>
+        <div><b>Grupos pequeños</b><span class="soft">Limitamos los cupos para que la experiencia sea tranquila.</span></div>
+        <div><b>Vela de verdad</b><span class="soft">Veleros, no lanchas llenas de gente.</span></div>
+        <div><b>El mar cuidado</b><span class="soft">No dejamos rastro y protegemos el parque.</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Datos de la empresa</h2>
+      <table><tbody>
+        <tr><td>Razón social</td><td class="n">{company.legal}</td></tr>
+        <tr><td>NIT</td><td class="n">{company.nit}</td></tr>
+        <tr><td>Registro Nacional de Turismo</td><td class="n">{company.rnt}</td></tr>
+        <tr><td>Sede</td><td class="n">{company.place}</td></tr>
+        <tr><td>Teléfono y WhatsApp</td><td class="n">{company.phone}</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+</Layout>

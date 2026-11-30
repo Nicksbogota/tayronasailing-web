@@ -1,0 +1,18 @@
+---
+import Photo from './Photo.astro';
+import { cop } from '../data/site.js';
+const { t } = Astro.props;
+---
+<a class="card" href={`/tours/${t.slug}/`}>
+  <Photo label={t.name} src={t.img} />
+  <div class="body">
+    <div><span class={t.kind === 'Privado' ? 'tag priv' : 'tag'}>{t.kind}</span></div>
+    <h3>{t.name}</h3>
+    <div class="meta"><span>{t.boatLabel}</span><span>Hasta {t.pax} personas</span><span>{t.duration}</span></div>
+    <p class="soft small" style="margin:4px 0 0">{t.lead}</p>
+    <div class="price">
+      <span class="soft small">Desde, {t.unit}</span>
+      <b>{cop(t.from)}</b>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,135 @@
+{
+  "_nota": "Catálogo de prueba con el formato del endpoint de Travesía GET /api/public/operators/tayrona-sailing/catalog. Cuando Travesía esté en línea, la web lo descarga de allá y este archivo se borra.",
+  "updated_at": "2026-11-29T23:30:00-05:00",
+  "operator": {
+    "slug": "tayrona-sailing",
+    "name": "Tayrona Sailing",
+    "legal_name": "Sonata Más S.A.S.",
+    "nit": "901.528.910-3",
+    "rnt": "158112",
+    "currency": "COP",
+    "phone": "+57 314 251 4625",
+    "whatsapp": "573142514625",
+    "email": "tayronasailing@gmail.com",
+    "city": "Santa Marta",
+    "meeting_point": {
+      "name": "Muelle Charter, Marina Santa Marta",
+      "instructions": { "es": "Muelle Charter, al final del espolón de la Marina Santa Marta. En portería pregunta por tu embarcación: alguien de Tayrona Sailing te recibe, ingresas con el código QR y esperas en la sala hasta el llamado para abordar." }
+    },
+    "age_bands": { "adult": "14+", "child": "3-13", "infant": "0-2" },
+    "policies": {
+      "booking": { "es": ["El cupo queda reservado cuando confirmamos la disponibilidad de la fecha y recibimos el 100 % del valor.", "La tarifa queda fija desde que pagas, aunque después cambien los precios."] },
+      "cancellation": { "es": ["Con 72 horas o más de anticipación: reembolso del 100 %, menos los gastos bancarios.", "Con menos de 72 horas: no hay reembolso, salvo fuerza mayor.", "Llegar después de la hora límite no tiene reembolso."] },
+      "weather": { "es": ["Si la navegación al Tayrona está restringida pero hay otras bahías habilitadas, vamos a ellas y no hay reembolso.", "Solo devolvemos el dinero si toda la navegación está restringida."] }
+    },
+    "rules": { "es": [
+      "El chaleco salvavidas es obligatorio durante la navegación.",
+      "No se permite entrar alimentos ni bebidas a la Marina Santa Marta. No respondemos por lo que se decomise en portería.",
+      "La pérdida de un remo cuesta $300.000 y la de una careta, $150.000.",
+      "Respeta a los demás pasajeros y sigue las instrucciones de la tripulación."
+    ] },
+    "extras": [
+      { "name": { "es": "Internet / wifi a bordo" }, "price": 15000 },
+      { "name": { "es": "Bebidas" }, "price": 6000, "from": true },
+      { "name": { "es": "Gorra" }, "price": 35000 },
+      { "name": { "es": "Camiseta" }, "price": 60000 },
+      { "name": { "es": "Buzo manga larga" }, "price": 130000 }
+    ],
+    "faqs": { "es": [
+      { "q": "¿Cómo reservo y pago?", "a": "Escoge el tour, la fecha y las personas en la caja de reserva de cada tour: tu solicitud nos llega por WhatsApp al 314 251 4625 y te confirmamos la disponibilidad. El cupo queda reservado cuando recibimos el 100 % del pago." },
+      { "q": "¿Puedo cancelar?", "a": "Sí. Si cancelas con 72 horas o más de anticipación, te devolvemos el 100 %, menos los gastos bancarios. Después de ese plazo no hay reembolso, salvo fuerza mayor." },
+      { "q": "¿Pueden ir niños?", "a": "Sí. Los niños de 3 a 13 años tienen tarifa especial en los tours compartidos, y los bebés menores de 3 no pagan." },
+      { "q": "¿Es seguro?", "a": "Capitanes y embarcaciones certificados, chaleco para cada pasajero (obligatorio durante la navegación), GPS, radio VHF, botiquín y charla de seguridad antes de zarpar." },
+      { "q": "¿Hacen precios para grupos?", "a": "Sí. Para grupos de 8 personas o más hacemos una cotización especial, o puedes tomar un velero privado." }
+    ] }
+  },
+  "seasons": [
+    { "id": "todo", "name": { "es": "Todo el año" }, "default": true }
+  ],
+  "resources": [
+    { "id": "sonata", "slug": "sonata", "name": "Sonata", "capacity": 26,
+      "specs": { "model": "Velero Formosa", "year": 1979, "length": null, "rig": "Doble mástil" },
+      "description": { "es": "El barco más grande de la flota: cubiertas amplias y líneas clásicas. Es el velero de los tours compartidos y también sale en privado." },
+      "photos": [{ "url": "/fotos/sonata.jpg", "alt": { "es": "Velero Sonata fondeado frente a un cerro verde" }, "cover": true }] },
+    { "id": "dragon", "slug": "dragon-lady", "name": "Dragon Lady", "capacity": 20,
+      "specs": { "model": "Velero construido en Taipéi, Taiwán", "year": 1981, "length": "47 pies (14 m)", "rig": "Doble mástil, quilla corrida" },
+      "description": { "es": "Hecho para cruzar océanos. Ideal para grupos privados medianos." },
+      "photos": [{ "url": "/fotos/dragon-lady.jpg", "alt": { "es": "Veleros al atardecer en la bahía" }, "cover": true }] },
+    { "id": "anna", "slug": "anna-lezah", "name": "Anna Lezah", "capacity": 12,
+      "specs": { "model": "Ted Brewer, construido en Canadá", "year": 1981, "length": "37 pies (11 m)", "rig": "Doble mástil de madera, casco de acero" },
+      "description": { "es": "El más íntimo de la flota, para parejas, familias y grupos pequeños en privado." },
+      "photos": [{ "url": "/fotos/anna-lezah.jpg", "alt": { "es": "Cubierta de teca de Anna Lezah fondeado en Bahía Concha" }, "cover": true }] }
+  ],
+  "products": [
+    {
+      "id": "pasadia", "slug": "pasadia-velero-bahia-concha",
+      "name": { "es": "Velero a Bahía Concha en el Parque Tayrona", "en": "Sailboat to Bahía Concha, Tayrona Park" },
+      "summary": { "es": "Un día en velero hasta Bahía Concha, en el Parque Tayrona, con tiempo para nadar, hacer snorkel, salir en paddle board y almorzar a bordo.", "en": "A day sailing to Bahía Concha in Tayrona National Park: swim, snorkel, paddle board and lunch on board." },
+      "description": { "es": "Zarpamos desde la marina de Santa Marta y navegamos por la costa hasta Bahía Concha, dentro del Parque Nacional Natural Tayrona. Fondeamos frente a la playa: bajas nadando o en el bote auxiliar y tienes la tarde para el mar." },
+      "highlight": null,
+      "highlights": { "es": ["Navegación en velero clásico por la costa del Tayrona", "Snorkel y paddle board en Bahía Concha", "Almuerzo a bordo"] },
+      "start_time": "09:30", "duration_min": 420,
+      "itinerary": { "es": [
+        { "time": "9:30 a. m.", "text": "Encuentro en el Muelle Charter. Pregunta en portería por tu velero; alguien de Tayrona Sailing te recibe." },
+        { "time": "9:50 a. m.", "text": "Hora límite. Después de esta hora no podemos esperar y no hay reembolso." },
+        { "time": "Aprox. 1 h 15 min", "text": "Navegación a Bahía Concha, en el Parque Tayrona." },
+        { "time": "Al fondear", "text": "Bajas a la playa nadando o en el bote auxiliar. Tiempo para nadar, snorkel y paddle board." },
+        { "time": "1 hora después", "text": "Almuerzo a bordo." },
+        { "time": "3:30 p. m.", "text": "Todos a bordo para el regreso, a motor y vela." },
+        { "time": "4:30 a 5:00 p. m.", "text": "Llegada a la marina." }
+      ] },
+      "includes": { "es": ["Código QR de entrada a la marina", "Almuerzo", "Bebida", "Snack y fruta", "Paddle board", "Snorkel", "Seguro de asistencia médica del Parque Tayrona", "Chalecos salvavidas"] },
+      "excludes": { "es": ["Bebidas adicionales (a bordo desde $6.000)"] },
+      "bring": { "es": ["Documento de identidad", "Vestido de baño", "Protector solar biodegradable", "Toalla", "Gorra y gafas de sol"] },
+      "notices": { "es": ["Del 1 al 15 de febrero, del 1 al 15 de junio y del 19 de octubre al 2 de noviembre el Parque Tayrona está cerrado a la navegación. En esas fechas vamos a bahías cercanas habilitadas, como Taganga e Inca Inca."] },
+      "faqs": { "es": [
+        { "q": "¿A qué hora debo llegar?", "a": "A las 9:30 a. m. al Muelle Charter. Zarpamos sin esperar después de las 9:50, y llegar tarde no tiene reembolso." },
+        { "q": "¿Puedo llevar comida o bebidas?", "a": "No. La Marina Santa Marta no permite entrar alimentos ni bebidas. El almuerzo, la bebida, el snack y la fruta van incluidos." }
+      ] },
+      "photos": [
+        { "url": "/fotos/pasadia.jpg", "alt": { "es": "Pasajeras en la playa de Bahía Concha con el velero Sonata fondeado" }, "cover": true },
+        { "url": "/fotos/paddle.jpg", "alt": { "es": "Pasajeros en paddle board frente a Bahía Concha" } },
+        { "url": "/fotos/almuerzo.jpg", "alt": { "es": "Almuerzo de pescado con patacón y arroz" } }
+      ],
+      "seo": { "title": { "es": "Velero a Bahía Concha en el Parque Tayrona desde Santa Marta" }, "description": null },
+      "options": [
+        { "id": "shared", "type": "per_person", "label": { "es": "Compartido", "en": "Shared" }, "boat_label": { "es": "Velero Sonata o similar", "en": "Sailboat Sonata or similar" },
+          "prices": { "todo": { "adult": 260000, "child": 220000, "infant": 0 } } },
+        { "id": "sonata", "type": "per_boat", "resource": "sonata", "label": { "es": "Privado · Sonata" }, "prices": { "todo": { "boat": 4800000 } }, "example_price": true },
+        { "id": "dragon", "type": "per_boat", "resource": "dragon", "label": { "es": "Privado · Dragon Lady" }, "prices": { "todo": { "boat": 4600000 } }, "example_price": true },
+        { "id": "anna", "type": "per_boat", "resource": "anna", "label": { "es": "Privado · Anna Lezah" }, "prices": { "todo": { "boat": 4400000 } }, "example_price": true }
+      ]
+    },
+    {
+      "id": "sunset", "slug": "atardecer-velero-santa-marta",
+      "name": { "es": "Atardecer en velero por la bahía de Santa Marta", "en": "Sunset sail in Santa Marta bay" },
+      "summary": { "es": "Zarpamos de la marina a vela y motor, pasamos El Morro y fondeamos en la bahía de Taganga para ver la puesta de sol.", "en": "Sail past El Morro and anchor in Taganga bay for the sunset. Two drinks and a snack included." },
+      "description": null,
+      "highlight": null,
+      "highlights": { "es": ["Puesta de sol desde el agua", "Navegación a vela pasando El Morro"] },
+      "start_time": "16:30", "duration_min": 150,
+      "itinerary": { "es": [
+        { "time": "4:30 p. m.", "text": "Salida desde la marina, a vela y motor, pasando El Morro." },
+        { "time": "Atardecer", "text": "Fondeamos en la bahía de Taganga para ver la puesta de sol." },
+        { "time": "7:00 p. m. aprox.", "text": "Regreso a la marina." }
+      ] },
+      "includes": { "es": ["Código QR de entrada a la marina", "2 bebidas", "Snack", "Chalecos salvavidas"] },
+      "excludes": null,
+      "bring": null,
+      "notices": null,
+      "faqs": null,
+      "photos": [
+        { "url": "/fotos/atardecer.jpg", "alt": { "es": "Velero al atardecer en la bahía" }, "cover": true },
+        { "url": "/fotos/dragon-lady.jpg", "alt": { "es": "Veleros al atardecer frente a Santa Marta" } }
+      ],
+      "seo": { "title": null, "description": null },
+      "options": [
+        { "id": "shared", "type": "per_person", "label": { "es": "Compartido", "en": "Shared" }, "boat_label": { "es": "Velero Sonata o similar", "en": "Sailboat Sonata or similar" },
+          "prices": { "todo": { "adult": 140000, "child": 110000, "infant": 0 } } },
+        { "id": "sonata", "type": "per_boat", "resource": "sonata", "label": { "es": "Privado · Sonata" }, "prices": { "todo": { "boat": 1800000 } }, "example_price": true },
+        { "id": "dragon", "type": "per_boat", "resource": "dragon", "label": { "es": "Privado · Dragon Lady" }, "prices": { "todo": { "boat": 1600000 } }, "example_price": true },
+        { "id": "anna", "type": "per_boat", "resource": "anna", "label": { "es": "Privado · Anna Lezah" }, "prices": { "todo": { "boat": 1400000 } }, "example_price": true }
+      ]
+    }
+  ]
+}

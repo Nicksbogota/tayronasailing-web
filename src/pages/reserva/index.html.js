@@ -1,0 +1,14 @@
+// Genera /reserva/index.html: la caja de prueba con los precios y horarios del catálogo.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { CONFIG } from '../../data/booking.js';
+import { catalog } from '../../data/catalog.js';
+
+export function GET() {
+  const tpl = readFileSync(join(process.cwd(), 'src/reserva/caja.html'), 'utf8');
+  const m = tpl.match(/const CONFIG = (\{[\s\S]*?\n\});/);
+  const base = new Function('return ' + m[1])();
+  const cfg = { ...base, whatsapp: catalog.operator.whatsapp, products: CONFIG.products, boats: CONFIG.boats };
+  const html = tpl.replace(m[0], 'const CONFIG = ' + JSON.stringify(cfg, null, 2) + ';');
+  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}

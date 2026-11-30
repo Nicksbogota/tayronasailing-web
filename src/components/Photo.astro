@@ -1,0 +1,13 @@
+---
+// Marcador de foto: reemplazar por <img src="/fotos/..."> cuando estén las fotos.
+const { label = 'Foto', src, eager = false } = Astro.props;
+---
+{src ? <img class="photo" src={src} alt={label} loading={eager ? "eager" : "lazy"} /> : (
+  <div class="photo" role="img" aria-label={label}>
+    <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 130 C60 112 110 124 160 116 C220 106 270 122 320 114 L320 200 L0 200Z" fill="#0b3a52" opacity=".35"/>
+      <g transform="translate(130 70)"><path d="M0 54 L70 54 L60 64 L8 64Z" fill="#fff"/><rect x="30" y="0" width="2" height="54" fill="#5a3d22"/><path d="M29 4 L29 52 L2 52Z" fill="#fff"/><path d="M33 6 L33 52 L58 52Z" fill="#fecb4b"/></g>
+    </svg>
+    <span>Foto pendiente: {label}</span>
+  </div>
+)}
