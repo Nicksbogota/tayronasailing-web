@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { company } from '../data/site.js';
+import InstagramBanner from '../components/InstagramBanner.astro';
 const { title, description, lang = 'es', alt } = Astro.props;
 const path = Astro.url.pathname;
 const site = 'https://www.tayronasailing.com';
@@ -57,6 +58,7 @@ const ld = {
     </div>
   </header>
   <main><slot /></main>
+  <InstagramBanner />
   <footer class="foot">
     <div class="wrap">
       <div>

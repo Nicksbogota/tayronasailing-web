@@ -4,6 +4,7 @@ import Photo from '../../components/Photo.astro';
 import TourCard from '../../components/TourCard.astro';
 import Scene from '../../components/Scene.astro';
 import ReservaBox from '../../components/ReservaBox.astro';
+import Reviews from '../../components/Reviews.astro';
 import { tours, fleet, company, cop, rules } from '../../data/site.js';
 import { CONFIG } from '../../data/booking.js';
 export function getStaticPaths() {
@@ -105,6 +106,7 @@ const boatSlug = { sonata: 'sonata', dragon: 'dragon-lady', anna: 'anna-lezah' }
       </aside>
     </div>
   </section>
+  <Reviews title="Opiniones en Google" max={3} />
   <section class="band panel">
     <div class="wrap"><h2>Otros tours</h2><div class="grid" style="margin-top:24px">{others.map((o) => <TourCard t={o} />)}</div></div>
   </section>

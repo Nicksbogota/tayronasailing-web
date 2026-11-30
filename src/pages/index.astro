@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import TourCard from '../components/TourCard.astro';
 import Photo from '../components/Photo.astro';
+import Reviews from '../components/Reviews.astro';
 import { tours, fleet, faqs, company, cop } from '../data/site.js';
 const posts = Object.values(import.meta.glob('./blog/*.md', { eager: true }));
 ---
@@ -44,17 +45,6 @@ const posts = Object.values(import.meta.glob('./blog/*.md', { eager: true }));
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <h2>Así es un día a bordo</h2>
-      <div class="gallery">
-        <img src="/fotos/aerea-sonata.jpg" alt="Vista aérea del velero Sonata sobre el agua turquesa" loading="lazy" />
-        <img src="/fotos/paddle.jpg" alt="Pasajeros en paddle board frente a Bahía Concha" loading="lazy" />
-        <img src="/fotos/almuerzo.jpg" alt="Almuerzo de pescado con patacón y arroz" loading="lazy" />
-        <img src="/fotos/atardecer.jpg" alt="Velero al atardecer en la bahía" loading="lazy" />
-      </div>
-    </div>
-  </section>
 
   <section class="band sea">
     <div class="wrap split">
@@ -99,9 +89,10 @@ const posts = Object.values(import.meta.glob('./blog/*.md', { eager: true }));
         <div><b>Barcos certificados</b><span class="soft">Certificación marítima anual y mantenimiento riguroso.</span></div>
         <div><b>Empresa registrada</b><span class="soft">{company.legal}, RNT {company.rnt}, NIT {company.nit}.</span></div>
       </div>
-      <p class="tbcnote" style="margin-top:28px">Aquí van las reseñas reales con calificación de Google, TripAdvisor, GetYourGuide y Viator (pendiente: enlaces a tus perfiles).</p>
     </div>
   </section>
+
+  <Reviews />
 
   <section class="band">
     <div class="wrap split">

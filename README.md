@@ -21,7 +21,7 @@ Todavía no está publicado. Plan: **Cloudflare Pages** conectado a este reposit
 
 - Build command: `npm run build`
 - Output directory: `dist`
-- Variable opcional: `TRAVESIA_CATALOG_URL` (ver abajo)
+- Variables: `NODE_VERSION=22`; opcionales `TRAVESIA_CATALOG_URL` (ver abajo), `GOOGLE_PLACES_API_KEY` (secreta) y `GOOGLE_PLACE_ID` para las reseñas
 - Después: apuntar el dominio tayronasailing.com a Cloudflare, con redirecciones 301 desde las direcciones viejas de Wix, y enviar el mapa del sitio en Google Search Console.
 
 ## De dónde salen precios, horarios y contenidos
@@ -36,6 +36,11 @@ Toda la información de las experiencias sale del **catálogo de Travesía** (el
 - Lo único que no sale del catálogo: la página de **lanchas y yates** (no existe en Travesía) y las páginas propias de la web (inicio, nosotros, blog).
 
 **Ojo:** el catálogo que hoy publica Travesía trae precios, temporadas y opciones, pero todavía no trae los campos del Content Builder (descripción, itinerario, fotos, etc.) ni los datos del operador (políticas, NIT, RNT). Hasta que los traiga, no definir `TRAVESIA_CATALOG_URL`: el build fallaría.
+
+## Reseñas de Google e Instagram
+
+- `src/components/Reviews.astro` (en el inicio y en cada tour) muestra la calificación, el número de reseñas y hasta 5 reseñas de Google. Los datos los trae `src/data/reviews.js` al publicar, con la API de Google Places (New). Sin `GOOGLE_PLACES_API_KEY` se publica igual y solo muestra el botón "Ver todas en Google". Si falta `GOOGLE_PLACE_ID`, busca el negocio por nombre y escribe el ID en el log del build para guardarlo.
+- `src/components/InstagramBanner.astro` (en todas las páginas, antes del pie): franja de @tayronasailing con 6 fotos propias. No usa la API de Instagram; para cambiar fotos se edita la lista del componente.
 
 ## Páginas
 

@@ -1,0 +1,42 @@
+---
+// Reseñas de Google. Los datos vienen de src/data/reviews.js (API de Google Places, al publicar).
+import { google, GOOGLE_PROFILE_URL } from '../data/reviews.js';
+const { title = 'Lo que dicen nuestros pasajeros', max = 6 } = Astro.props;
+const g = google;
+const stars = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
+const initial = (s) => s.trim().charAt(0).toUpperCase();
+---
+<section class="band reviews" aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="rev-head">
+      <div>
+        <h2 id="rev-title">{title}</h2>
+        {g?.rating ? (
+          <p class="rev-score">
+            <b>{g.rating.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b>
+            <span class="rev-stars" aria-label={`${g.rating} de 5 estrellas`}>{stars(g.rating)}</span>
+            <span class="soft">{g.count.toLocaleString('es-CO')} reseñas en Google</span>
+          </p>
+        ) : (
+          <p class="soft">Lee las opiniones de quienes ya navegaron con nosotros.</p>
+        )}
+      </div>
+      <a class="btn ghost" href={g?.url || GOOGLE_PROFILE_URL}>Ver todas en Google</a>
+    </div>
+    {g?.reviews?.length > 0 && (
+      <div class="rev-grid">
+        {g.reviews.slice(0, max).map((r) => (
+          <figure class="rev">
+            <div class="rev-stars" aria-label={`${r.rating} de 5 estrellas`}>{stars(r.rating)}</div>
+            <blockquote>{r.text}</blockquote>
+            <figcaption>
+              <span class="rev-av" aria-hidden="true">{initial(r.author)}</span>
+              <span>{r.authorUrl ? <a href={r.authorUrl}>{r.author}</a> : r.author}<small class="soft">{r.when}</small></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+    <p class="small soft rev-src">Reseñas tomadas de Google.</p>
+  </div>
+</section>
