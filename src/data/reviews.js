@@ -31,8 +31,13 @@ async function load() {
     const r = await fetch(`${API}/places/${id}?languageCode=es`, {
       headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'displayName,rating,userRatingCount,reviews,googleMapsUri' },
     });
-    if (!r.ok) throw new Error(`place ${r.status}`);
+    if (!r.ok) {
+      // Mensaje de Google (sin la llave) para saber qué falta: API no habilitada, restricción, facturación…
+      let why = ''; try { const j = await r.json(); why = [j.error?.status, j.error?.message].filter(Boolean).join(': '); } catch {}
+      throw new Error(`place ${r.status}${why ? ' — ' + why.slice(0, 300) : ''}`);
+    }
     const p = await r.json();
+    console.log(`[reseñas] OK: ${p.rating} estrellas, ${p.userRatingCount} reseñas, ${(p.reviews || []).length} textos.`);
     return {
       rating: p.rating ?? null,
       count: p.userRatingCount ?? 0,
