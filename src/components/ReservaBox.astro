@@ -19,10 +19,25 @@ const src = boxUrl({ product, option, tabs, lang });
       window.addEventListener('message', (ev) => {
         if (!ev.data || (ev.data.type !== 'travesia:height' && ev.data.type !== 'ts-reserva-height')) return;
         document.querySelectorAll('.reserva iframe').forEach((f) => { if (f.contentWindow === ev.source) f.style.height = Math.ceil(ev.data.h) + 'px'; });
+        stick();
       });
+      // Caja fija al bajar: si cabe en la pantalla se queda arriba (debajo del menú);
+      // si es más alta, baja con la página hasta que se ve su final y ahí se queda.
+      const stick = () => {
+        const head = document.querySelector('header.top');
+        const top = (head ? head.offsetHeight : 64) + 16;
+        document.querySelectorAll('.booking').forEach((b) => {
+          if (!b.querySelector('.reserva')) return;
+          b.style.top = Math.min(top, innerHeight - b.offsetHeight - 16) + 'px';
+        });
+      };
+      window.__tsStick = stick;
+      addEventListener('resize', stick);
+      addEventListener('load', stick);
       new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
       matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
     }
-    document.querySelectorAll('.reserva iframe').forEach((f) => f.addEventListener('load', sync));
+    document.querySelectorAll('.reserva iframe').forEach((f) => f.addEventListener('load', () => { sync(); window.__tsStick(); }));
+    window.__tsStick();
   }
 </script>
