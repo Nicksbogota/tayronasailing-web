@@ -32,6 +32,11 @@ const loc = t.meetLoc;
 const q = loc ? (loc.lat != null && loc.lng != null ? `${loc.lat},${loc.lng}` : [loc.name, loc.address].filter(Boolean).join(', ')) : null;
 const before = [[E.req, t.requirements], [E.restr, t.restrictions], [E.notes, (t.notices || []).join('\n')]].filter((x) => x[1]);
 const meetNote = t.meeting || (t.local ? null : company.meeting);
+// Mapa real de Google (Maps Embed API) si existe la llave GOOGLE_MAPS_EMBED_KEY en Cloudflare; si no, el dibujo.
+// La llave queda visible en la página (así funciona el mapa incrustado): debe estar restringida al dominio y solo a Maps Embed API.
+const embedKey = process.env.GOOGLE_MAPS_EMBED_KEY || null;
+const embedSrc = embedKey && q ? `https://www.google.com/maps/embed/v1/place?key=${embedKey}&q=${encodeURIComponent(q)}&zoom=16&language=${lang}` : null;
+const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}` : null;
 ---
 <Layout title={`${t.seoTitle || t.name} | Tayrona Sailing`} description={U.meta(t.lead, cop(t.from), t.unit)} lang={lang}>
   <section class="band exp-band">
@@ -77,11 +82,18 @@ const meetNote = t.meeting || (t.local ? null : company.meeting);
             <h2>{E.meeting}</h2>
             {loc ? (
               <div class="mapc">
-                <a class="mapv" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`} target="_blank" rel="noopener">
+                {embedSrc ? (
+                  <div class="mapv real">
+                    <iframe src={embedSrc} title={E.meetTag} loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <a class="mopen" href={openUrl} target="_blank" rel="noopener">{E.openMaps}</a>
+                  </div>
+                ) : (
+                <a class="mapv" href={openUrl} target="_blank" rel="noopener">
                   <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" class="m-bg"/><path class="m-sea" d="M0 104 C60 92 92 120 150 112 S250 84 300 98 S370 128 400 116 L400 150 L0 150Z"/><g class="m-road" stroke-width="6"><path d="M-10 40 L410 58"/><path d="M120 -10 L150 104"/><path d="M262 -10 L238 96"/></g><g class="m-road" stroke-width="3"><path d="M-10 78 L410 70"/><path d="M60 -10 L72 100"/><path d="M330 -10 L344 100"/><path d="M190 0 L196 106"/></g></svg>
                   <span class="mpin"><svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43C17 43 33 27 33 16.5A16 16 0 0 0 1 16.5C1 27 17 43 17 43Z" fill="#d64541" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16.5" r="6" fill="#fff"/></svg></span>
                   <span class="mtag">{E.meetTag}</span><span class="mopen">{E.openMaps}</span>
                 </a>
+                )}
                 <div class="mapi">
                   <div><b>{loc.name}</b>{loc.address && <span class="small soft">{loc.address}</span>}{meetNote && <span class="small">{meetNote}</span>}</div>
                   <a class="btn ghost sm" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`} target="_blank" rel="noopener">{E.directions}</a>

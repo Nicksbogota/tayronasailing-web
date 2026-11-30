@@ -72,6 +72,11 @@ Toda la información de las experiencias sale del **catálogo de Travesía** (el
 - Duración, grupo y horarios cambian con la opción escogida en la caja. Si la opción no trae `times`/`start_time`/`duration_min`, se usan los del producto.
 - Campos opcionales que la web ya usa si Travesía los manda: `options[].times`, `options[].start_time`, `options[].duration_min`, `languages`, `place`/`destination`/`category`, `addons`, `end_location`.
 
+## Mapa del punto de encuentro
+
+- Con la variable `GOOGLE_MAPS_EMBED_KEY` en Cloudflare se muestra el mapa real de Google (Maps Embed API, gratis). Sin ella, un dibujo con el pin que abre Google Maps.
+- La llave queda visible en la página: debe ser una llave aparte, restringida a los dominios de la web y solo a Maps Embed API. No usar la de Travesía (`GOOGLE_MAPS_KEY`, tiene APIs de pago).
+
 ## Idiomas
 
 - Español (sin prefijo), inglés (`/en/`), francés (`/fr/`) y alemán (`/de/`). El blog solo está en español.
