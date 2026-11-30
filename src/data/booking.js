@@ -21,7 +21,14 @@ const products = Object.fromEntries(catalog.products.map((p) => {
 
 export const CONFIG = { products, boats };
 
+// Caja de reserva: el widget de Travesía (cupos reales y pago). Su dirección sale del catálogo (booking_url).
+// Con PREVIEW_LOCAL_WIDGET=1 (vista previa en claude.ai, que no deja cargar otras páginas) usa la caja de prueba /reserva/.
+const bookingUrl = catalog.products.find((p) => p.booking_url)?.booking_url;
+const widgetBase = !process.env.PREVIEW_LOCAL_WIDGET && bookingUrl ? new URL('/widget/', bookingUrl).href : null;
+export const usesTravesiaWidget = !!widgetBase;
 export const boxUrl = ({ product = 'pasadia', option = 'shared', tabs = false, lang } = {}) =>
-  `/reserva/?product=${product}&option=${option}&tabs=${tabs ? 1 : 0}${lang ? `&lang=${lang}` : ''}`;
+  widgetBase
+    ? `${widgetBase}?operator=${catalog.operator.slug}&product=${product}&option=${option}&tabs=${tabs ? 1 : 0}${lang ? `&lang=${lang}` : ''}`
+    : `/reserva/?product=${product}&option=${option}&tabs=${tabs ? 1 : 0}${lang ? `&lang=${lang}` : ''}`;
 
 export const boatKey = Object.fromEntries(catalog.resources.map((r) => [r.name, r.id]));

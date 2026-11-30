@@ -14,7 +14,7 @@ const { t } = Astro.props;
 const others = tours.filter((x) => x.slug !== t.slug).slice(0, 3);
 const showBoats = t.slug !== 'lanchas-yates-privados';
 const P = CONFIG.products;
-const boatSlug = { sonata: 'sonata', dragon: 'dragon-lady', anna: 'anna-lezah' };
+const boatSlug = Object.fromEntries(fleet.map((b) => [b.id, b.slug]));
 ---
 <Layout title={`${t.seoTitle || t.name} | Tayrona Sailing`} description={`${t.lead} Desde ${cop(t.from)} COP ${t.unit}. Salida desde la Marina Santa Marta.`}>
   <section class="band" style="padding-bottom:0">
@@ -40,11 +40,17 @@ const boatSlug = { sonata: 'sonata', dragon: 'dragon-lady', anna: 'anna-lezah' }
         {t.description && <p style="font-size:18px">{t.description}</p>}
         {t.highlights?.length > 0 && <ul class="checks" style="margin-bottom:28px">{t.highlights.map((h) => <li><b>{h}</b></li>)}</ul>}
 
-        {t.prices.length > 0 && (
+        {t.seasonTable && (
           <>
             <h2>Precios</h2>
-            <table><tbody>{t.prices.map(([l, v]) => <tr><td>{l}</td><td class="n">{v ? cop(v) : 'Gratis'}</td></tr>)}</tbody></table>
+            <div class="scroll"><table class="matrix seasons">
+              <thead><tr><th></th>{t.seasonTable.seasons.map((x) => <th>{x.name}</th>)}</tr></thead>
+              <tbody>{t.seasonTable.rows.map(([l, ...v]) => <tr><td>{l}</td>{v.map((x) => <td class="n">{x ? cop(x) : 'Gratis'}</td>)}</tr>)}
+                <tr><td>Bebés (menores de 3)</td>{t.seasonTable.seasons.map(() => <td class="n">Gratis</td>)}</tr></tbody>
+            </table></div>
             <p class="small soft" style="margin-top:8px">Precios en pesos colombianos. Los compartidos son por persona; los privados, por el barco completo.</p>
+            {t.seasonTable.seasons.filter((x) => x.dates).map((x) => <p class="small soft" style="margin:4px 0"><b>{x.name}:</b> {x.dates.join(' · ')}.</p>)}
+            {t.seasonTable.seasons.filter((x) => x.default).map((x) => <p class="small soft" style="margin:4px 0"><b>{x.name}:</b> el resto del año.</p>)}
             {t.examplePrices && <p class="tbcnote">Precios de los privados de ejemplo, por confirmar.</p>}
           </>
         )}
@@ -74,7 +80,7 @@ const boatSlug = { sonata: 'sonata', dragon: 'dragon-lady', anna: 'anna-lezah' }
         {t.gallery?.length > 0 && <div class="gallery" style="grid-template-columns:repeat(2,minmax(0,1fr))">{t.gallery.map((g) => <img src={g.url} alt={g.alt} loading="lazy" />)}</div>}
 
         <h2 style="margin-top:36px">Punto de encuentro</h2>
-        <p>{company.meeting}</p>
+        <p>{t.meeting || company.meeting}</p>
 
         {t.notices?.length > 0 && <><h2 style="margin-top:36px">Importante</h2>{t.notices.map((n) => <p>{n}</p>)}</>}
 

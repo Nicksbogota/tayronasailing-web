@@ -30,12 +30,13 @@ Toda la información de las experiencias sale del **catálogo de Travesía** (el
 
 - `src/data/catalog.js` carga el catálogo:
   - si existe la variable `TRAVESIA_CATALOG_URL`, lo descarga al publicar (por ejemplo `https://travesia-8fv.pages.dev/api/public/operators/tayrona-sailing/catalog`);
-  - si no, usa `src/data/catalog.json`, un catálogo de prueba con el mismo formato.
+  - si no, usa `src/data/catalog.json`, una **copia** del catálogo de Travesía (30 nov 2026). Sirve para trabajar sin internet y para la vista previa; se refresca copiando el JSON del catálogo.
 - `src/data/site.js` adapta el catálogo a lo que usan las páginas. **No escribir precios ni textos de tours en el código**: se cambian en Travesía.
 - Del catálogo salen: nombres, resumen, descripción, highlights, itinerario, incluye/no incluye, qué llevar, avisos, preguntas frecuentes, fotos, horarios, opciones, precios, barcos y políticas.
 - Lo único que no sale del catálogo: la página de **lanchas y yates** (no existe en Travesía) y las páginas propias de la web (inicio, nosotros, blog).
 
-**Ojo:** el catálogo que hoy publica Travesía trae precios, temporadas y opciones, pero todavía no trae los campos del Content Builder (descripción, itinerario, fotos, etc.) ni los datos del operador (políticas, NIT, RNT). Hasta que los traiga, no definir `TRAVESIA_CATALOG_URL`: el build fallaría.
+- Precios por temporada: un precio en 0 en una temporada significa "por llenar" y se muestra el de la temporada base (igual que en Travesía). Cada tour muestra la tabla de temporadas con sus fechas.
+- Las fotos se cargan desde Travesía (`https://travesia-8fv.pages.dev/fotos/...`). Si el slug de un barco no es válido (por ejemplo "SONATA MAS"), la web usa el nombre del barco.
 
 ## Reseñas de Google e Instagram
 
@@ -60,8 +61,8 @@ Toda la información de las experiencias sale del **catálogo de Travesía** (el
 ## La caja de reserva
 
 - `src/components/ReservaBox.astro` es **el único lugar** donde se inserta la reserva. Pone un iframe con `?product=…&option=…&tabs=0|1&lang=es|en`, ajusta el alto cuando la caja lo avisa y le pasa el modo oscuro.
-- Hoy apunta a `/reserva/`, la **caja de prueba** (no cobra ni revisa cupos: manda la reserva por WhatsApp al 314 251 4625). Su plantilla es `src/reserva/caja.html` y `src/pages/reserva/index.html.js` le inyecta los precios y horarios del catálogo al publicar.
-- **Para pasar al widget real de Travesía** (`https://travesia-8fv.pages.dev/widget/?product=…&option=…&lang=…`): cambiar la dirección en `src/data/booking.js` (`boxUrl`) y escuchar en `ReservaBox.astro` el aviso de alto `{ type: 'travesia:height' }` (hoy escucha `ts-reserva-height`). Así todas las reservas caen en el mismo calendario de Travesía.
+- Apunta al **widget de Travesía** (`/widget/?operator=…&product=…&option=…&tabs=…&lang=…`, dirección tomada de `booking_url` del catálogo), con cupos reales y pago. Escucha el aviso de alto `travesia:height`.
+- La **caja de prueba** (`src/reserva/caja.html`, por WhatsApp) solo se usa en la vista previa de claude.ai, que no deja cargar otras páginas: se activa con `PREVIEW_LOCAL_WIDGET=1`. En la web publicada `/reserva/` solo redirige a `/tours/`.
 
 ## Estructura
 

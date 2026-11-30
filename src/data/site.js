@@ -1,6 +1,6 @@
 // Todo lo de las experiencias, barcos, precios y políticas sale del catálogo de Travesía.
 // Aquí solo se adapta al formato que usan las páginas. No escribir precios ni textos de tours aquí.
-import { catalog, tx, priceOf, resource, fmt12, hours } from './catalog.js';
+import { catalog, tx, priceOf, resource, fmt12, hours, seasons, safeSlug } from './catalog.js';
 
 const op = catalog.operator;
 const L = 'es';
@@ -21,8 +21,9 @@ export const company = {
 export const cop = (n) => '$' + n.toLocaleString('es-CO');
 
 export const fleet = catalog.resources.map((r) => ({
-  id: r.id, slug: r.slug, name: r.name, pax: r.capacity,
-  model: r.specs.model, year: r.specs.year, length: r.specs.length, rig: r.specs.rig,
+  id: r.id, slug: safeSlug(r.slug, r.name), name: r.name, pax: r.capacity,
+  model: r.specs?.model, year: r.specs?.year, rig: r.specs?.rig,
+  length: /^\d+([.,]\d+)?$/.test(String(r.specs?.length ?? '')) ? `${r.specs.length} pies` : r.specs?.length,
   note: tx(r.description, L),
   img: r.photos?.find((p) => p.cover)?.url ?? r.photos?.[0]?.url ?? null,
 }));
@@ -49,6 +50,15 @@ const fromProduct = (p) => {
       ...priv.map((o) => [`Privado · ${resource(o.resource).name}, hasta ${resource(o.resource).capacity} personas`, priceOf(o).boat]),
     ],
     examplePrices: priv.some((o) => o.example_price),
+    seasonTable: {
+      seasons,
+      rows: [
+        ['Compartido · adulto (14+)', ...seasons.map((x) => priceOf(shared, x.id).adult)],
+        ['Compartido · niño (3–13)', ...seasons.map((x) => priceOf(shared, x.id).child)],
+        ...priv.map((o) => [`Privado · ${resource(o.resource).name}, hasta ${resource(o.resource).capacity} personas`, ...seasons.map((x) => priceOf(o, x.id).boat)]),
+      ],
+    },
+    meeting: tx(p.meeting_point, L),
     schedule: list(p.itinerary).map((s) => [s.time, s.text]),
     includes: list(p.includes), excludes: list(p.excludes), bring: list(p.bring), notices: list(p.notices),
     faqs: list(p.faqs).map((f) => [f.q, f.a]),

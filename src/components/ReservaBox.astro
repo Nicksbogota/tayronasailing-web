@@ -1,12 +1,11 @@
 ---
-// Caja de reserva. Hoy es la versión de prueba (manda la reserva por WhatsApp).
-// Cuando Travesía esté en línea, se cambia SOLO este archivo por el widget real.
+// Caja de reserva: el widget de Travesía en un iframe (la dirección la arma boxUrl en src/data/booking.js).
 import { boxUrl } from '../data/booking.js';
 const { product = 'pasadia', option = 'shared', tabs = false, lang = 'es' } = Astro.props;
 const src = boxUrl({ product, option, tabs, lang });
 ---
 <div class="reserva">
-  <iframe src={src} title={lang === 'en' ? 'Book' : 'Reservar'} loading="lazy" scrolling="no"></iframe>
+  <iframe src={src} allow="payment" title={lang === 'en' ? 'Book' : 'Reservar'} loading="lazy" scrolling="no"></iframe>
 </div>
 <script is:inline>
   {
@@ -18,7 +17,7 @@ const src = boxUrl({ product, option, tabs, lang });
     if (!window.__tsReserva) {
       window.__tsReserva = true;
       window.addEventListener('message', (ev) => {
-        if (!ev.data || ev.data.type !== 'ts-reserva-height') return;
+        if (!ev.data || (ev.data.type !== 'travesia:height' && ev.data.type !== 'ts-reserva-height')) return;
         document.querySelectorAll('.reserva iframe').forEach((f) => { if (f.contentWindow === ev.source) f.style.height = Math.ceil(ev.data.h) + 'px'; });
       });
       new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

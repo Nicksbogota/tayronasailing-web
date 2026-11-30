@@ -211,3 +211,5 @@ img.photo.tall{aspect-ratio:4/5}
 .ig-photos:hover img{transform:scale(1.02)}
 @media(max-width:860px){.ig-in{grid-template-columns:1fr}.ig-photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.ig-photos img{transition:none}}
+
+.matrix.seasons td:first-child{min-width:12em}
