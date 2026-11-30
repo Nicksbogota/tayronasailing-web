@@ -1,0 +1,9 @@
+---
+// Inicio en inglés, francés y alemán (/en/, /fr/, /de/).
+import Home from '../../views/Home.astro';
+import { LANGS, DEFAULT } from '../../i18n/ui.js';
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== DEFAULT).map((lang) => ({ params: { lang } }));
+}
+---
+<Home lang={Astro.params.lang} />

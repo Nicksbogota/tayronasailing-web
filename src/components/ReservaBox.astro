@@ -1,11 +1,13 @@
 ---
 // Caja de reserva: el widget de Travesía en un iframe (la dirección la arma boxUrl en src/data/booking.js).
 import { boxUrl } from '../data/booking.js';
+import { widgetLang, t as ui } from '../i18n/ui.js';
 const { product = 'pasadia', option = 'shared', tabs = false, lang = 'es' } = Astro.props;
-const src = boxUrl({ product, option, tabs, lang });
+// El widget aún no tiene francés ni alemán: en esas páginas abre en inglés (ver WIDGET_LANGS).
+const src = boxUrl({ product, option, tabs, lang: widgetLang(lang) });
 ---
 <div class="reserva">
-  <iframe src={src} allow="payment" title={lang === 'en' ? 'Book' : 'Reservar'} loading="lazy" scrolling="no"></iframe>
+  <iframe src={src} allow="payment" title={ui(lang).nav.book} loading="lazy" scrolling="no"></iframe>
 </div>
 <script is:inline>
   {

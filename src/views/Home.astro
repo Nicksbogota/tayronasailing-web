@@ -1,0 +1,113 @@
+---
+// Página de inicio, en cualquier idioma.
+import Layout from '../layouts/Layout.astro';
+import TourCard from '../components/TourCard.astro';
+import Photo from '../components/Photo.astro';
+import Reviews from '../components/Reviews.astro';
+import { siteFor } from '../data/site.js';
+import { href } from '../i18n/ui.js';
+const { lang = 'es' } = Astro.props;
+const { tours, fleet, faqs, company, cop, T } = siteFor(lang);
+const H = T.home;
+const h = (p) => href(lang, p);
+const fill = (s) => s.replace('{rnt}', company.rnt).replace('{legal}', company.legal).replace('{nit}', company.nit);
+const [day, sunset, priv] = [tours.find((x) => x.id === 'pasadia'), tours.find((x) => x.id === 'sunset'), tours.find((x) => x.id === 'privado')];
+// El blog por ahora solo está en español.
+const posts = lang === 'es' ? Object.values(import.meta.glob('../pages/blog/*.md', { eager: true })) : [];
+---
+<Layout title={H.title} description={H.desc} lang={lang}>
+  <section class="hero photohero">
+    <img class="herobg" src="/fotos/hero.jpg" alt={H.heroAlt} />
+    <div class="wrap">
+      <div>
+        <h1>{H.h1}</h1>
+        <p>{H.lead}</p>
+        <div class="cta">
+          <a class="btn primary" href={h('/tours/')}>{H.cta}</a>
+          <a class="btn ghost" href={`https://wa.me/${company.wa}`}>{H.wa}</a>
+        </div>
+        <ul class="facts">{H.facts.map((f) => <li set:html={fill(f)} />)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="bookstrip" aria-label={H.strip}>
+      {day && <a href={h(`/tours/${day.slug}/#reservar`)}><b>{H.bookDay}</b><span>{H.subDay(day.start, cop(day.from))}</span></a>}
+      {sunset && <a href={h(`/tours/${sunset.slug}/#reservar`)}><b>{H.bookSunset}</b><span>{H.subSunset(sunset.start, cop(sunset.from))}</span></a>}
+      {priv && <a href={h(`/tours/${priv.slug}/#reservar`)}><b>{H.bookPriv}</b><span>{H.subPriv(cop(priv.from))}</span></a>}
+    </nav>
+  </div>
+
+  <section class="band" id="tours">
+    <div class="wrap">
+      <h2>{H.toursH}</h2>
+      <p class="soft">{H.toursP}</p>
+      <div class="grid" style="margin-top:28px">{tours.map((t) => <TourCard t={t} lang={lang} />)}</div>
+    </div>
+  </section>
+
+  <section class="band sea">
+    <div class="wrap split">
+      <div>
+        <h2>{H.directH}</h2>
+        <p class="soft">{H.directP}</p>
+      </div>
+      <ul class="checks">{H.direct(company.cancelHours).map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band" id="flota">
+    <div class="wrap">
+      <h2>{H.fleetH}</h2>
+      <p class="soft">{H.fleetP}</p>
+      <div class="grid" style="margin-top:28px">
+        {fleet.map((b) => (
+          <a class="card" href={h(`/flota/${b.slug}/`)}>
+            <Photo label={T.fleet.sailboat(b.name)} src={b.img} lang={lang} />
+            <div class="body">
+              <h3>{b.name}</h3>
+              <div class="meta"><span>{b.model}</span><span>{b.year}</span><span>{T.upTo(b.pax)}</span></div>
+              <p class="soft small" style="margin:4px 0 0">{b.note}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band sandband">
+    <div class="wrap">
+      <h2>{H.safetyH}</h2>
+      <div class="trust" style="margin-top:24px">{H.safety.map(([a, b]) => <div><b>{a}</b><span class="soft">{fill(b)}</span></div>)}</div>
+    </div>
+  </section>
+
+  <Reviews lang={lang} />
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>{H.faqH}</h2>
+        <p class="soft">{H.faqP(company.phone)}</p>
+        <a class="btn ghost" href={h('/preguntas/')}>{H.all}</a>
+      </div>
+      <div>{faqs.slice(0, 5).map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="band panel">
+      <div class="wrap">
+        <h2>{H.blogH}</h2>
+        <div class="grid" style="margin-top:24px">
+          {posts.map((p) => (
+            <a class="card" href={p.url + '/'}>
+              <div class="body"><h3>{p.frontmatter.title}</h3><p class="soft small">{p.frontmatter.description}</p></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Layout>

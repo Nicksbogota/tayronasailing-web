@@ -1,0 +1,8 @@
+---
+import ToursIndex from '../../../views/ToursIndex.astro';
+import { LANGS, DEFAULT } from '../../../i18n/ui.js';
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== DEFAULT).map((lang) => ({ params: { lang } }));
+}
+---
+<ToursIndex lang={Astro.params.lang} />

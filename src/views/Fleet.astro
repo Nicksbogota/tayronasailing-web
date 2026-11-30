@@ -1,0 +1,40 @@
+---
+// La flota, en cualquier idioma.
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import { siteFor } from '../data/site.js';
+import { href } from '../i18n/ui.js';
+const { lang = 'es' } = Astro.props;
+const { fleet, T } = siteFor(lang);
+const F = T.fleet;
+---
+<Layout title={F.title} description={F.desc} lang={lang}>
+  <section class="band sea">
+    <div class="wrap"><h1>{F.h1}</h1><p class="soft">{F.lead}</p></div>
+  </section>
+  {fleet.map((b, i) => (
+    <section class={i % 2 ? 'band panel' : 'band'} id={b.slug}>
+      <div class="wrap split">
+        <Photo label={F.sailboat(b.name)} src={b.img} lang={lang} />
+        <div>
+          <h2>{b.name}</h2>
+          <p>{b.note}</p>
+          <p><a class="btn primary" href={href(lang, `/flota/${b.slug}/`)}>{F.see(b.name)}</a></p>
+          <table><tbody>
+            <tr><td>{F.model}</td><td class="n">{b.model}</td></tr>
+            <tr><td>{F.year}</td><td class="n">{b.year}</td></tr>
+            <tr><td>{F.length}</td><td class="n">{b.length ?? <span class="tbc">{F.tbc}</span>}</td></tr>
+            <tr><td>{F.capacity}</td><td class="n">{F.persons(b.pax)}</td></tr>
+            <tr><td>{F.rig}</td><td class="n">{b.rig ?? <span class="tbc">{F.tbc}</span>}</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </section>
+  ))}
+  <section class="band sandband">
+    <div class="wrap">
+      <h2>{F.safetyH}</h2>
+      <ul class="checks">{F.safety.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+</Layout>

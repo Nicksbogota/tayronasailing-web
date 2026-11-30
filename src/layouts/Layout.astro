@@ -1,14 +1,18 @@
 ---
 import '../styles/global.css';
-import { company } from '../data/site.js';
+import { siteFor } from '../data/site.js';
 import InstagramBanner from '../components/InstagramBanner.astro';
-const { title, description, lang = 'es', alt } = Astro.props;
+import { LANGS, NAMES, OG, href, basePath } from '../i18n/ui.js';
+// multi = la página existe en todos los idiomas (el blog solo está en español).
+const { title, description, lang = 'es', multi = true } = Astro.props;
+const { company, T } = siteFor(lang);
 const path = Astro.url.pathname;
+const base = basePath(path);
 const site = 'https://www.tayronasailing.com';
-const es = lang === 'es';
-const nav = es
-  ? [['/tours/', 'Tours'], ['/flota/', 'Flota'], ['/nosotros/', 'Nosotros'], ['/blog/', 'Blog'], ['/preguntas/', 'Preguntas']]
-  : [['/en/#tours', 'Tours'], ['/en/#fleet', 'Fleet'], ['/en/#faq', 'FAQ']];
+const h = (p) => href(lang, p);
+const nav = [[h('/tours/'), T.nav.tours], [h('/flota/'), T.nav.fleet], [h('/nosotros/'), T.nav.about], ...(lang === 'es' ? [['/blog/', T.nav.blog]] : []), [h('/preguntas/'), T.nav.faq]];
+// En páginas que solo existen en español, el selector lleva al inicio de cada idioma.
+const other = (l) => href(l, multi ? base : '/');
 const ld = {
   '@context': 'https://schema.org', '@type': 'TravelAgency', name: company.brand, legalName: company.legal,
   url: site, telephone: company.phone, email: company.email,
@@ -25,15 +29,14 @@ const ld = {
   <link rel="icon" type="image/png" href="/favicon.png" />
   <script is:inline>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="canonical" href={site + path} />
-  {alt && <>
-    <link rel="alternate" hreflang="es" href={site + (es ? path : alt)} />
-    <link rel="alternate" hreflang="en" href={site + (es ? alt : path)} />
-    <link rel="alternate" hreflang="x-default" href={site + (es ? path : alt)} />
+  {multi && <>
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={site + href(l, base)} />)}
+    <link rel="alternate" hreflang="x-default" href={site + href('es', base)} />
   </>}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content={es ? 'es_CO' : 'en_US'} />
+  <meta property="og:locale" content={OG[lang]} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -42,32 +45,35 @@ const ld = {
 <body>
   <header class="top">
     <div class="wrap">
-      <a class="logo" href={es ? '/' : '/en/'} aria-label={company.brand}>
+      <a class="logo" href={h('/')} aria-label={company.brand}>
         <img src="/logo.png" alt="" width="44" height="44" />
         {company.brand}
       </a>
-      <nav class="nav" aria-label={es ? 'Principal' : 'Main'}>
+      <nav class="nav" aria-label={T.nav.main}>
         {nav.map(([h, t]) => <a href={h} aria-current={path.startsWith(h) && h !== '/' ? 'page' : undefined}>{t}</a>)}
-        {alt && <a class="lang" href={alt} hreflang={es ? 'en' : 'es'}>{es ? 'English' : 'Español'}</a>}
-        <button class="theme" id="theme" type="button" aria-label={es ? 'Cambiar a modo claro u oscuro' : 'Switch light or dark mode'}>
+        <details class="langs">
+          <summary aria-label={T.nav.language}>{lang.toUpperCase()}</summary>
+          <ul>{LANGS.map((l) => <li><a href={other(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{NAMES[l]}</a></li>)}</ul>
+        </details>
+        <button class="theme" id="theme" type="button" aria-label={T.theme}>
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
         </button>
-        <a class="btn primary" href={es ? '/tours/' : '/en/#book'}>{es ? 'Reservar' : 'Book now'}</a>
+        <a class="btn primary" href={h('/tours/')}>{T.nav.book}</a>
       </nav>
     </div>
   </header>
   <main><slot /></main>
-  <InstagramBanner />
+  <InstagramBanner lang={lang} />
   <footer class="foot">
     <div class="wrap">
       <div>
         <h3>{company.brand}</h3>
-        <p>{es ? 'Paseos en velero por la bahía de Santa Marta y el Parque Nacional Natural Tayrona.' : 'Sailing trips around Santa Marta bay and Tayrona National Park.'}</p>
+        <p>{T.foot.tagline}</p>
         <p class="small">{company.legal} · NIT {company.nit} · RNT {company.rnt}</p>
       </div>
       <div>
-        <h3>{es ? 'Contacto' : 'Contact'}</h3>
+        <h3>{T.foot.contact}</h3>
         <ul>
           <li><a href={`https://wa.me/${company.wa}`}>WhatsApp {company.phone}</a></li>
           <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
@@ -75,8 +81,8 @@ const ld = {
         </ul>
       </div>
       <div>
-        <h3>{es ? 'Explora' : 'Explore'}</h3>
-        <ul>{nav.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a href={es ? '/preguntas/#politicas' : '/en/#faq'}>{es ? 'Políticas de reserva' : 'Booking policy'}</a></li></ul>
+        <h3>{T.foot.explore}</h3>
+        <ul>{nav.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a href={h('/preguntas/#politicas')}>{T.foot.policies}</a></li></ul>
       </div>
     </div>
   </footer>
@@ -96,6 +102,8 @@ const ld = {
       });
       matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
       paint();
+      // Cerrar el selector de idioma al tocar afuera
+      document.addEventListener('click', (e) => { const d = document.querySelector('.langs[open]'); if (d && !d.contains(e.target)) d.open = false; });
     }
   </script>
 </body>

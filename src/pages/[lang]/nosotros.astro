@@ -1,0 +1,8 @@
+---
+import About from '../../views/About.astro';
+import { LANGS, DEFAULT } from '../../i18n/ui.js';
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== DEFAULT).map((lang) => ({ params: { lang } }));
+}
+---
+<About lang={Astro.params.lang} />

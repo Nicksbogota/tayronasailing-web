@@ -3,6 +3,7 @@
 // - Si no, usa catalog.json: una copia del catálogo de Travesía (sirve para trabajar sin internet
 //   y para la vista previa). Se puede refrescar copiando el JSON de /api/public/operators/tayrona-sailing/catalog.
 import local from './catalog.json';
+import { day } from '../i18n/ui.js';
 
 async function load() {
   const url = process.env.TRAVESIA_CATALOG_URL;
@@ -15,7 +16,9 @@ async function load() {
 export const catalog = await load();
 
 // Ayudas
-export const tx = (v, lang = 'es') => (v == null ? null : typeof v === 'string' ? v : v[lang] ?? v.es ?? null);
+// Texto en el idioma pedido; si Travesía aún no lo tiene, cae al inglés y luego al español.
+const has = (x) => x != null && !(Array.isArray(x) && !x.length) && x !== '';
+export const tx = (v, lang = 'es') => (v == null ? null : typeof v === 'string' ? v : [v[lang], v.en, v.es].find(has) ?? null);
 export const defaultSeason = (catalog.seasons.find((s) => s.default) || catalog.seasons[0]).id;
 export const resource = (id) => catalog.resources.find((r) => r.id === id);
 // Igual que Travesía: un precio en 0 (o vacío) en otra temporada significa "por llenar" y se usa el de la temporada base.
@@ -26,12 +29,11 @@ export const priceOf = (opt, season = defaultSeason) => {
   return Object.fromEntries([...keys].map((k) => [k, p[k] > 0 ? p[k] : base[k] ?? 0]));
 };
 // Temporadas en el orden del catálogo, con la base al final y sus fechas en texto.
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const dia = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MESES[m - 1]} ${y}`; };
-export const seasons = [...catalog.seasons].sort((a, b) => (a.default ? 1 : 0) - (b.default ? 1 : 0)).map((s) => ({
-  id: s.id, name: tx(s.name), default: !!s.default,
-  dates: s.ranges?.length ? s.ranges.map(([a, b]) => `${dia(a)} – ${dia(b)}`) : null,
+export const seasonsFor = (lang = 'es') => [...catalog.seasons].sort((a, b) => (a.default ? 1 : 0) - (b.default ? 1 : 0)).map((s) => ({
+  id: s.id, name: tx(s.name, lang), default: !!s.default,
+  dates: s.ranges?.length ? s.ranges.map(([a, b]) => `${day(a, lang)} – ${day(b, lang)}`) : null,
 }));
+export const seasons = seasonsFor('es');
 // Slug seguro para direcciones: usa el del catálogo solo si es válido (minúsculas, números y guiones).
 export const slugify = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const safeSlug = (slug, name) => (/^[a-z0-9-]+$/.test(slug || '') ? slug : slugify(name));

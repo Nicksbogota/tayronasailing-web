@@ -1,20 +1,4 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import TourCard from '../../components/TourCard.astro';
-import { tours } from '../../data/site.js';
-const groups = [
-  ['Tours en velero', 'Dos experiencias, cada una compartida (pagas por persona) o privada (el barco para tu grupo).', tours.filter((t) => t.box && t.kind !== 'Privado')],
-  ['Privados y grupos', 'Escoge el velero según el tamaño de tu grupo, o ve a motor en lancha o yate.', tours.filter((t) => t.kind === 'Privado')],
-];
+import ToursIndex from '../../views/ToursIndex.astro';
 ---
-<Layout title="Tours en velero en Santa Marta y el Parque Tayrona | Tayrona Sailing" description="Velero a Bahía Concha en el Parque Tayrona y atardecer en velero por la bahía de Santa Marta, compartidos o privados.">
-  {groups.map(([g, d, list], i) => (
-    <section class={i ? 'band panel' : 'band'}>
-      <div class="wrap">
-        {i ? <h2>{g}</h2> : <h1 style="font-size:clamp(30px,4vw,44px)">{g}</h1>}
-        <p class="soft">{d}</p>
-        <div class="grid" style="margin-top:24px">{list.map((t) => <TourCard t={t} />)}</div>
-      </div>
-    </section>
-  ))}
-</Layout>
+<ToursIndex lang="es" />

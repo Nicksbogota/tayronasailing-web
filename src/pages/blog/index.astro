@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 const posts = Object.values(import.meta.glob('./*.md', { eager: true }));
 const ideas = ['Bahía Concha vs. Playa Cristal: cuál escoger', 'Cómo llegar al Parque Tayrona por mar', 'Snorkel en Santa Marta: dónde ver más peces', 'Plan de cumpleaños o empresa en velero privado', 'How to visit Tayrona by boat (English)'];
 ---
-<Layout title="Blog: guías para navegar Santa Marta y el Tayrona | Tayrona Sailing" description="Consejos de navegantes para planear tu paseo en velero por Santa Marta y el Parque Tayrona.">
+<Layout title="Blog: guías para navegar Santa Marta y el Tayrona | Tayrona Sailing" description="Consejos de navegantes para planear tu paseo en velero por Santa Marta y el Parque Tayrona." multi={false}>
   <section class="band">
     <div class="wrap">
       <h1>Blog</h1>

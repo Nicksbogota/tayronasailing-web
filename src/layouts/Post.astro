@@ -3,7 +3,7 @@ import Layout from './Layout.astro';
 import { company } from '../data/site.js';
 const { frontmatter } = Astro.props;
 ---
-<Layout title={`${frontmatter.title} | Tayrona Sailing`} description={frontmatter.description}>
+<Layout title={`${frontmatter.title} | Tayrona Sailing`} description={frontmatter.description} multi={false}>
   <article class="band">
     <div class="wrap post">
       <p class="small"><a href="/blog/">Blog</a></p>

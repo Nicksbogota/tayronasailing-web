@@ -1,0 +1,9 @@
+---
+import Tour from '../../../views/Tour.astro';
+import { tours } from '../../../data/site.js';
+import { LANGS, DEFAULT } from '../../../i18n/ui.js';
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== DEFAULT).flatMap((lang) => tours.map((t) => ({ params: { lang, slug: t.slug } })));
+}
+---
+<Tour lang={Astro.params.lang} slug={Astro.params.slug} />

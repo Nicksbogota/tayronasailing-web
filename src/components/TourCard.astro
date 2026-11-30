@@ -1,17 +1,19 @@
 ---
 import Photo from './Photo.astro';
-import { cop } from '../data/site.js';
-const { t } = Astro.props;
+import { siteFor } from '../data/site.js';
+import { href } from '../i18n/ui.js';
+const { t, lang = 'es' } = Astro.props;
+const { cop, T } = siteFor(lang);
 ---
-<a class="card" href={`/tours/${t.slug}/`}>
-  <Photo label={t.name} src={t.img} />
+<a class="card" href={href(lang, `/tours/${t.slug}/`)}>
+  <Photo label={t.name} src={t.img} lang={lang} />
   <div class="body">
-    <div><span class={t.kind === 'Privado' ? 'tag priv' : 'tag'}>{t.kind}</span></div>
+    <div><span class={t.kindKey === 'private' ? 'tag priv' : 'tag'}>{t.kind}</span></div>
     <h3>{t.name}</h3>
-    <div class="meta"><span>{t.boatLabel}</span><span>Hasta {t.pax} personas</span><span>{t.duration}</span></div>
+    <div class="meta"><span>{t.boatLabel}</span><span>{T.upTo(t.pax)}</span><span>{t.duration}</span></div>
     <p class="soft small" style="margin:4px 0 0">{t.lead}</p>
     <div class="price">
-      <span class="soft small">Desde, {t.unit}</span>
+      <span class="soft small">{T.from}, {t.unit}</span>
       <b>{cop(t.from)}</b>
     </div>
   </div>

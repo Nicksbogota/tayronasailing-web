@@ -1,0 +1,41 @@
+---
+// Quiénes somos, en cualquier idioma.
+import Layout from '../layouts/Layout.astro';
+import { siteFor } from '../data/site.js';
+const { lang = 'es' } = Astro.props;
+const { company, T } = siteFor(lang);
+const A = T.about;
+---
+<Layout title={A.title} description={A.desc} lang={lang}>
+  <section class="band sea">
+    <div class="wrap"><h1>{A.h1}</h1><p class="soft">{A.lead}</p></div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>{A.storyH}</h2>
+        {A.story.map((p) => <p>{p}</p>)}
+        {lang === 'es' && <p class="tbcnote">Pendiente: la historia en tus palabras: cómo nació Tayrona Sailing, el año en que empezó la empresa y la experiencia del capitán (licencia, cruces del Atlántico y del Pacífico). Ojo: el sitio actual dice "fundada en 1979", pero 1979 es el año de construcción de Sonata.</p>}
+      </div>
+      <img class="photo tall" src="/fotos/capitan.jpg" alt={A.photo} loading="lazy" />
+    </div>
+  </section>
+  <section class="band sandband">
+    <div class="wrap">
+      <h2>{A.valuesH}</h2>
+      <div class="trust" style="margin-top:24px">{A.values.map(([a, b]) => <div><b>{a}</b><span class="soft">{b}</span></div>)}</div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>{A.dataH}</h2>
+      <table><tbody>
+        <tr><td>{A.legal}</td><td class="n">{company.legal}</td></tr>
+        <tr><td>NIT</td><td class="n">{company.nit}</td></tr>
+        <tr><td>{A.rnt}</td><td class="n">{company.rnt}</td></tr>
+        <tr><td>{A.place}</td><td class="n">{company.place}</td></tr>
+        <tr><td>{A.phone}</td><td class="n">{company.phone}</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+</Layout>

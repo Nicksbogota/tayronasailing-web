@@ -1,7 +1,10 @@
 ---
 // Reseñas de Google. Los datos vienen de src/data/reviews.js (API de Google Places, al publicar).
 import { google, GOOGLE_PROFILE_URL } from '../data/reviews.js';
-const { title = 'Lo que dicen nuestros pasajeros', max = 6 } = Astro.props;
+import { t as ui, LOCALE } from '../i18n/ui.js';
+const { lang = 'es', max = 6 } = Astro.props;
+const R = ui(lang).reviews;
+const { title = R.title } = Astro.props;
 const g = google;
 const stars = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
 const initial = (s) => s.trim().charAt(0).toUpperCase();
@@ -13,21 +16,21 @@ const initial = (s) => s.trim().charAt(0).toUpperCase();
         <h2 id="rev-title">{title}</h2>
         {g?.rating ? (
           <p class="rev-score">
-            <b>{g.rating.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b>
-            <span class="rev-stars" aria-label={`${g.rating} de 5 estrellas`}>{stars(g.rating)}</span>
-            <span class="soft">{g.count.toLocaleString('es-CO')} reseñas en Google</span>
+            <b>{g.rating.toLocaleString(LOCALE[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b>
+            <span class="rev-stars" aria-label={R.stars(g.rating)}>{stars(g.rating)}</span>
+            <span class="soft">{g.count.toLocaleString(LOCALE[lang])} {R.count}</span>
           </p>
         ) : (
-          <p class="soft">Lee las opiniones de quienes ya navegaron con nosotros.</p>
+          <p class="soft">{R.fallback}</p>
         )}
       </div>
-      <a class="btn ghost" href={g?.url || GOOGLE_PROFILE_URL}>Ver todas en Google</a>
+      <a class="btn ghost" href={g?.url || GOOGLE_PROFILE_URL}>{R.all}</a>
     </div>
     {g?.reviews?.length > 0 && (
       <div class="rev-grid">
         {g.reviews.slice(0, max).map((r) => (
           <figure class="rev">
-            <div class="rev-stars" aria-label={`${r.rating} de 5 estrellas`}>{stars(r.rating)}</div>
+            <div class="rev-stars" aria-label={R.stars(r.rating)}>{stars(r.rating)}</div>
             <blockquote>{r.text}</blockquote>
             <figcaption>
               <span class="rev-av" aria-hidden="true">{initial(r.author)}</span>
@@ -37,6 +40,6 @@ const initial = (s) => s.trim().charAt(0).toUpperCase();
         ))}
       </div>
     )}
-    <p class="small soft rev-src">Reseñas tomadas de Google.</p>
+    <p class="small soft rev-src">{R.source}</p>
   </div>
 </section>

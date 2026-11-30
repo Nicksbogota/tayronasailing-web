@@ -1,0 +1,52 @@
+---
+// Página de un barco (privado), en cualquier idioma.
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import ReservaBox from '../components/ReservaBox.astro';
+import { siteFor } from '../data/site.js';
+import { catalog } from '../data/catalog.js';
+import { CONFIG, boatKey } from '../data/booking.js';
+import { href } from '../i18n/ui.js';
+const { lang = 'es', slug } = Astro.props;
+const { fleet, cop, tours, T } = siteFor(lang);
+const F = T.fleet, B = T.boat;
+const h = (p) => href(lang, p);
+const b = fleet.find((x) => x.slug === slug);
+const k = boatKey[b.name];
+const P = CONFIG.products;
+---
+<Layout title={B.title(b.name)} description={B.desc(b.name, b.pax)} lang={lang}>
+  <section class="band" style="padding-bottom:0">
+    <div class="wrap">
+      <p class="small"><a href={h('/flota/')}>{T.nav.fleet}</a> / {b.name}</p>
+      <span class="tag priv">{T.kind.private}</span>
+      <h1 style="margin-top:10px">{F.sailboat(b.name)}</h1>
+      <p class="soft" style="font-size:19px">{b.note}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split tourgrid">
+      <div>
+        <Photo label={F.sailboat(b.name)} src={b.img} eager lang={lang} />
+        <h2 style="margin-top:32px">{B.prices}</h2>
+        <table><tbody>
+          {tours.filter((t) => t.box && t.kindKey !== 'private').map((t) => <tr><td><a href={h(`/tours/${t.slug}/`)}>{t.name}</a> · {t.duration}</td><td class="n">{P[t.id]?.privates[k] > 0 ? cop(P[t.id].privates[k]) : T.na}</td></tr>)}
+        </tbody></table>
+        <p class="small soft" style="margin-top:8px">{B.note(b.pax)}</p>
+        {catalog.products.some((p) => p.options.some((o) => o.resource === k && o.example_price)) && <p class="tbcnote">{T.tour.example}</p>}
+        <h2 style="margin-top:32px">{B.sheet}</h2>
+        <table><tbody>
+          <tr><td>{F.model}</td><td class="n">{b.model}</td></tr>
+          <tr><td>{F.year}</td><td class="n">{b.year}</td></tr>
+          <tr><td>{F.length}</td><td class="n">{b.length ?? <span class="tbc">{F.tbc}</span>}</td></tr>
+          <tr><td>{F.capacity}</td><td class="n">{F.persons(b.pax)}</td></tr>
+          <tr><td>{F.rig}</td><td class="n">{b.rig ?? <span class="tbc">{F.tbc}</span>}</td></tr>
+        </tbody></table>
+        <p style="margin-top:24px">{B.more}</p>
+      </div>
+      <aside class="booking" id="reservar">
+        <ReservaBox product="pasadia" option={k} tabs={true} lang={lang} />
+      </aside>
+    </div>
+  </section>
+</Layout>

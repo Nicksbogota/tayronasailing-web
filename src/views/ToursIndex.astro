@@ -1,0 +1,24 @@
+---
+// Lista de tours, en cualquier idioma.
+import Layout from '../layouts/Layout.astro';
+import TourCard from '../components/TourCard.astro';
+import { siteFor } from '../data/site.js';
+const { lang = 'es' } = Astro.props;
+const { tours, T } = siteFor(lang);
+const [g1, g2] = T.tours.groups;
+const groups = [
+  [...g1, tours.filter((t) => t.box && t.kindKey !== 'private')],
+  [...g2, tours.filter((t) => t.kindKey === 'private')],
+];
+---
+<Layout title={T.tours.title} description={T.tours.desc} lang={lang}>
+  {groups.map(([g, d, list], i) => (
+    <section class={i ? 'band panel' : 'band'}>
+      <div class="wrap">
+        {i ? <h2>{g}</h2> : <h1 style="font-size:clamp(30px,4vw,44px)">{g}</h1>}
+        <p class="soft">{d}</p>
+        <div class="grid" style="margin-top:24px">{list.map((t) => <TourCard t={t} lang={lang} />)}</div>
+      </div>
+    </section>
+  ))}
+</Layout>

@@ -1,0 +1,9 @@
+---
+import Boat from '../../../views/Boat.astro';
+import { fleet } from '../../../data/site.js';
+import { LANGS, DEFAULT } from '../../../i18n/ui.js';
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== DEFAULT).flatMap((lang) => fleet.map((b) => ({ params: { lang, slug: b.slug } })));
+}
+---
+<Boat lang={Astro.params.lang} slug={Astro.params.slug} />

@@ -62,8 +62,18 @@ Toda la información de las experiencias sale del **catálogo de Travesía** (el
 | `/tours/lanchas-yates-privados/` | Lanchas y yates (contenido local) | No: cotización por WhatsApp |
 | `/flota/` y `/flota/{sonata,dragon-lady,anna-lezah}/` | Flota y página de cada barco | Abierta en el privado de ese barco, con pestañas |
 | `/nosotros/`, `/preguntas/`, `/blog/…` | Empresa, preguntas y políticas, blog | — |
-| `/en/` | Inicio en inglés | Con `lang=en` |
+| `/en/…`, `/fr/…`, `/de/…` | Las mismas páginas (menos el blog) en inglés, francés y alemán | Con `lang=en` (el widget aún no tiene francés ni alemán) |
 | `/reserva/` | La caja de reserva de prueba (la usan las páginas en un iframe) | — |
+
+## Idiomas
+
+- Español (sin prefijo), inglés (`/en/`), francés (`/fr/`) y alemán (`/de/`). El blog solo está en español.
+- **Textos fijos** (menú, títulos, botones, etiquetas, "Nosotros", seguridad, lanchas): `src/i18n/ui.js`, un bloque por idioma. Para agregar un idioma: sumarlo a `LANGS` y copiar un bloque.
+- **Textos de los tours**: del catálogo de Travesía. Si un texto no viene en ese idioma, se usa el inglés y luego el español.
+- Cada página va en `src/views/` y recibe `lang`; las rutas de `src/pages/` (español) y `src/pages/[lang]/` (los demás) solo la llaman.
+- Cada página le avisa a Google sus versiones (`hreflang`); el selector de idioma del menú lleva a la misma página en el otro idioma.
+- El widget de Travesía solo tiene `es` y `en` (`WIDGET_LANGS` en `ui.js`): en francés y alemán abre en inglés. Cuando Travesía sume idiomas, agregarlos ahí.
+- Precios: en español `$256.000`; en los demás `COP 256,000` para que no se confunda con dólares.
 
 ## La caja de reserva
 

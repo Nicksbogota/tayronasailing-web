@@ -1,8 +1,7 @@
 ---
+import { t as ui } from '../i18n/ui.js';
 const { lang = 'es' } = Astro.props;
-const L = lang === 'en'
-  ? { marina: 'Santa Marta Marina', morro: 'El Morro', concha: 'Bahía Concha', sierra: 'Sierra Nevada de Santa Marta' }
-  : { marina: 'Marina Santa Marta', morro: 'El Morro', concha: 'Bahía Concha', sierra: 'Sierra Nevada de Santa Marta' };
+const L = { ...ui(lang).map, morro: 'El Morro', concha: 'Bahía Concha' };
 ---
 <svg class="scene" viewBox="0 0 760 520" role="img" aria-label={`${L.marina} → ${L.morro} → ${L.concha}`}>
   <defs>
