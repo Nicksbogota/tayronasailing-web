@@ -39,7 +39,7 @@ Toda la información de las experiencias sale del **catálogo de Travesía** (el
 
 ## Reseñas de Google e Instagram
 
-- `src/components/Reviews.astro` (en el inicio y en cada tour) muestra la calificación, el número de reseñas y hasta 5 reseñas de Google. Los datos los trae `src/data/reviews.js` al publicar, con la API de Google Places (New). Sin `GOOGLE_PLACES_API_KEY` se publica igual y solo muestra el botón "Ver todas en Google". Si falta `GOOGLE_PLACE_ID`, busca el negocio por nombre y escribe el ID en el log del build para guardarlo.
+- `src/components/Reviews.astro` (en el inicio y en cada tour) muestra la calificación, el número de reseñas y hasta 5 reseñas de Google. Los datos los trae `src/data/reviews.js` al publicar, con la API de Google Places (New). Sin `GOOGLE_PLACES_API_KEY` se publica igual y solo muestra el botón "Ver todas en Google". El ID del negocio en Google (`ChIJz0p5xZ_19I4Ry9s0RMa-IfI`) está fijo en `reviews.js`; `GOOGLE_PLACE_ID` lo reemplaza si hace falta.
 - `src/components/InstagramBanner.astro` (en todas las páginas, antes del pie): franja de @tayronasailing con 6 fotos propias. No usa la API de Instagram; para cambiar fotos se edita la lista del componente.
 
 ## Páginas

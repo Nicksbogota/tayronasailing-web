@@ -1,10 +1,12 @@
 // Reseñas de Google de Tayrona Sailing, traídas al publicar la web con la API de Google Places (New).
 // Variables en Cloudflare Pages:
 //   GOOGLE_PLACES_API_KEY  (secreta, obligatoria para mostrar reseñas)
-//   GOOGLE_PLACE_ID        (opcional; si falta, se busca "Tayrona Sailing, Santa Marta")
+//   GOOGLE_PLACE_ID        (opcional; si falta, usa PLACE_ID de abajo)
 // Sin la llave, o si Google falla, la web se publica igual y solo muestra el enlace a Google.
 
 export const GOOGLE_PROFILE_URL = 'https://share.google/8KtPT7NUzrgzPkNo1';
+// Tayrona Sailing, Marina Internacional, Santa Marta (encontrado en el build del 30 nov 2026)
+const PLACE_ID = 'ChIJz0p5xZ_19I4Ry9s0RMa-IfI';
 const SEARCH_TEXT = 'Tayrona Sailing, Santa Marta, Colombia';
 const API = 'https://places.googleapis.com/v1';
 
@@ -25,7 +27,7 @@ async function load() {
   const key = process.env.GOOGLE_PLACES_API_KEY;
   if (!key) { console.log('[reseñas] Sin GOOGLE_PLACES_API_KEY: se muestra solo el enlace a Google.'); return null; }
   try {
-    const id = process.env.GOOGLE_PLACE_ID || (await findPlaceId(key));
+    const id = process.env.GOOGLE_PLACE_ID || PLACE_ID || (await findPlaceId(key));
     const r = await fetch(`${API}/places/${id}?languageCode=es`, {
       headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'displayName,rating,userRatingCount,reviews,googleMapsUri' },
     });
