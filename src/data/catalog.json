@@ -16,10 +16,11 @@
       "name": "Muelle Charter, Marina Santa Marta",
       "instructions": { "es": "Muelle Charter, al final del espolón de la Marina Santa Marta. En portería pregunta por tu embarcación: alguien de Tayrona Sailing te recibe, ingresas con el código QR y esperas en la sala hasta el llamado para abordar." }
     },
+    "free_cancellation_hours": 24,
     "age_bands": { "adult": "14+", "child": "3-13", "infant": "0-2" },
     "policies": {
       "booking": { "es": ["El cupo queda reservado cuando confirmamos la disponibilidad de la fecha y recibimos el 100 % del valor.", "La tarifa queda fija desde que pagas, aunque después cambien los precios."] },
-      "cancellation": { "es": ["Con 72 horas o más de anticipación: reembolso del 100 %, menos los gastos bancarios.", "Con menos de 72 horas: no hay reembolso, salvo fuerza mayor.", "Llegar después de la hora límite no tiene reembolso."] },
+      "cancellation": { "es": ["Con 24 horas o más de anticipación al inicio de la actividad: reembolso del 100 %, menos los gastos bancarios.", "Con menos de 24 horas: no hay reembolso, salvo fuerza mayor.", "Llegar después de la hora límite no tiene reembolso."] },
       "weather": { "es": ["Si la navegación al Tayrona está restringida pero hay otras bahías habilitadas, vamos a ellas y no hay reembolso.", "Solo devolvemos el dinero si toda la navegación está restringida."] }
     },
     "rules": { "es": [
@@ -37,7 +38,7 @@
     ],
     "faqs": { "es": [
       { "q": "¿Cómo reservo y pago?", "a": "Escoge el tour, la fecha y las personas en la caja de reserva de cada tour: tu solicitud nos llega por WhatsApp al 314 251 4625 y te confirmamos la disponibilidad. El cupo queda reservado cuando recibimos el 100 % del pago." },
-      { "q": "¿Puedo cancelar?", "a": "Sí. Si cancelas con 72 horas o más de anticipación, te devolvemos el 100 %, menos los gastos bancarios. Después de ese plazo no hay reembolso, salvo fuerza mayor." },
+      { "q": "¿Puedo cancelar?", "a": "Sí. Si cancelas con 24 horas o más de anticipación al inicio de la actividad, te devolvemos el 100 %, menos los gastos bancarios. Después de ese plazo no hay reembolso, salvo fuerza mayor." },
       { "q": "¿Pueden ir niños?", "a": "Sí. Los niños de 3 a 13 años tienen tarifa especial en los tours compartidos, y los bebés menores de 3 no pagan." },
       { "q": "¿Es seguro?", "a": "Capitanes y embarcaciones certificados, chaleco para cada pasajero (obligatorio durante la navegación), GPS, radio VHF, botiquín y charla de seguridad antes de zarpar." },
       { "q": "¿Hacen precios para grupos?", "a": "Sí. Para grupos de 8 personas o más hacemos una cotización especial, o puedes tomar un velero privado." }

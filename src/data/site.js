@@ -15,6 +15,7 @@ export const company = {
   email: op.email,
   place: tx(op.meeting_point.instructions, L).split('.')[0],
   meeting: tx(op.meeting_point.instructions, L),
+  cancelHours: op.free_cancellation_hours ?? 24,
 };
 
 export const cop = (n) => '$' + n.toLocaleString('es-CO');

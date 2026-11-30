@@ -94,7 +94,7 @@ const boatSlug = { sonata: 'sonata', dragon: 'dragon-lady', anna: 'anna-lezah' }
         {t.box ? (
           <>
             <ReservaBox product={t.box.product} option={t.box.option} tabs={t.box.tabs} />
-            <p class="small soft" style="margin:10px 4px 0">Cancelación sin costo hasta 72 horas antes. <a href="/preguntas/#politicas">Ver políticas</a></p>
+            <p class="small soft" style="margin:10px 4px 0">Cancelación sin costo hasta {company.cancelHours} horas antes del inicio de la actividad. <a href="/preguntas/#politicas">Ver políticas</a></p>
           </>
         ) : (
           <>

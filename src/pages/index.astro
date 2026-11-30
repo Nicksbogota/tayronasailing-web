@@ -54,7 +54,7 @@ const posts = Object.values(import.meta.glob('./blog/*.md', { eager: true }));
       </div>
       <ul class="checks">
         <li>La tarifa queda fija desde que pagas, aunque después cambien los precios.</li>
-        <li>Cancelación sin costo hasta 72 horas antes.</li>
+        <li>Cancelación sin costo hasta {company.cancelHours} horas antes del inicio de la actividad.</li>
         <li>Te recibimos en portería y te guiamos con el código QR de entrada a la marina.</li>
         <li>Grupos de 8 o más personas: cotización especial.</li>
       </ul>
