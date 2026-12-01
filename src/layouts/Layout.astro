@@ -105,6 +105,61 @@ const ld = {
       });
       matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
       paint();
+      // Galerías: flechas en la fila de miniaturas (solo si no caben) y en la foto grande (anterior/siguiente).
+      (() => {
+        const reveal = (strip) => {
+          const on = strip && strip.querySelector('.on'); if (!on) return;
+          const l = on.offsetLeft - strip.offsetLeft, r = l + on.offsetWidth;
+          if (l < strip.scrollLeft) strip.scrollTo({ left: l - 8, behavior: 'smooth' });
+          else if (r > strip.scrollLeft + strip.clientWidth) strip.scrollTo({ left: r - strip.clientWidth + 8, behavior: 'smooth' });
+        };
+        window.__tsReveal = reveal;
+        const arrow = (cls, label, txt) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.textContent = txt; return b; };
+        const strip = (th) => {
+          if (th.parentElement.classList.contains('thumbwrap')) return;
+          const w = document.createElement('div'); w.className = 'thumbwrap';
+          th.before(w); const prev = arrow('tn prev', '‹', '‹'), next = arrow('tn next', '›', '›');
+          w.append(prev, th, next);
+          const upd = () => {
+            const over = th.scrollWidth > th.clientWidth + 4;
+            const atL = th.scrollLeft <= 2, atR = th.scrollLeft + th.clientWidth >= th.scrollWidth - 2;
+            prev.hidden = !over || atL; next.hidden = !over || atR;
+            w.classList.toggle('fade-l', over && !atL); w.classList.toggle('fade-r', over && !atR);
+          };
+          prev.onclick = () => th.scrollBy({ left: -th.clientWidth * 0.8, behavior: 'smooth' });
+          next.onclick = () => th.scrollBy({ left: th.clientWidth * 0.8, behavior: 'smooth' });
+          th.addEventListener('scroll', upd, { passive: true });
+          new ResizeObserver(upd).observe(th);
+          new MutationObserver(() => { upd(); reveal(th); }).observe(th, { childList: true });
+          th.addEventListener('click', (e) => { if (e.target.closest('button')) setTimeout(() => reveal(th), 30); });
+          th.querySelectorAll('img').forEach((im) => im.addEventListener('load', upd, { once: true }));
+          upd();
+        };
+        const main = (box, stepFn, count) => {
+          if (box.querySelector('.pn')) return;
+          const prev = arrow('pn prev', '‹', '‹'), next = arrow('pn next', '›', '›');
+          prev.onclick = (e) => { e.preventDefault(); stepFn(-1); }; next.onclick = (e) => { e.preventDefault(); stepFn(1); };
+          box.append(prev, next);
+          const upd = () => { const many = count() > 1; prev.hidden = next.hidden = !many; };
+          upd(); return upd;
+        };
+        const run = () => {
+          document.querySelectorAll('.thumbs').forEach(strip);
+          // Ficha de experiencia: las flechas tocan la miniatura vecina (las fotos cambian con la opción)
+          const ep = document.querySelector('.exp-photo'), et = document.querySelector('[data-o="thumbs"]');
+          if (ep && et) {
+            const btns = () => [...et.querySelectorAll('button')];
+            const upd = main(ep, (d) => { const b = btns(); if (b.length < 2) return; const i = Math.max(0, b.findIndex((x) => x.classList.contains('on'))); b[(i + d + b.length) % b.length].click(); }, () => btns().length);
+            new MutationObserver(upd).observe(et, { childList: true });
+          }
+          // Galerías de barcos: avisan a su propia galería
+          document.querySelectorAll('[data-gal]').forEach((g) => {
+            const m = g.querySelector('.gal-main'); if (!m) return;
+            main(m, (d) => g.dispatchEvent(new CustomEvent('gal:step', { detail: d })), () => +g.dataset.n || 0);
+          });
+        };
+        document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();
+      })();
       // Cerrar el selector de idioma al tocar afuera
       document.addEventListener('click', (e) => { const d = document.querySelector('.langs[open]'); if (d && !d.contains(e.target)) d.open = false; });
     }

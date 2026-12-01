@@ -327,3 +327,20 @@ details.faq p{color:var(--soft);margin-top:6px}
 .gal .thumbs a.more span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff;font-weight:700;font-size:17px}
 .gal.compact .thumbs button,.gal.compact .thumbs a.more{width:84px;height:62px}
 @media(max-width:600px){.gal .thumbs button,.gal .thumbs a.more{width:80px;height:60px}}
+
+/* Flechas de las galerías */
+.thumbwrap{position:relative}
+.thumbwrap .thumbs{scroll-behavior:smooth;scrollbar-width:none}
+.thumbwrap .thumbs::-webkit-scrollbar{display:none}
+.thumbwrap.fade-r .thumbs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.thumbwrap.fade-l .thumbs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%);mask-image:linear-gradient(90deg,transparent,#000 15%)}
+.thumbwrap.fade-l.fade-r .thumbs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.tn,.pn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px -4px #0006;padding:0 0 3px}
+.tn[hidden],.pn[hidden]{display:none}
+.tn.prev{left:-6px}.tn.next{right:-6px}
+.thumbwrap .tn{margin-top:-2px}
+.pn{background:rgba(255,255,255,.9);color:#0f2a3a;border:0;opacity:.85}
+.pn:hover,.pn:focus-visible{opacity:1}
+.pn.prev{left:12px}.pn.next{right:12px}
+.exp-main .thumbwrap{margin-top:-10px}
+.exp-main .thumbwrap .thumbs{margin-top:0}

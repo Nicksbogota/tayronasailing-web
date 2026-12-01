@@ -9,7 +9,7 @@ const U = ui(lang).tour;
 const shown = compact ? photos.slice(0, 5) : photos;
 ---
 {photos.length ? (
-  <div class={compact ? 'gal compact' : 'gal'} data-gal>
+  <div class={compact ? 'gal compact' : 'gal'} data-gal data-n={photos.length}>
     <div class="gal-main">
       <img src={photos[0].url} alt={photos[0].alt || label} loading={eager ? 'eager' : 'lazy'} />
       {!compact && photos.length > 1 && <span class="gal-count" aria-hidden="true">1 / {photos.length}</span>}
@@ -38,7 +38,9 @@ const shown = compact ? photos.slice(0, 5) : photos;
           img.src = list[i].url; img.alt = list[i].alt || '';
           if (count) count.textContent = `${i + 1} / ${list.length}`;
           g.querySelectorAll('.thumbs button').forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
+          if (window.__tsReveal) window.__tsReveal(g.querySelector('.thumbs'));
         };
+        g.addEventListener('gal:step', (e) => show(i + e.detail));
         g.addEventListener('click', (e) => { const b = e.target.closest('.thumbs button'); if (b) show(+b.dataset.i); });
         let x0 = null;
         img.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
