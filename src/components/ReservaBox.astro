@@ -16,9 +16,12 @@ const src = boxUrl({ product, option, tabs, lang: widgetLang(lang) });
     const qs = new URLSearchParams(location.search);
     const ref = (qs.get('ref') || qs.get('utm_source') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
     const opcion = (qs.get('opcion') || '').replace(/[^a-z0-9_-]/gi, '');
-    if (ref || opcion) document.querySelectorAll('.reserva iframe').forEach((f) => {
+    // Código de descuento en el enlace (?codigo=VERANO15): la caja de Travesía lo deja escrito; el servidor lo valida.
+    const codigo = (qs.get('codigo') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 30);
+    if (ref || opcion || codigo) document.querySelectorAll('.reserva iframe').forEach((f) => {
       const u = new URL(f.getAttribute('src'), location.href);
       if (ref) u.searchParams.set('ref', ref);
+      if (codigo) u.searchParams.set('codigo', codigo);
       const box = f.closest('[data-opts]'); // páginas de experiencia: lista de opciones válidas
       if (opcion && box && box.dataset.opts.split(',').includes(opcion)) u.searchParams.set('option', opcion);
       if (u.href !== new URL(f.getAttribute('src'), location.href).href) f.setAttribute('src', u.href);
