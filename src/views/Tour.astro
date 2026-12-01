@@ -194,7 +194,8 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
         };
         const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
         btn.addEventListener('click', async () => {
-          if (navigator.share) { try { await navigator.share({ title: box.dataset.name, text, url: link('') }); } catch (e) {} return; }
+          // El enlace va dentro del texto: si se pasa aparte, "Copiar" en iPad/iPhone solo copia el texto.
+          if (navigator.share) { try { await navigator.share({ title: box.dataset.name, text: text + '\n' + link('') }); } catch (e) {} return; }
           fill(); menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden));
         });
         menu.querySelector('[data-app=copia]').addEventListener('click', async (e) => {
