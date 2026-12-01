@@ -310,3 +310,7 @@ details.faq p{color:var(--soft);margin-top:6px}
 .sharemenu[hidden]{display:none}
 .sharemenu a,.sharemenu button{display:block;text-align:left;padding:11px 12px;border-radius:8px;font:inherit;font-weight:600;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
 .sharemenu a:hover,.sharemenu button:hover{background:var(--panel)}
+
+.faqgroup{font-size:21px;margin:34px 0 6px}
+.faqgroup a{text-decoration:none;color:inherit}
+.faqgroup a:hover{text-decoration:underline}

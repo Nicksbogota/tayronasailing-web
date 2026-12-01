@@ -7,7 +7,7 @@ import Reviews from '../components/Reviews.astro';
 import { siteFor } from '../data/site.js';
 import { href } from '../i18n/ui.js';
 const { lang = 'es' } = Astro.props;
-const { tours, fleet, faqs, company, cop, T } = siteFor(lang);
+const { tours, fleet, faqGeneral, company, cop, T } = siteFor(lang);
 const H = T.home;
 const h = (p) => href(lang, p);
 const fill = (s) => s.replace('{rnt}', company.rnt).replace('{legal}', company.legal).replace('{nit}', company.nit);
@@ -92,7 +92,7 @@ const posts = lang === 'es' ? Object.values(import.meta.glob('../pages/blog/*.md
         <p class="soft">{H.faqP(company.phone)}</p>
         <a class="btn ghost" href={h('/preguntas/')}>{H.all}</a>
       </div>
-      <div>{faqs.slice(0, 5).map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <div>{faqGeneral.slice(0, 5).map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     </div>
   </section>
 

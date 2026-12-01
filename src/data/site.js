@@ -151,6 +151,10 @@ export function siteFor(L = 'es') {
     extras: op.extras.map((e) => [tx(e.name, L), e.price, e.from]),
     policies: { booking: list(op.policies.booking), cancellation: list(op.policies.cancellation), weather: list(op.policies.weather) },
     faqs: [...list(op.faqs).map((f) => [f.q, f.a]), ...catalog.products.flatMap((p) => list(p.faqs).map((f) => [f.q, f.a]))],
+    // Preguntas por secciones: generales (del operador) y las de cada experiencia bajo su nombre,
+    // para que "¿A qué hora debo llegar?" no salga repetida sin decir de qué tour es.
+    faqGeneral: list(op.faqs).map((f) => [f.q, f.a]),
+    faqByProduct: products.filter((p) => p.faqs.length).map((p) => ({ name: p.name, slug: p.slug, faqs: p.faqs })),
   });
 }
 

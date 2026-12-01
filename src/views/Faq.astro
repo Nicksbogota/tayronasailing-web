@@ -3,7 +3,8 @@
 import Layout from '../layouts/Layout.astro';
 import { siteFor } from '../data/site.js';
 const { lang = 'es' } = Astro.props;
-const { faqs, closures, rules, extras, cop, policies, T } = siteFor(lang);
+import { href } from '../i18n/ui.js';
+const { faqs, faqGeneral, faqByProduct, closures, rules, extras, cop, policies, T } = siteFor(lang);
 const Q = T.faq;
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
@@ -12,7 +13,15 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: l
   <section class="band">
     <div class="wrap split">
       <div><h1>{Q.h1}</h1><p class="soft">{Q.lead}</p></div>
-      <div>{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <div>
+        {faqGeneral.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+        {faqByProduct.map((g) => (
+          <>
+            <h2 class="faqgroup"><a href={href(lang, `/tours/${g.slug}/`)}>{g.name}</a></h2>
+            {g.faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+          </>
+        ))}
+      </div>
     </div>
   </section>
   <section class="band panel" id="politicas">
@@ -20,7 +29,6 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: l
       <h2>{Q.policies}</h2>
       <h3>{Q.booking}</h3>
       <ul>{policies.booking.map((x) => <li>{x}</li>)}</ul>
-      {lang === 'es' && <p class="tbcnote">Por actualizar cuando entre el pago en línea: hoy el portafolio dice que el pago con tarjeta en la web tiene un recargo del 6 % y que la transferencia se hace a la cuenta de ahorros Bancolombia, con pantallazo por WhatsApp.</p>}
       <h3>{Q.cancel}</h3>
       <ul>{policies.cancellation.map((x) => <li>{x}</li>)}</ul>
       <h3>{Q.weather}</h3>
