@@ -75,7 +75,7 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
 
         {t.highlights?.length > 0 && <div class="exp-sec"><h2>{E.special}</h2>{t.highlights.map((x) => <p>{x}</p>)}</div>}
 
-        {t.schedule?.length > 0 && <div class="exp-sec"><h2>{E.itinerary}</h2><ol class="tl">{t.schedule.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol></div>}
+        {t.schedule?.length > 0 && <div class="exp-sec"><h2>{E.itinerary}</h2><ol class={t.schedule.some(([a]) => String(a).length > 12) ? 'tl stacked' : 'tl'}>{t.schedule.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol></div>}
 
         {(t.includes?.length > 0 || t.excludes?.length > 0) && (
           <div class="exp-cols">
