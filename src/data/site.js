@@ -119,7 +119,7 @@ export function siteFor(L = 'es') {
   const privMin = Math.min(...catalog.products.flatMap((p) => p.options.filter((o) => o.type === 'per_boat').map((o) => priceOf(o).boat)));
   const names = fleet.map((b) => b.name);
   const privatePage = {
-    id: 'privado', slug: 'velero-privado-santa-marta', img: '/fotos/velero-privado.jpg', imgAlt: T.priv.alt, gallery: [],
+    id: 'privado', slug: 'velero-privado-santa-marta', img: '/fotos/velero-privado.jpg', imgAlt: T.priv.alt, gallery: fleet.filter((b) => b.img).map((b) => ({ url: b.img, alt: b.name })),
     name: T.priv.name, kindKey: 'private', kind: T.kind.private,
     boatLabel: `${names.slice(0, -1).join(', ')} ${T.priv.or} ${names.at(-1)}`, pax: Math.max(...fleet.map((b) => b.pax)),
     duration: T.priv.duration, lead: T.priv.lead,

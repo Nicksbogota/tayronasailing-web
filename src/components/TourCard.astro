@@ -1,15 +1,27 @@
 ---
+// Tarjeta de tour. La foto tiene flechas para pasar las fotos de la experiencia sin abrirla
+// (como las tarjetas del modo viajero de Travesía). Tocar el resto de la tarjeta abre el tour.
 import Photo from './Photo.astro';
 import { siteFor } from '../data/site.js';
-import { href } from '../i18n/ui.js';
+import { href, t as ui } from '../i18n/ui.js';
 const { t, lang = 'es' } = Astro.props;
 const { cop, T } = siteFor(lang);
+const U = ui(lang).tour;
+const photos = [...new Map([t.img && { url: t.img, alt: t.imgAlt || t.name }, ...(t.gallery || [])].filter((x) => x && x.url).map((x) => [x.url, x])).values()].slice(0, 6);
+const link = href(lang, `/tours/${t.slug}/`);
 ---
-<a class="card" href={href(lang, `/tours/${t.slug}/`)}>
-  <Photo label={t.name} src={t.img} lang={lang} />
+<div class="card tcard">
+  {photos.length > 1 ? (
+    <div class="cardgal" data-cardgal data-photos={JSON.stringify(photos.map((p) => p.url))}>
+      <img class="photo" src={photos[0].url} alt={photos[0].alt || t.name} loading="lazy" />
+      <button type="button" class="cg prev" aria-label={`${U.photo} ‹`}>‹</button>
+      <button type="button" class="cg next" aria-label={`${U.photo} ›`}>›</button>
+      <div class="cgdots" aria-hidden="true">{photos.map((_, i) => <span class={i ? '' : 'on'} />)}</div>
+    </div>
+  ) : <Photo label={t.name} src={t.img} lang={lang} />}
   <div class="body">
     <div><span class={t.kindKey === 'private' ? 'tag priv' : 'tag'}>{t.kind}</span></div>
-    <h3>{t.name}</h3>
+    <h3><a class="stretch" href={link}>{t.name}</a></h3>
     <div class="meta"><span>{t.boatLabel}</span><span>{T.upTo(t.pax)}</span><span>{t.duration}</span></div>
     <p class="soft small" style="margin:4px 0 0">{t.lead}</p>
     <div class="price">
@@ -17,4 +29,27 @@ const { cop, T } = siteFor(lang);
       <b>{cop(t.from)}</b>
     </div>
   </div>
-</a>
+</div>
+<script is:inline>
+  {
+    if (!window.__tsCardGal) {
+      window.__tsCardGal = true;
+      const init = (g) => {
+        const list = JSON.parse(g.dataset.photos), img = g.querySelector('img'), dots = g.querySelectorAll('.cgdots span');
+        let i = 0;
+        const show = (n) => { i = (n + list.length) % list.length; img.src = list[i]; dots.forEach((d, k) => d.classList.toggle('on', k === i)); };
+        g.querySelector('.cg.prev').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); show(i - 1); });
+        g.querySelector('.cg.next').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); show(i + 1); });
+        let x0 = null, moved = false;
+        g.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; moved = false; }, { passive: true });
+        g.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { moved = true; show(i + (dx < 0 ? 1 : -1)); } x0 = null; });
+        // Si deslizó, que el toque no abra el tour
+        g.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+        // Tocar la foto (no las flechas) abre el tour
+        img.addEventListener('click', () => { if (!moved) g.closest('.tcard').querySelector('a.stretch').click(); });
+      };
+      const run = () => document.querySelectorAll('[data-cardgal]').forEach(init);
+      document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();
+    }
+  }
+</script>
