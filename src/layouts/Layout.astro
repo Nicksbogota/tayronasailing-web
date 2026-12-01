@@ -4,7 +4,8 @@ import { siteFor } from '../data/site.js';
 import InstagramBanner from '../components/InstagramBanner.astro';
 import { LANGS, NAMES, OG, href, basePath } from '../i18n/ui.js';
 // multi = la página existe en todos los idiomas (el blog solo está en español).
-const { title, description, lang = 'es', multi = true } = Astro.props;
+// image = foto para la vista previa al compartir (WhatsApp, Facebook…). Debe ser una dirección completa o /fotos/…
+const { title, description, lang = 'es', multi = true, image = null } = Astro.props;
 const { company, T } = siteFor(lang);
 const path = Astro.url.pathname;
 const base = basePath(path);
@@ -37,6 +38,8 @@ const ld = {
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content={OG[lang]} />
+  {image && <meta property="og:image" content={image.startsWith('http') ? image : site + image} />}
+  {image && <meta name="twitter:card" content="summary_large_image" />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />

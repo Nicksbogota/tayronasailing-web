@@ -11,6 +11,18 @@ const src = boxUrl({ product, option, tabs, lang: widgetLang(lang) });
 </div>
 <script is:inline>
   {
+    // Enlaces con marca de origen (?ref=compartir-whatsapp, o utm_source) y/o ?opcion=dragon:
+    // se pasan al widget para que Travesía guarde de dónde llegó la reserva. Un solo cambio de dirección.
+    const qs = new URLSearchParams(location.search);
+    const ref = (qs.get('ref') || qs.get('utm_source') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
+    const opcion = (qs.get('opcion') || '').replace(/[^a-z0-9_-]/gi, '');
+    if (ref || opcion) document.querySelectorAll('.reserva iframe').forEach((f) => {
+      const u = new URL(f.getAttribute('src'), location.href);
+      if (ref) u.searchParams.set('ref', ref);
+      const box = f.closest('[data-opts]'); // páginas de experiencia: lista de opciones válidas
+      if (opcion && box && box.dataset.opts.split(',').includes(opcion)) u.searchParams.set('option', opcion);
+      if (u.href !== new URL(f.getAttribute('src'), location.href).href) f.setAttribute('src', u.href);
+    });
     const sync = () => {
       const r = document.documentElement;
       const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;

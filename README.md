@@ -72,6 +72,13 @@ Toda la información de las experiencias sale del **catálogo de Travesía** (el
 - Duración, grupo y horarios cambian con la opción escogida en la caja. Si la opción no trae `times`/`start_time`/`duration_min`, se usan los del producto.
 - Campos opcionales que la web ya usa si Travesía los manda: `options[].times`, `options[].start_time`, `options[].duration_min`, `languages`, `place`/`destination`/`category`, `addons`, `end_location`.
 
+## Compartir y origen de las reservas
+
+- Botón **Compartir** junto al título de cada experiencia: en iPad/celular abre el menú de compartir del teléfono; si no existe, una cajita con WhatsApp, Facebook, correo y copiar enlace.
+- El enlace lleva la opción que se está viendo (`?opcion=dragon`, se omite si es la de por defecto) y la marca de origen `?ref=compartir-whatsapp|facebook|correo|copia` (o `compartir` desde el menú del teléfono).
+- `ReservaBox` pasa `ref` (o `utm_source`) al widget de Travesía como `&ref=` para que la reserva guarde de dónde llegó. Si el enlace trae `?opcion=`, la caja abre ya en esa opción (una sola carga).
+- Vista previa al compartir: cada ficha manda su foto principal como `og:image`.
+
 ## Mapa del punto de encuentro
 
 - Con la variable `GOOGLE_MAPS_EMBED_KEY` en Cloudflare se muestra el mapa real de Google (Maps Embed API, gratis). Sin ella, un dibujo con el pin que abre Google Maps.

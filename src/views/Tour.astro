@@ -38,7 +38,7 @@ const embedKey = process.env.GOOGLE_MAPS_EMBED_KEY || null;
 const embedSrc = embedKey && q ? `https://www.google.com/maps/embed/v1/place?key=${embedKey}&q=${encodeURIComponent(q)}&zoom=16&language=${lang}` : null;
 const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}` : null;
 ---
-<Layout title={`${t.seoTitle || t.name} | Tayrona Sailing`} description={U.meta(t.lead, cop(t.from), t.unit)} lang={lang}>
+<Layout title={`${t.seoTitle || t.name} | Tayrona Sailing`} description={U.meta(t.lead, cop(t.from), t.unit)} lang={lang} image={photos[0]?.url || null}>
   <section class="band exp-band">
     <div class="wrap exp">
       <div class="exp-main">
@@ -54,7 +54,18 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
           {t.eyebrow && <span class="eyebrow">{t.eyebrow}</span>}
           <h1>{t.name}</h1>
           <p class="exp-sub" data-o="summary">{first?.summary || t.lead}</p>
-          {rating && <a class="exp-rating" href="#opiniones">{rating}</a>}
+          <div class="exp-meta">
+            {rating && <a class="exp-rating" href="#opiniones">{rating}</a>}
+            <div class="share" data-name={t.name} data-text={E.shareText(t.name)} data-default={t.box?.option || 'shared'}>
+              <button type="button" class="btn ghost sm sharebtn" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>{E.share}</button>
+              <div class="sharemenu" hidden>
+                <a data-app="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+                <a data-app="facebook" target="_blank" rel="noopener">Facebook</a>
+                <a data-app="correo">{E.email}</a>
+                <button type="button" data-app="copia" data-done={E.copied}>{E.copy}</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         {t.facts?.length > 0 && <div class="xfacts">{t.facts.map(([k, label, v]) => <div class="xfact"><span>{label}</span><b data-o={k}>{v}</b></div>)}</div>}
@@ -141,7 +152,7 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
         )}
       </div>
 
-      <aside class="booking" id="reservar">
+      <aside class="booking" id="reservar" data-opts={opts ? Object.keys(opts).join(',') : undefined}>
         {t.box ? (
           <>
             {opts && <p class="viewing" data-o="viewing"><a href="#fotos">{U.viewing}: <b data-o="vname">{first.boat}</b> · {U.seePhotos}</a></p>}
@@ -161,6 +172,41 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
   <section class="band panel">
     <div class="wrap"><h2>{U.others}</h2><div class="grid" style="margin-top:24px">{others.map((o) => <TourCard t={o} lang={lang} />)}</div></div>
   </section>
+  <script is:inline>
+    {
+      // Botón Compartir: en iPad/celular abre el menú de compartir del teléfono; si no existe, una cajita con apps.
+      // El enlace lleva la opción que se está viendo (?opcion=) y la marca de origen (?ref=compartir-…) para medir reservas.
+      const box = document.querySelector('.share');
+      if (box) {
+        const btn = box.querySelector('.sharebtn'), menu = box.querySelector('.sharemenu');
+        const link = (app) => {
+          const u = new URL(location.origin + location.pathname);
+          const o = window.__tsOption;
+          if (o && o !== box.dataset.default) u.searchParams.set('opcion', o);
+          u.searchParams.set('ref', 'compartir' + (app ? '-' + app : ''));
+          return u.href;
+        };
+        const text = box.dataset.text;
+        const fill = () => {
+          menu.querySelector('[data-app=whatsapp]').href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + link('whatsapp'));
+          menu.querySelector('[data-app=facebook]').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link('facebook'));
+          menu.querySelector('[data-app=correo]').href = 'mailto:?subject=' + encodeURIComponent(box.dataset.name) + '&body=' + encodeURIComponent(text + '\n' + link('correo'));
+        };
+        const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+        btn.addEventListener('click', async () => {
+          if (navigator.share) { try { await navigator.share({ title: box.dataset.name, text, url: link('') }); } catch (e) {} return; }
+          fill(); menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden));
+        });
+        menu.querySelector('[data-app=copia]').addEventListener('click', async (e) => {
+          const b = e.currentTarget, label = b.textContent;
+          try { await navigator.clipboard.writeText(link('copia')); b.textContent = b.dataset.done; setTimeout(() => { b.textContent = label; close(); }, 1400); } catch (err) { prompt('', link('copia')); }
+        });
+        menu.addEventListener('click', (e) => { if (e.target.closest('a')) setTimeout(close, 300); });
+        document.addEventListener('click', (e) => { if (!box.contains(e.target)) close(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+      }
+    }
+  </script>
   {optJson && (
     <>
       <script type="application/json" id="optdata" set:html={optJson} />
@@ -173,7 +219,7 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
           const showPhoto = (ph) => { const m = $('main'); if (m && ph) { m.src = ph.url; m.alt = ph.alt || ''; } };
           const setText = (k, v) => { const el = $(k); if (el && v) el.textContent = v; };
           function apply(id) {
-            const o = data[id]; if (!o || id === current) return; current = id;
+            const o = data[id]; if (!o || id === current) return; current = id; window.__tsOption = id;
             const ph = o.photos || [];
             showPhoto(ph[0]);
             const th = $('thumbs');
@@ -206,7 +252,8 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
           const want = new URLSearchParams(location.search).get('opcion');
           if (want && data[want]) {
             apply(want); pending = want;
-            if (frame) { const u = new URL(frame.getAttribute('src'), location.href); u.searchParams.set('option', want); frame.setAttribute('src', u.href); }
+            // La caja ya abre con esta opción (ReservaBox la pone en la dirección); solo si no, se cambia aquí
+            if (frame) { const u = new URL(frame.getAttribute('src'), location.href); if (u.searchParams.get('option') !== want) { u.searchParams.set('option', want); frame.setAttribute('src', u.href); } }
           } else apply(defaultOption);
         }
       </script>
