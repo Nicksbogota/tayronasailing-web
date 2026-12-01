@@ -1,7 +1,7 @@
 ---
 // Página de un barco (privado), en cualquier idioma.
 import Layout from '../layouts/Layout.astro';
-import Photo from '../components/Photo.astro';
+import Gallery from '../components/Gallery.astro';
 import ReservaBox from '../components/ReservaBox.astro';
 import { siteFor } from '../data/site.js';
 import { catalog } from '../data/catalog.js';
@@ -27,7 +27,7 @@ const P = CONFIG.products;
   <section class="band">
     <div class="wrap split tourgrid">
       <div>
-        <Photo label={F.sailboat(b.name)} src={b.img} eager lang={lang} />
+        <Gallery photos={b.photos} label={F.sailboat(b.name)} lang={lang} eager />
         <h2 style="margin-top:32px">{B.prices}</h2>
         <table><tbody>
           {tours.filter((t) => t.box && t.kindKey !== 'private').map((t) => <tr><td><a href={h(`/tours/${t.slug}/`)}>{t.name}</a> · {t.duration}</td><td class="n">{P[t.id]?.privates[k] > 0 ? cop(P[t.id].privates[k]) : T.na}</td></tr>)}

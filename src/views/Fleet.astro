@@ -1,7 +1,7 @@
 ---
 // La flota, en cualquier idioma.
 import Layout from '../layouts/Layout.astro';
-import Photo from '../components/Photo.astro';
+import Gallery from '../components/Gallery.astro';
 import { siteFor } from '../data/site.js';
 import { href } from '../i18n/ui.js';
 const { lang = 'es' } = Astro.props;
@@ -15,7 +15,7 @@ const F = T.fleet;
   {fleet.map((b, i) => (
     <section class={i % 2 ? 'band panel' : 'band'} id={b.slug}>
       <div class="wrap split">
-        <Photo label={F.sailboat(b.name)} src={b.img} lang={lang} />
+        <Gallery photos={b.photos} label={F.sailboat(b.name)} lang={lang} compact link={href(lang, `/flota/${b.slug}/`)} />
         <div>
           <h2>{b.name}</h2>
           <p>{b.note}</p>

@@ -27,6 +27,10 @@ export function siteFor(L = 'es') {
     length: /^\d+([.,]\d+)?$/.test(String(r.specs?.length ?? '')) ? `${r.specs.length} ${T.fleet.feet}` : r.specs?.length,
     note: tx(r.description, L),
     img: r.photos?.find((p) => p.cover)?.url ?? r.photos?.[0]?.url ?? null,
+    // Galería del barco: su foto + todas las fotos de las experiencias de ese barco en Travesía (sin repetir).
+    // Para cambiarlas, se editan las fotos de sus experiencias en el panel de Travesía.
+    photos: [...new Map([...(r.photos || []), ...catalog.products.flatMap((p) => p.options.filter((o) => o.resource === r.id).flatMap((o) => o.photos || []))]
+      .map((x) => [x.url, { url: x.url, alt: tx(x.alt, L) || r.name }])).values()],
   }));
 
   const photosOf = (arr) => [...(arr || [])].sort((a, b) => (b.cover ? 1 : 0) - (a.cover ? 1 : 0)).map((x) => ({ url: x.url, alt: tx(x.alt, L) || '' }));
