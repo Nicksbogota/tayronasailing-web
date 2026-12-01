@@ -8,7 +8,7 @@ import TourCard from '../components/TourCard.astro';
 import ReservaBox from '../components/ReservaBox.astro';
 import Reviews from '../components/Reviews.astro';
 import { siteFor } from '../data/site.js';
-import { CONFIG, travesiaOrigin } from '../data/booking.js';
+import { travesiaOrigin } from '../data/booking.js';
 import { google } from '../data/reviews.js';
 import { href, LOCALE } from '../i18n/ui.js';
 const { lang = 'es', slug } = Astro.props;
@@ -17,9 +17,6 @@ const U = T.tour, E = T.exp;
 const h = (p) => href(lang, p);
 const t = tours.find((x) => x.slug === slug);
 const others = tours.filter((x) => x.slug !== t.slug).slice(0, 3);
-const P = CONFIG.products;
-const boatSlug = Object.fromEntries(fleet.map((b) => [b.id, b.slug]));
-const price = (n) => (n > 0 ? cop(n) : T.na);
 const opts = t.optionsInfo || null;
 const first = opts ? opts[t.box?.option || 'shared'] || Object.values(opts)[0] : null;
 const photos = first ? first.photos : t.img ? [{ url: t.img, alt: t.imgAlt || t.name }, ...(t.gallery || [])] : [];
@@ -122,34 +119,6 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
 
         {(t.cancellation || t.box) && <div class="exp-sec"><h2>{E.cancel}</h2><p>{t.cancellation || U.cancel(company.cancelHours)} <a href={h('/preguntas/#politicas')}>{U.seePolicies}</a></p></div>}
 
-        {t.seasonTable && (
-          <div class="exp-sec">
-            <h2>{E.seasons}</h2>
-            <div class="scroll"><table class="matrix seasons">
-              <thead><tr><th></th>{t.seasonTable.seasons.map((x) => <th>{x.name}</th>)}</tr></thead>
-              <tbody>{t.seasonTable.rows.map(([l, ...v]) => <tr><td>{l}</td>{v.map((x) => <td class="n">{x ? cop(x) : T.free}</td>)}</tr>)}
-                <tr><td>{T.row.infant}</td>{t.seasonTable.seasons.map(() => <td class="n">{T.free}</td>)}</tr></tbody>
-            </table></div>
-            <p class="small soft">{U.pricesNote}</p>
-            {t.seasonTable.seasons.filter((x) => x.dates).map((x) => <p class="small soft" style="margin:4px 0"><b>{x.name}:</b> {x.dates.join(' · ')}.</p>)}
-            {t.seasonTable.seasons.filter((x) => x.default).map((x) => <p class="small soft" style="margin:4px 0"><b>{x.name}:</b> {U.rest}</p>)}
-            {t.examplePrices && <p class="tbcnote">{U.examplePriv}</p>}
-          </div>
-        )}
-
-        {t.privateTable && (
-          <div class="exp-sec">
-            <h2>{U.byBoat}</h2>
-            <div class="scroll"><table class="matrix">
-              <thead><tr><th>{U.sailboat}</th><th>{U.day}</th><th>{U.sunset}</th></tr></thead>
-              <tbody>{Object.entries(CONFIG.boats).map(([k, b]) => (
-                <tr><td><a href={h(`/flota/${boatSlug[k]}/`)}>{b.name}</a>, {T.upTo(b.cap)}</td><td class="n">{price(P.pasadia?.privates[k])}</td><td class="n">{price(P.sunset?.privates[k])}</td></tr>
-              ))}</tbody>
-            </table></div>
-            <p class="small soft">{U.boatNote}</p>
-            {t.examplePrices && <p class="tbcnote">{U.example}</p>}
-          </div>
-        )}
       </div>
 
       <aside class="booking" id="reservar" data-opts={opts ? Object.keys(opts).join(',') : undefined}>
