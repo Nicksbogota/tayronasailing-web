@@ -1,0 +1,31 @@
+# Redirecciones 301 de las direcciones de la web vieja (Wix) a las páginas nuevas.
+# Así no se pierde lo que Google ya tenía indexado ni los enlaces guardados.
+# Lista sacada de los sitemaps de Wix (pages-sitemap.xml y blog-posts-sitemap.xml) el 30 nov 2026.
+
+# Inicio y páginas de prueba de Wix
+/new-home                                  /                                      301
+/velerosantamarta                          /                                      301
+
+# Experiencias
+/experiencias                              /tours/                                301
+/experiences-new                           /tours/                                301
+/pricing                                   /tours/                                301
+/sonata-sailboat-shared                    /tours/pasadia-velero-bahia-concha/    301
+/copy-of-sonata-sunset-boat-shared         /tours/atardecer-velero-santa-marta/   301
+/sonata-boat-private                       /flota/sonata/                         301
+/copy-of-sonata-boat-private               /tours/velero-privado-santa-marta/     301
+/copy-of-velero-anna-lezah-privado         /flota/anna-lezah/                     301
+
+# Flota, nosotros, contacto y políticas
+/our-fleet                                 /flota/                                301
+/copia-de-embarcaciones                    /flota/                                301
+/about                                     /nosotros/                             301
+/contact                                   /preguntas/                            301
+/copia-de-politica-de-reserva-y-cancel     /preguntas/#politicas                  301
+
+# Blog viejo de Wix
+/post/how-to-get-to-bahia-concha           /tours/pasadia-velero-bahia-concha/    301
+/post/velero-en-santa-marta-al-parque-tayrona  /tours/pasadia-velero-bahia-concha/  301
+/post/manage-your-blog-from-your-live-site /blog/                                 301
+/post/*                                    /blog/                                 301
+/blog/categories/*                         /blog/                                 301
