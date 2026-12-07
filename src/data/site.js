@@ -121,7 +121,7 @@ export function siteFor(L = 'es') {
   const privatePage = {
     id: 'privado', slug: 'velero-privado-santa-marta', img: '/fotos/velero-privado.jpg', imgAlt: T.priv.alt, gallery: fleet.filter((b) => b.img).map((b) => ({ url: b.img, alt: b.name })),
     name: T.priv.name, kindKey: 'private', kind: T.kind.private,
-    boatLabel: `${names.slice(0, -1).join(', ')} ${T.priv.or} ${names.at(-1)}`, pax: Math.max(...fleet.map((b) => b.pax)),
+    boatLabel: `${names.slice(0, -1).join(', ')} ${T.priv.or} ${names.at(-1)}`, pax: Math.max(...fleet.map((b) => b.pax)), paxMin: Math.min(...fleet.map((b) => b.pax)),
     duration: T.priv.duration, lead: T.priv.lead,
     box: { product: catalog.products[0].id, option: fleet[0].id, tabs: true },
     from: privMin, unit: T.unit.boat, privateTable: true,
@@ -129,7 +129,7 @@ export function siteFor(L = 'es') {
     schedule: catalog.products.map((p) => [tx(p.name, L), T.priv.line(hours(p.duration_min, L), time(p.start_time, L))]),
     includes: T.priv.includes, excludes: [], bring: [], notices: [], faqs: [],
     eyebrow: op.city || null, badges: E.badges(op.free_cancellation_hours ?? 24).filter(Boolean),
-    facts: factList({ dur: T.priv.duration, group: E.privateUpTo(Math.max(...fleet.map((b) => b.pax))),
+    facts: factList({ dur: T.priv.duration, group: Math.min(...fleet.map((b) => b.pax)) < Math.max(...fleet.map((b) => b.pax)) ? T.upToByBoat(Math.min(...fleet.map((b) => b.pax)), Math.max(...fleet.map((b) => b.pax))) : E.privateUpTo(Math.max(...fleet.map((b) => b.pax))),
       times: [...new Set(catalog.products.flatMap((p) => timesOf({}, p)))].sort().map((x) => time(x, L)).join(' · ') }, null),
   };
 

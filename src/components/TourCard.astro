@@ -22,7 +22,7 @@ const link = href(lang, `/tours/${t.slug}/`);
   <div class="body">
     <div><span class={t.kindKey === 'private' ? 'tag priv' : 'tag'}>{t.kind}</span></div>
     <h3><a class="stretch" href={link}>{t.name}</a></h3>
-    <div class="meta"><span>{t.boatLabel}</span><span>{T.upTo(t.pax)}</span><span>{t.duration}</span></div>
+    <div class="meta"><span>{t.boatLabel}</span><span>{t.paxMin && t.paxMin < t.pax ? T.upToByBoat(t.paxMin, t.pax) : T.upTo(t.pax)}</span><span>{t.duration}</span></div>
     <p class="soft small" style="margin:4px 0 0">{t.lead}</p>
     <div class="price">
       <span class="soft small">{T.from}, {t.unit}</span>
