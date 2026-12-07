@@ -360,3 +360,10 @@ details.faq p{color:var(--soft);margin-top:6px}
 .cgdots{position:absolute;left:0;right:0;bottom:10px;z-index:2;display:flex;justify-content:center;gap:5px;pointer-events:none}
 .cgdots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px #0005}
 .cgdots span.on{background:#fff}
+/* Tripulación (Nosotros) */
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px;margin-top:24px}
+.crewcard{margin:0;text-align:center}
+.crewcard img,.crewph{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block}
+.crewph{display:grid;place-items:center;background:linear-gradient(180deg,#8fd3dc 0%,#01a2ac 58%,#0e4d6b 100%);color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:56px;font-weight:700}
+.crewcard figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.crewcard small{font-size:13px;color:var(--soft);margin-top:4px}

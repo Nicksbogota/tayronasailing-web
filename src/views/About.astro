@@ -2,9 +2,11 @@
 // Quiénes somos, en cualquier idioma.
 import Layout from '../layouts/Layout.astro';
 import { siteFor } from '../data/site.js';
+import { crewFor } from '../data/crew.js';
 const { lang = 'es' } = Astro.props;
 const { company, T } = siteFor(lang);
 const A = T.about;
+const crew = crewFor(lang);
 ---
 <Layout title={A.title} description={A.desc} lang={lang}>
   <section class="band sea">
@@ -17,6 +19,20 @@ const A = T.about;
         {A.story.map((p) => <p>{p}</p>)}
       </div>
       <img class="photo tall" src="/fotos/capitan.jpg" alt={A.photo} loading="lazy" />
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>{A.crewH}</h2>
+      <p class="soft">{A.crewP}</p>
+      <div class="crew">
+        {crew.map((c) => (
+          <figure class="crewcard">
+            {c.photo ? <img src={c.photo} alt={`${c.name}, ${c.roleText}`} loading="lazy" /> : <div class="crewph" aria-hidden="true">{c.name[0]}</div>}
+            <figcaption><b>{c.name}</b><span class="soft">{c.roleText}</span>{c.noteText && <small>{c.noteText}</small>}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
   <section class="band sandband">
