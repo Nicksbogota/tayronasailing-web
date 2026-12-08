@@ -2,6 +2,9 @@
 # Así no se pierde lo que Google ya tenía indexado ni los enlaces guardados.
 # Lista sacada de los sitemaps de Wix (pages-sitemap.xml y blog-posts-sitemap.xml) el 30 nov 2026.
 
+# Mapa del sitio viejo de Wix (sigue enviado en Search Console) → el nuevo
+/sitemap.xml                               /sitemap-index.xml                     301
+
 # Inicio y páginas de prueba de Wix
 /new-home                                  /                                      301
 /velerosantamarta                          /                                      301
