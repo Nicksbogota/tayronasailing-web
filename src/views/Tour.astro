@@ -138,6 +138,21 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
     </div>
   </section>
   <div id="opiniones"><Reviews title={U.reviews} max={3} lang={lang} /></div>
+  {t.from > 0 && (
+    <div class="mbar" id="mbar">
+      <span class="p"><small>{T.from}{t.unit ? `, ${t.unit}` : ''}</small><b>{cop(t.from)}</b></span>
+      {t.box
+        ? <a class="btn primary" href="#reservar">{T.nav.book}</a>
+        : <a class="btn wa" href={`https://wa.me/${company.wa}?text=${encodeURIComponent(U.quoteMsg + t.name)}`}>{U.quote}</a>}
+    </div>
+  )}
+  <script is:inline>
+    {
+      // La barra se esconde mientras la caja de reserva se ve en pantalla.
+      const bar = document.getElementById('mbar'), box = document.getElementById('reservar');
+      if (bar && box && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => bar.classList.toggle('hide', e.isIntersecting)), { threshold: 0.15 }).observe(box);
+    }
+  </script>
   <section class="band panel">
     <div class="wrap"><h2>{U.others}</h2><div class="grid" style="margin-top:24px">{others.map((o) => <TourCard t={o} lang={lang} />)}</div></div>
   </section>

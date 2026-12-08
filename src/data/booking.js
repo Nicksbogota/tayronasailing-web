@@ -29,7 +29,7 @@ export const usesTravesiaWidget = !!widgetBase;
 export const travesiaOrigin = bookingUrl ? new URL(bookingUrl).origin : null;
 export const boxUrl = ({ product = 'pasadia', option = 'shared', tabs = false, lang } = {}) =>
   widgetBase
-    ? `${widgetBase}?operator=${catalog.operator.slug}&product=${product}&option=${option}&tabs=${tabs ? 1 : 0}${lang ? `&lang=${lang}` : ''}`
+    ? `${widgetBase}?operator=${catalog.operator.slug}&product=${product}&option=${option}&tabs=${tabs ? 1 : 0}&langs=0${lang ? `&lang=${lang}` : ''}`
     : `/reserva/?product=${product}&option=${option}&tabs=${tabs ? 1 : 0}${lang ? `&lang=${lang}` : ''}`;
 
 export const boatKey = Object.fromEntries(catalog.resources.map((r) => [r.name, r.id]));

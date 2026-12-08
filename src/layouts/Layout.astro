@@ -52,7 +52,12 @@ const ld = {
         <img src="/logo.png" alt="" width="44" height="44" />
         {company.brand}
       </a>
-      <nav class="nav" aria-label={T.nav.main}>
+      <!-- En el celular: solo logo, «Reservar» y ☰; el resto del menú se abre con ☰ -->
+      <a class="btn primary mbook" href={h('/tours/')}>{T.nav.book}</a>
+      <button class="burger" type="button" aria-label={T.nav.menu} aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="menu" aria-label={T.nav.main}>
         {nav.map(([h, t]) => <a href={h} aria-current={path.startsWith(h) && h !== '/' ? 'page' : undefined}>{t}</a>)}
         <details class="langs">
           <summary aria-label={T.nav.language}>{lang.toUpperCase()}</summary>
@@ -170,6 +175,11 @@ const ld = {
         };
         document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();
       })();
+      // Menú del celular (☰)
+      {
+        const top = document.querySelector('header.top'), bt = top && top.querySelector('.burger');
+        if (bt) bt.addEventListener('click', () => { const open = top.classList.toggle('open'); bt.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+      }
       // Cerrar el selector de idioma al tocar afuera
       document.addEventListener('click', (e) => { const d = document.querySelector('.langs[open]'); if (d && !d.contains(e.target)) d.open = false; });
     }

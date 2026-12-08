@@ -135,7 +135,9 @@ export function siteFor(L = 'es') {
 
   // Lanchas y yates: todavía NO está en Travesía. Contenido local (pendiente de decidir si se queda).
   const lanchas = {
-    id: 'lanchas', slug: 'lanchas-yates-privados', img: null, gallery: [],
+    id: 'lanchas', slug: 'lanchas-yates-privados',
+    // Foto de referencia (Pexels, licencia libre, no es una lancha nuestra). Reemplazar por una foto real en /fotos/ cuando exista.
+    img: 'https://images.pexels.com/photos/31663117/pexels-photo-31663117.jpeg?auto=compress&cs=tinysrgb&w=1600', imgAlt: T.boats.photoAlt, gallery: [],
     name: T.boats.name, kindKey: 'private', kind: T.kind.private, boatLabel: T.boats.label, pax: 35,
     duration: T.boats.duration, lead: T.boats.lead,
     box: null, from: 1800000, unit: T.unit.quote,
