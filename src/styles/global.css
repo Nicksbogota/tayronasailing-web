@@ -397,3 +397,6 @@ details.faq p{color:var(--soft);margin-top:6px}
   .mbar .btn{min-height:46px;padding:0 22px;white-space:nowrap}
   body:has(.mbar) .foot{padding-bottom:76px}
 }
+
+/* Burbuja de WhatsApp escondida (celular: arriba del todo o sobre un precio) */
+.wafloat{transition:opacity .2s,transform .2s}.wafloat.wa-off{opacity:0;transform:scale(.6);pointer-events:none}

@@ -185,6 +185,20 @@ const ld = {
         };
         document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();
       })();
+      // Burbuja de WhatsApp en el celular: aparece después de bajar un poco y se esconde cuando
+      // un precio (.price) pasa por la esquina de abajo, para no taparlo.
+      {
+        const wa = document.querySelector('.wafloat'), prices = [...document.querySelectorAll('.price')];
+        const mq = matchMedia('(max-width:760px)');
+        const check = () => {
+          if (!wa) return;
+          if (!mq.matches) { wa.classList.remove('wa-off'); return; }
+          const H = innerHeight, zone = H - 90;  // franja de abajo donde está la burbuja
+          const covered = prices.some((p) => { const r = p.getBoundingClientRect(); return r.bottom > zone && r.top < H; });
+          wa.classList.toggle('wa-off', scrollY < 250 || covered);
+        };
+        addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
+      }
       // Menú del celular (☰)
       {
         const top = document.querySelector('header.top'), bt = top && top.querySelector('.burger');
