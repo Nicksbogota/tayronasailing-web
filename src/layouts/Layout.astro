@@ -110,7 +110,7 @@ const ld = {
   <script is:inline>
     {
       const root = document.documentElement;
-      const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = () => root.dataset.theme === 'dark'; // claro por defecto, aunque el celular esté en modo oscuro
       const paint = () => root.classList.toggle('is-dark', isDark());
       document.getElementById('theme').addEventListener('click', () => {
         const next = isDark() ? 'light' : 'dark';
@@ -118,7 +118,6 @@ const ld = {
         try { localStorage.setItem('theme', next); } catch (e) {}
         paint();
       });
-      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
       paint();
       // Galerías: flechas en la fila de miniaturas (solo si no caben) y en la foto grande (anterior/siguiente).
       (() => {

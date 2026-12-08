@@ -14,7 +14,7 @@ LAYOUT: bandas de color a todo el ancho; títulos a la izquierda; tarjetas de to
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{--bg:#07202d;--ink:#e9f2f5;--soft:#a9c0ca;--panel:#0c2e40;--line:#1d4559;--tbc:#4a3c0d;--tbcInk:#ffe08a;--sandbg:#1a2f38;--tagInk:var(--turq);color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#07202d;--ink:#e9f2f5;--soft:#a9c0ca;--panel:#0c2e40;--line:#1d4559;--tbc:#4a3c0d;--tbcInk:#ffe08a;--sandbg:#1a2f38;--tagInk:var(--turq);color-scheme:dark}}
+/* Tema claro siempre por defecto (8 dic, decisión de Nick); el oscuro solo si la persona toca la luna. */
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}

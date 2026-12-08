@@ -28,7 +28,7 @@ const src = boxUrl({ product, option, tabs, lang: widgetLang(lang) });
     });
     const sync = () => {
       const r = document.documentElement;
-      const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      const dark = r.dataset.theme === 'dark';
       document.querySelectorAll('.reserva iframe').forEach((f) => { try { f.contentWindow.postMessage({ type: 'ts-theme', dark }, '*'); } catch (e) {} });
     };
     if (!window.__tsReserva) {
@@ -52,7 +52,6 @@ const src = boxUrl({ product, option, tabs, lang: widgetLang(lang) });
       addEventListener('resize', stick);
       addEventListener('load', stick);
       new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
     }
     document.querySelectorAll('.reserva iframe').forEach((f) => f.addEventListener('load', () => { sync(); window.__tsStick(); }));
     window.__tsStick();
