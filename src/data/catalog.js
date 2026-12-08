@@ -4,13 +4,17 @@
 //   y para la vista previa). Se puede refrescar copiando el JSON de /api/public/operators/tayrona-sailing/catalog.
 import local from './catalog.json';
 import { day } from '../i18n/ui.js';
+import { localizePhotos } from './fotos.js';
 
 async function load() {
   const url = process.env.TRAVESIA_CATALOG_URL;
   if (!url) return local;
   const r = await fetch(url);
   if (!r.ok) throw new Error(`No pude leer el catálogo de Travesía (${r.status}) en ${url}`);
-  return r.json();
+  const cat = await r.json();
+  // Fotos dentro de la web: se copian al publicar (ver fotos.js). Solo al construir, no en `astro dev`.
+  if (import.meta.env.PROD && process.env.COPY_PHOTOS !== '0') await localizePhotos(cat, new URL(url).origin + '/');
+  return cat;
 }
 
 export const catalog = await load();
