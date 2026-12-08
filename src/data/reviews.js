@@ -48,7 +48,7 @@ async function load() {
           author: v.authorAttribution?.displayName || 'Cliente de Google',
           authorUrl: v.authorAttribution?.uri || null,
           rating: v.rating ?? 5,
-          when: v.relativePublishTimeDescription || '',
+          when: v.relativePublishTimeDescription || '', published: v.publishTime || null,
           text: (v.text?.text || v.originalText?.text).trim(),
           url: v.googleMapsUri || null,
         })),

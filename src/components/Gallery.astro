@@ -18,7 +18,7 @@ const shown = compact ? photos.slice(0, 5) : photos;
       <div class="thumbs">
         {shown.map((ph, i) => (compact && link && i === shown.length - 1 && photos.length > shown.length
           ? <a class="more" href={link}><img src={ph.url} alt="" loading="lazy" /><span>+{photos.length - shown.length + 1}</span></a>
-          : <button type="button" class={i ? '' : 'on'} data-i={i} aria-label={`${U.photo} ${i + 1}`}><img src={ph.url} alt="" loading="lazy" /></button>))}
+          : <button type="button" class={i ? '' : 'on'} data-i={i} aria-label={`${U.photo} ${i + 1}`}><img src={ph.url} alt={ph.alt ? `${ph.alt} (${i + 1})` : ''} loading="lazy" /></button>))}
       </div>
     )}
     <script type="application/json" set:html={JSON.stringify(photos).replace(/</g, '\\u003c')} />

@@ -3,6 +3,7 @@
 // Los textos fijos (títulos, botones, etiquetas) están en src/i18n/ui.js.
 import { catalog, tx, priceOf, resource, seasonsFor, safeSlug } from './catalog.js';
 import { t as ui, money, time, hours, dur } from '../i18n/ui.js';
+import { GOOGLE_PROFILE_URL } from './reviews.js';
 
 const op = catalog.operator;
 const cache = {};
@@ -19,6 +20,9 @@ export function siteFor(L = 'es') {
     place: tx(op.meeting_point.instructions, L).split('.')[0],
     meeting: tx(op.meeting_point.instructions, L),
     cancelHours: op.free_cancellation_hours ?? 24,
+    geo: op.meeting_point?.lat && op.meeting_point?.lng ? { lat: op.meeting_point.lat, lng: op.meeting_point.lng } : null,
+    // Perfiles públicos (datos estructurados «sameAs»). Agregar TripAdvisor y Facebook cuando Nick pase las direcciones.
+    sameAs: ['https://www.instagram.com/tayronasailing/', GOOGLE_PROFILE_URL],
   };
 
   const fleet = catalog.resources.map((r) => ({
@@ -30,7 +34,7 @@ export function siteFor(L = 'es') {
     // Galería del barco: su foto + todas las fotos de las experiencias de ese barco en Travesía (sin repetir).
     // Para cambiarlas, se editan las fotos de sus experiencias en el panel de Travesía.
     photos: [...new Map([...(r.photos || []), ...catalog.products.flatMap((p) => p.options.filter((o) => o.resource === r.id).flatMap((o) => o.photos || []))]
-      .map((x) => [x.url, { url: x.url, alt: tx(x.alt, L) || r.name }])).values()],
+      .map((x) => [x.url, { url: x.url, alt: tx(x.alt, L) || `${T.fleet.sailboat(r.name)} · Santa Marta` }])).values()],
   }));
 
   const photosOf = (arr) => [...(arr || [])].sort((a, b) => (b.cover ? 1 : 0) - (a.cover ? 1 : 0)).map((x) => ({ url: x.url, alt: tx(x.alt, L) || '' }));
@@ -73,7 +77,7 @@ export function siteFor(L = 'es') {
       kindKey, kind: T.kind[kindKey],
       boatLabel: tx(shared.boat_label, L), pax: shared.capacity ?? mainCapacity,
       start: time(p.start_time, L),
-      duration: T.duration(hours(p.duration_min, L), time(p.start_time, L)),
+      duration: T.duration(hours(p.duration_min, L), time(p.start_time, L)), durationMin: p.duration_min || null,
       lead: tx(p.summary, L), description: tx(p.description, L), highlight: tx(p.highlight, L), highlights: list(p.highlights),
       box: { product: p.id },
       from: sp.adult, unit: T.unit.adult,
@@ -91,7 +95,7 @@ export function siteFor(L = 'es') {
       includes: list(p.includes), excludes: list(p.excludes), bring: list(p.bring), notices: list(p.notices),
       faqs: list(p.faqs).map((f) => [f.q, f.a]),
       // Lo que muestra el modo viajero de Travesía
-      eyebrow: [p.place, p.destination, p.category].map((x) => tx(x, L)).filter(Boolean).join(' · ') || op.city || null,
+      eyebrow: ((xs) => xs.filter((x, i) => !xs.some((y, j) => j !== i && y.length > x.length && y.toLowerCase().includes(x.toLowerCase()))))([p.place, p.destination, p.category].map((x) => tx(x, L)).filter(Boolean)).join(' · ') || op.city || null,
       badges: E.badges(op.free_cancellation_hours ?? 24).filter(Boolean),
       facts: factList(optFacts(shared, p, priv.length > 0), langs),
       checkin: tx(p.checkin, L), requirements: tx(p.requirements, L), restrictions: tx(p.restrictions, L), cancellation: tx(p.cancellation, L),

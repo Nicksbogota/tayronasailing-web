@@ -86,7 +86,7 @@ const es = {
     boatLine: (m, y, n) => `${m}, ${y}. Hasta ${n} personas.`,
     viewing: 'Viendo', seePhotos: 'ver fotos ↑', photo: 'Ver foto',
     cancel: (h) => `Devolución del 100 % si cancelas hasta ${h} horas antes del inicio de la actividad.`, seePolicies: 'Ver políticas',
-    quote: 'Cotizar por WhatsApp', quoteMsg: 'Hola, quiero cotizar: ', reviews: 'Opiniones en Google', others: 'Otros tours',
+    quote: 'Cotizar por WhatsApp', quoteShort: 'Cotizar', inSM: ' en Santa Marta', quoteMsg: 'Hola, quiero cotizar: ', reviews: 'Opiniones en Google', others: 'Otros tours',
     meta: (lead, from, unit) => `${lead} Desde ${from} COP ${unit}. Salida desde la Marina Santa Marta.`,
   },
   priv: {
@@ -198,7 +198,7 @@ const en = {
     boatLine: (m, y, n) => `${m}, ${y}. Up to ${n} guests.`,
     viewing: 'Viewing', seePhotos: 'see photos ↑', photo: 'See photo',
     cancel: (h) => `Full refund if you cancel up to ${h} hours before the activity starts.`, seePolicies: 'See policies',
-    quote: 'Get a quote on WhatsApp', quoteMsg: "Hi, I'd like a quote for: ", reviews: 'Google reviews', others: 'More tours',
+    quote: 'Get a quote on WhatsApp', quoteShort: 'Get a quote', inSM: ' in Santa Marta', quoteMsg: "Hi, I'd like a quote for: ", reviews: 'Google reviews', others: 'More tours',
     meta: (lead, from, unit) => `${lead} From ${from} COP ${unit}. Departs from Santa Marta Marina.`,
   },
   priv: {
@@ -310,7 +310,7 @@ const fr = {
     boatLine: (m, y, n) => `${m}, ${y}. Jusqu’à ${n} personnes.`,
     viewing: 'Vous regardez', seePhotos: 'voir les photos ↑', photo: 'Voir la photo',
     cancel: (h) => `Remboursement intégral en cas d’annulation jusqu’à ${h} heures avant le début de l’activité.`, seePolicies: 'Voir les conditions',
-    quote: 'Demander un devis sur WhatsApp', quoteMsg: 'Bonjour, je souhaite un devis pour : ', reviews: 'Avis Google', others: 'Autres excursions',
+    quote: 'Demander un devis sur WhatsApp', quoteShort: 'Devis', inSM: ' à Santa Marta', quoteMsg: 'Bonjour, je souhaite un devis pour : ', reviews: 'Avis Google', others: 'Autres excursions',
     meta: (lead, from, unit) => `${lead} À partir de ${from} COP ${unit}. Départ de la marina de Santa Marta.`,
   },
   priv: {
@@ -422,7 +422,7 @@ const de = {
     boatLine: (m, y, n) => `${m}, ${y}. Bis zu ${n} Personen.`,
     viewing: 'Du siehst', seePhotos: 'Fotos ansehen ↑', photo: 'Foto ansehen',
     cancel: (h) => `Volle Rückerstattung bei Stornierung bis ${h} Stunden vor Beginn der Aktivität.`, seePolicies: 'Bedingungen ansehen',
-    quote: 'Angebot per WhatsApp anfragen', quoteMsg: 'Hallo, ich möchte ein Angebot für: ', reviews: 'Google-Bewertungen', others: 'Weitere Touren',
+    quote: 'Angebot per WhatsApp anfragen', quoteShort: 'Angebot', inSM: ' in Santa Marta', quoteMsg: 'Hallo, ich möchte ein Angebot für: ', reviews: 'Google-Bewertungen', others: 'Weitere Touren',
     meta: (lead, from, unit) => `${lead} Ab ${from} COP ${unit}. Abfahrt an der Marina Santa Marta.`,
   },
   priv: {

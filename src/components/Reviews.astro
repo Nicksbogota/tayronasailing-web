@@ -8,6 +8,12 @@ const { title = R.title } = Astro.props;
 const g = google;
 const stars = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
 const initial = (s) => s.trim().charAt(0).toUpperCase();
+// Fecha de la reseña en el idioma de la página («hace 3 meses», «3 months ago»…). Google la manda en español.
+const ago = (r) => {
+  if (!r.published) return lang === 'es' ? r.when : '';
+  const days = (Date.now() - Date.parse(r.published)) / 864e5, rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  return days < 30 ? rtf.format(-Math.max(1, Math.round(days / 7)), 'week') : days < 365 ? rtf.format(-Math.round(days / 30), 'month') : rtf.format(-Math.round(days / 365), 'year');
+};
 ---
 <section class="band reviews" aria-labelledby="rev-title">
   <div class="wrap">
@@ -34,7 +40,7 @@ const initial = (s) => s.trim().charAt(0).toUpperCase();
             <blockquote>{r.text}</blockquote>
             <figcaption>
               <span class="rev-av" aria-hidden="true">{initial(r.author)}</span>
-              <span>{r.authorUrl ? <a href={r.authorUrl}>{r.author}</a> : r.author}<small class="soft">{r.when}</small></span>
+              <span>{r.authorUrl ? <a href={r.authorUrl}>{r.author}</a> : r.author}<small class="soft">{ago(r)}</small></span>
             </figcaption>
           </figure>
         ))}

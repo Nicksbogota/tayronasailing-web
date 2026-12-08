@@ -35,7 +35,7 @@ const embedKey = process.env.GOOGLE_MAPS_EMBED_KEY || null;
 const embedSrc = embedKey && q ? `https://www.google.com/maps/embed/v1/place?key=${embedKey}&q=${encodeURIComponent(q)}&zoom=16&language=${lang}` : null;
 const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}` : null;
 ---
-<Layout title={`${t.seoTitle || t.name} | Tayrona Sailing`} description={U.meta(t.lead, cop(t.from), t.unit)} lang={lang} image={photos[0]?.url || null}>
+<Layout title={`${t.seoTitle || t.name}${/santa marta/i.test(t.seoTitle || t.name) ? '' : U.inSM} | Tayrona Sailing`} description={U.meta(t.lead, cop(t.from), t.unit)} lang={lang} image={photos[0]?.url || null}>
   <section class="band exp-band">
     <div class="wrap exp">
       <div class="exp-main">
@@ -138,12 +138,21 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
     </div>
   </section>
   <div id="opiniones"><Reviews title={U.reviews} max={3} lang={lang} /></div>
+  {/* Datos estructurados del tour: nombre, descripción, foto, precio desde (COP), duración y punto de salida */}
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.name, description: t.lead,
+    ...(photos[0] ? { image: photos[0].url.startsWith('http') ? photos[0].url : 'https://www.tayronasailing.com' + photos[0].url } : {}),
+    touristType: 'Sailing', provider: { '@type': 'TravelAgency', name: company.brand, telephone: company.phone, url: 'https://www.tayronasailing.com' },
+    ...(t.durationMin ? { duration: `PT${Math.floor(t.durationMin / 60)}H${t.durationMin % 60 ? (t.durationMin % 60) + 'M' : ''}` } : {}),
+    itinerary: { '@type': 'Place', name: 'Marina Santa Marta', address: { '@type': 'PostalAddress', addressLocality: 'Santa Marta', addressCountry: 'CO' } },
+    ...(t.from > 0 ? { offers: { '@type': 'Offer', price: t.from, priceCurrency: 'COP', availability: 'https://schema.org/InStock', url: 'https://www.tayronasailing.com' + h(`/tours/${t.slug}/`) } } : {}),
+  })} />
   {t.from > 0 && (
     <div class="mbar" id="mbar">
       <span class="p"><small>{T.from}{t.unit ? `, ${t.unit}` : ''}</small><b>{cop(t.from)}</b></span>
       {t.box
         ? <a class="btn primary" href="#reservar">{T.nav.book}</a>
-        : <a class="btn wa" href={`https://wa.me/${company.wa}?text=${encodeURIComponent(U.quoteMsg + t.name)}`}>{U.quote}</a>}
+        : <a class="btn wa" href={`https://wa.me/${company.wa}?text=${encodeURIComponent(U.quoteMsg + t.name)}`}>{U.quoteShort}</a>}
     </div>
   )}
   <script is:inline>

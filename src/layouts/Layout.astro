@@ -5,7 +5,12 @@ import InstagramBanner from '../components/InstagramBanner.astro';
 import { LANGS, NAMES, OG, href, basePath } from '../i18n/ui.js';
 // multi = la página existe en todos los idiomas (el blog solo está en español).
 // image = foto para la vista previa al compartir (WhatsApp, Facebook…). Debe ser una dirección completa o /fotos/…
-const { title, description, lang = 'es', multi = true, image = null } = Astro.props;
+const { title: rawTitle, description: rawDesc, lang = 'es', multi = true, image: rawImage = null, noindex = false } = Astro.props;
+// Google corta los títulos hacia los 60 caracteres y las descripciones hacia los 158: si no caben, sin «| Tayrona Sailing» y recortada en una palabra.
+const title = rawTitle && rawTitle.length > 62 && rawTitle.endsWith(' | Tayrona Sailing') ? rawTitle.slice(0, -18) : rawTitle;
+const description = rawDesc && rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/[\s,;:.·—-]+\S*$/, '') + '…' : rawDesc;
+// Foto para la vista previa al compartir (WhatsApp, Facebook): la de la página o, si no tiene, la del inicio.
+const image = rawImage || '/fotos/hero.jpg';
 const { company, T } = siteFor(lang);
 const path = Astro.url.pathname;
 const base = basePath(path);
@@ -17,7 +22,10 @@ const other = (l) => href(l, multi ? base : '/');
 const ld = {
   '@context': 'https://schema.org', '@type': 'TravelAgency', name: company.brand, legalName: company.legal,
   url: site, telephone: company.phone, email: company.email,
-  address: { '@type': 'PostalAddress', streetAddress: 'Marina Santa Marta', addressLocality: 'Santa Marta', addressRegion: 'Magdalena', addressCountry: 'CO' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Marina Santa Marta, Muelle Charter', addressLocality: 'Santa Marta', addressRegion: 'Magdalena', addressCountry: 'CO' },
+  ...(company.geo ? { geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng } } : {}),
+  image: site + '/fotos/hero.jpg', logo: site + '/logo.png',
+  sameAs: company.sameAs,
 };
 ---
 <!DOCTYPE html>
@@ -29,7 +37,7 @@ const ld = {
   <meta name="description" content={description} />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <script is:inline>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="canonical" href={site + path} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={site + path} />}
   {multi && <>
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={site + href(l, base)} />)}
     <link rel="alternate" hreflang="x-default" href={site + href('es', base)} />
@@ -37,9 +45,11 @@ const ld = {
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tayrona Sailing" />
+  <meta property="og:url" content={site + path} />
   <meta property="og:locale" content={OG[lang]} />
-  {image && <meta property="og:image" content={image.startsWith('http') ? image : site + image} />}
-  {image && <meta name="twitter:card" content="summary_large_image" />}
+  <meta property="og:image" content={image.startsWith('http') ? image : site + image} />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
