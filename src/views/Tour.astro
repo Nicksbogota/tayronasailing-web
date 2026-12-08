@@ -132,6 +132,8 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
             <p class="soft small" style="margin:0">{T.from}, {t.unit}</p>
             <p class="big" style="margin:0 0 12px">{cop(t.from)} {lang === 'es' && <span class="small soft">COP</span>}</p>
             <a class="btn wa" style="width:100%" href={`https://wa.me/${company.wa}?text=${encodeURIComponent(U.quoteMsg + t.name)}`}>{U.quote}</a>
+            {/* Segunda vía para cotizar (los agentes de IA no pueden usar WhatsApp) */}
+            <Fragment set:html={`<!--email_off--><a class="btn" style="width:100%;margin-top:8px" href="mailto:${company.email}?subject=${encodeURIComponent(U.quoteMsg + t.name)}&body=${encodeURIComponent(U.quoteBody)}">${U.quoteMail}</a><!--/email_off-->`} />
           </>
         )}
       </aside>
