@@ -1,0 +1,18 @@
+---
+// Página de error. Cloudflare Pages la sirve con código 404 para cualquier dirección que no exista,
+// en vez de mostrar el inicio (Google contaba esas direcciones como páginas falsas).
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Página no encontrada | Tayrona Sailing" description="Esta página no existe. Mira nuestros paseos en velero por Santa Marta y el Parque Tayrona." multi={false}>
+  <section class="band">
+    <div class="wrap post" style="text-align:center;margin:0 auto">
+      <h1>Esta página no existe</h1>
+      <p class="soft">Puede que la dirección haya cambiado con nuestra web nueva.</p>
+      <p style="margin-top:24px">
+        <a class="btn primary" href="/tours/">Ver tours y reservar</a>
+        <a class="btn" href="/" style="margin-left:8px">Ir al inicio</a>
+      </p>
+      <p class="soft small" style="margin-top:40px" lang="en">Page not found · <a href="/en/tours/">See our sailing tours</a></p>
+    </div>
+  </section>
+</Layout>

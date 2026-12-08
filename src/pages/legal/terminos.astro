@@ -1,0 +1,53 @@
+---
+// Términos y condiciones del servicio. Las reglas de reserva, cancelación, clima y a bordo salen del
+// catálogo de Travesía (las mismas de /preguntas/#politicas), así nunca se contradicen. Solo en español.
+import Layout from '../../layouts/Layout.astro';
+import { company, policies, rules, closures } from '../../data/site.js';
+const VIGENTE = '8 de diciembre de 2026';
+---
+<Layout title="Términos y condiciones | Tayrona Sailing" description={`Condiciones para reservar y navegar con ${company.brand}: pago, cancelación, clima y reglas a bordo.`} multi={false}>
+  <article class="band">
+    <div class="wrap post">
+      <h1>Términos y condiciones</h1>
+      <p class="soft">Vigentes desde el {VIGENTE}.</p>
+
+      <h2>1. Quiénes somos</h2>
+      <p>{company.brand} es la marca de <strong>{company.legal}</strong>, NIT {company.nit}, prestador de servicios turísticos con Registro Nacional de Turismo {company.rnt}, con base en la Marina Santa Marta (Santa Marta, Colombia). Contacto: {company.phone} · <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+
+      <h2>2. Reserva y pago</h2>
+      <ul>
+        {policies.booking.map((x) => <li>{x}</li>)}
+        <li>Los precios están en pesos colombianos (COP). El valor en dólares que se muestra es aproximado; tu banco puede aplicar su propia tasa y comisiones.</li>
+      </ul>
+
+      <h2>3. Cancelaciones y reembolsos</h2>
+      <ul>{policies.cancellation.map((x) => <li>{x}</li>)}</ul>
+
+      <h2>4. Clima, cierres y seguridad</h2>
+      <ul>
+        {policies.weather.map((x) => <li>{x}</li>)}
+        {closures && <li>{closures}</li>}
+        <li>El capitán puede cambiar la ruta, el horario o el destino, o suspender el paseo, por seguridad o por orden de la autoridad marítima.</li>
+      </ul>
+
+      <h2>5. A bordo</h2>
+      <ul>
+        {rules.map((r) => <li>{r}</li>)}
+        <li>Los menores de edad navegan siempre acompañados por un adulto responsable.</li>
+        <li>Si tienes alguna condición de salud, embarazo o movilidad reducida, avísanos antes de reservar para confirmar que el paseo es adecuado para ti.</li>
+      </ul>
+
+      <h2>6. Ingreso a la Marina</h2>
+      <p>La Marina Santa Marta exige registrar a cada pasajero con su documento de identidad para entregarle el código QR de ingreso. Debes llegar a la hora indicada en tu confirmación.</p>
+
+      <h2>7. Datos personales</h2>
+      <p>Tratamos tus datos según nuestra <a href="/legal/privacidad/">política de tratamiento de datos personales</a>.</p>
+
+      <h2>8. Quejas y reclamos</h2>
+      <p>Escríbenos por WhatsApp al {company.phone} o a <a href={`mailto:${company.email}`}>{company.email}</a>. Respondemos en máximo 15 días hábiles. También puedes acudir a la Superintendencia de Industria y Comercio.</p>
+
+      <h2>9. Protección de menores</h2>
+      <p>En cumplimiento de la Ley 679 de 2001 y la Ley 1336 de 2009, rechazamos la explotación, la pornografía, el turismo sexual y toda forma de abuso sexual con menores de edad. Estas conductas son sancionadas penal y administrativamente en Colombia.</p>
+    </div>
+  </article>
+</Layout>

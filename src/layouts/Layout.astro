@@ -87,6 +87,16 @@ const ld = {
         <h3>{T.foot.explore}</h3>
         <ul>{nav.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a href={h('/preguntas/#politicas')}>{T.foot.policies}</a></li></ul>
       </div>
+      <div>
+        <h3>{T.foot.legal}</h3>
+        <ul>
+          <li><a href="/legal/terminos/" hreflang="es">{T.foot.terms}{T.foot.esOnly}</a></li>
+          <li><a href="/legal/privacidad/" hreflang="es">{T.foot.privacy}{T.foot.esOnly}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="small minors">{T.foot.minors}</p>
     </div>
   </footer>
   <a class="wafloat" href={`https://wa.me/${company.wa}`} aria-label="WhatsApp">

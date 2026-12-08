@@ -1,0 +1,67 @@
+---
+// Política de tratamiento de datos personales (Ley 1581 de 2012 y Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015).
+// Solo en español. Si cambian los datos de contacto en Travesía, se actualizan solos aquí.
+import Layout from '../../layouts/Layout.astro';
+import { company } from '../../data/site.js';
+const VIGENTE = '8 de diciembre de 2026';
+---
+<Layout title="Política de tratamiento de datos personales | Tayrona Sailing" description={`Cómo ${company.legal} recoge, usa y protege tus datos personales, y cómo ejercer tus derechos.`} multi={false}>
+  <article class="band">
+    <div class="wrap post">
+      <h1>Política de tratamiento de datos personales</h1>
+      <p class="soft">Vigente desde el {VIGENTE}.</p>
+
+      <h2>1. Responsable</h2>
+      <p><strong>{company.legal}</strong> (marca {company.brand}), NIT {company.nit}, RNT {company.rnt}. Domicilio: Marina Santa Marta, Santa Marta, Magdalena, Colombia. Correo: <a href={`mailto:${company.email}`}>{company.email}</a>. Teléfono y WhatsApp: {company.phone}.</p>
+
+      <h2>2. Qué datos recogemos</h2>
+      <ul>
+        <li>Nombre, correo electrónico y número de celular de quien reserva.</li>
+        <li>Nombre, tipo y número de documento de identidad, nacionalidad y edad de cada pasajero, cuando la Marina Santa Marta o la autoridad marítima los exigen para el ingreso y el zarpe.</li>
+        <li>Datos de la reserva y del pago (fecha, tour, valor, medio de pago). Los datos de tarjetas los procesa directamente la pasarela de pago; nosotros no los guardamos.</li>
+        <li>Mensajes que nos envías por WhatsApp, correo o redes sociales.</li>
+      </ul>
+
+      <h2>3. Para qué los usamos</h2>
+      <ul>
+        <li>Confirmar, gestionar, cambiar o cancelar tu reserva y enviarte la información del paseo.</li>
+        <li>Registrar a los pasajeros para el ingreso a la Marina Santa Marta (código QR) y la lista de zarpe ante la Capitanía de Puerto (DIMAR).</li>
+        <li>Cobrar, emitir la factura electrónica y hacer reembolsos.</li>
+        <li>Atender preguntas, quejas y reclamos, y pedirte tu opinión sobre el servicio.</li>
+        <li>Cumplir obligaciones legales, contables y tributarias.</li>
+        <li>Solo si lo autorizas aparte: enviarte promociones y novedades. Puedes pedir que paremos en cualquier momento.</li>
+      </ul>
+
+      <h2>4. Con quién los compartimos</h2>
+      <p>Solo con quien lo necesita para prestar el servicio o por obligación legal: la Marina Santa Marta, la Capitanía de Puerto de Santa Marta (DIMAR) y otras autoridades que lo pidan; la pasarela de pago; nuestro proveedor de facturación electrónica; el sistema de reservas que usamos (Viajo Colombia), y la agencia o plataforma por la que hayas reservado, si es el caso. Algunos de estos proveedores guardan información en servidores fuera de Colombia, con medidas de seguridad adecuadas. No vendemos tus datos.</p>
+
+      <h2>5. Datos de niños, niñas y adolescentes</h2>
+      <p>Los datos de menores de edad los entrega su madre, padre o representante legal, y solo los usamos para el registro de pasajeros y la seguridad del paseo, respetando su interés superior.</p>
+
+      <h2>6. Tus derechos</h2>
+      <p>Como titular de los datos puedes, de forma gratuita:</p>
+      <ul>
+        <li>Conocer, actualizar y rectificar tus datos.</li>
+        <li>Pedir prueba de la autorización que nos diste.</li>
+        <li>Saber qué uso les hemos dado.</li>
+        <li>Revocar la autorización o pedir que borremos tus datos, cuando no tengamos un deber legal o contractual de conservarlos.</li>
+        <li>Presentar quejas ante la Superintendencia de Industria y Comercio, después de haber hecho tu reclamo ante nosotros.</li>
+      </ul>
+
+      <h2>7. Cómo ejercerlos</h2>
+      <p>Escríbenos a <a href={`mailto:${company.email}`}>{company.email}</a> con tu nombre, tu documento, lo que pides y cómo contactarte.</p>
+      <ul>
+        <li><strong>Consultas:</strong> respondemos en máximo 10 días hábiles. Si no alcanzamos, te avisamos y respondemos en máximo 5 días hábiles más.</li>
+        <li><strong>Reclamos</strong> (corregir, actualizar, borrar o revocar): respondemos en máximo 15 días hábiles. Si no alcanzamos, te avisamos y respondemos en máximo 8 días hábiles más. Si falta información, te la pedimos dentro de los 5 días siguientes.</li>
+      </ul>
+
+      <h2>8. Seguridad y conservación</h2>
+      <p>Protegemos tus datos con medidas técnicas y administrativas razonables y solo los ve el personal que los necesita. Los guardamos mientras sea necesario para las finalidades de arriba y por el tiempo que exigen las normas contables y tributarias.</p>
+
+      <h2>9. Cambios</h2>
+      <p>Si cambiamos esta política, publicamos la nueva versión en esta página con su fecha. Si el cambio afecta las finalidades, te pediremos una nueva autorización.</p>
+
+      <p class="soft small" style="margin-top:32px">Al reservar con nosotros autorizas el tratamiento de tus datos según esta política (Ley 1581 de 2012).</p>
+    </div>
+  </article>
+</Layout>
