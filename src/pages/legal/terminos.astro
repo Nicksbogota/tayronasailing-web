@@ -2,6 +2,7 @@
 // Términos y condiciones del servicio. Las reglas de reserva, cancelación, clima y a bordo salen del
 // catálogo de Travesía (las mismas de /preguntas/#politicas), así nunca se contradicen. Solo en español.
 import Layout from '../../layouts/Layout.astro';
+import Email from '../../components/Email.astro';
 import { company, policies, rules, closures } from '../../data/site.js';
 const VIGENTE = '8 de diciembre de 2026';
 ---
@@ -12,7 +13,7 @@ const VIGENTE = '8 de diciembre de 2026';
       <p class="soft">Vigentes desde el {VIGENTE}.</p>
 
       <h2>1. Quiénes somos</h2>
-      <p>{company.brand} es la marca de <strong>{company.legal}</strong>, NIT {company.nit}, prestador de servicios turísticos con Registro Nacional de Turismo {company.rnt}, con base en la Marina Santa Marta (Santa Marta, Colombia), domicilio en la Carrera 1B # 26A-109. Contacto: {company.phone} · <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+      <p>{company.brand} es la marca de <strong>{company.legal}</strong>, NIT {company.nit}, prestador de servicios turísticos con Registro Nacional de Turismo {company.rnt}, con base en la Marina Santa Marta (Santa Marta, Colombia), domicilio en la Carrera 1B # 26A-109. Contacto: {company.phone} · <Email email={company.email} />.</p>
 
       <h2>2. Reserva y pago</h2>
       <ul>
@@ -44,7 +45,7 @@ const VIGENTE = '8 de diciembre de 2026';
       <p>Tratamos tus datos según nuestra <a href="/legal/privacidad/">política de tratamiento de datos personales</a>.</p>
 
       <h2>8. Quejas y reclamos</h2>
-      <p>Escríbenos por WhatsApp al {company.phone} o a <a href={`mailto:${company.email}`}>{company.email}</a>. Respondemos en máximo 15 días hábiles. También puedes acudir a la Superintendencia de Industria y Comercio.</p>
+      <p>Escríbenos por WhatsApp al {company.phone} o a <Email email={company.email} />. Respondemos en máximo 15 días hábiles. También puedes acudir a la Superintendencia de Industria y Comercio.</p>
 
       <h2>9. Protección de menores</h2>
       <p>En cumplimiento de la Ley 679 de 2001 y la Ley 1336 de 2009, rechazamos la explotación, la pornografía, el turismo sexual y toda forma de abuso sexual con menores de edad. Estas conductas son sancionadas penal y administrativamente en Colombia.</p>

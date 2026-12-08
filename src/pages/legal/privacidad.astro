@@ -2,6 +2,7 @@
 // Política de tratamiento de datos personales (Ley 1581 de 2012 y Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015).
 // Solo en español. Si cambian los datos de contacto en Travesía, se actualizan solos aquí.
 import Layout from '../../layouts/Layout.astro';
+import Email from '../../components/Email.astro';
 import { company } from '../../data/site.js';
 const VIGENTE = '8 de diciembre de 2026';
 ---
@@ -12,7 +13,7 @@ const VIGENTE = '8 de diciembre de 2026';
       <p class="soft">Vigente desde el {VIGENTE}.</p>
 
       <h2>1. Responsable</h2>
-      <p><strong>{company.legal}</strong> (marca {company.brand}), NIT {company.nit}, RNT {company.rnt}. Domicilio: Carrera 1B # 26A-109, Santa Marta, Magdalena, Colombia. Correo: <a href={`mailto:${company.email}`}>{company.email}</a>. Teléfono y WhatsApp: {company.phone}.</p>
+      <p><strong>{company.legal}</strong> (marca {company.brand}), NIT {company.nit}, RNT {company.rnt}. Domicilio: Carrera 1B # 26A-109, Santa Marta, Magdalena, Colombia. Correo: <Email email={company.email} />. Teléfono y WhatsApp: {company.phone}.</p>
 
       <h2>2. Qué datos recogemos</h2>
       <ul>
@@ -50,7 +51,7 @@ const VIGENTE = '8 de diciembre de 2026';
       </ul>
 
       <h2>7. Cómo ejercerlos</h2>
-      <p>Escríbenos a <a href={`mailto:${company.email}`}>{company.email}</a> con tu nombre, tu documento, lo que pides y cómo contactarte.</p>
+      <p>Escríbenos a <Email email={company.email} /> con tu nombre, tu documento, lo que pides y cómo contactarte.</p>
       <ul>
         <li><strong>Consultas:</strong> respondemos en máximo 10 días hábiles. Si no alcanzamos, te avisamos y respondemos en máximo 5 días hábiles más.</li>
         <li><strong>Reclamos</strong> (corregir, actualizar, borrar o revocar): respondemos en máximo 15 días hábiles. Si no alcanzamos, te avisamos y respondemos en máximo 8 días hábiles más. Si falta información, te la pedimos dentro de los 5 días siguientes.</li>

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { siteFor } from '../data/site.js';
 import InstagramBanner from '../components/InstagramBanner.astro';
+import Email from '../components/Email.astro';
 import { LANGS, NAMES, OG, href, basePath } from '../i18n/ui.js';
 // multi = la página existe en todos los idiomas (el blog solo está en español).
 // image = foto para la vista previa al compartir (WhatsApp, Facebook…). Debe ser una dirección completa o /fotos/…
@@ -94,7 +95,7 @@ const ld = {
         <h3>{T.foot.contact}</h3>
         <ul>
           <li><a href={`https://wa.me/${company.wa}`}>WhatsApp {company.phone}</a></li>
-          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li><Email email={company.email} /></li>
           <li>{company.place}</li>
         </ul>
       </div>

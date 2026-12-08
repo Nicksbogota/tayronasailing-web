@@ -1,0 +1,7 @@
+---
+// Correo visible y en el código tal cual (para Google y las IA). Las marcas email_off le dicen a Cloudflare
+// que no lo esconda como «[email protected]» (su «Email Address Obfuscation»).
+const { email } = Astro.props;
+const e = String(email || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+---
+<Fragment set:html={`<!--email_off--><a href="mailto:${e}">${e}</a><!--/email_off-->`} />
