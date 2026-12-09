@@ -10,8 +10,8 @@ const products = Object.fromEntries(catalog.products.map((p) => {
   return [p.id, {
     name: { es: tx(p.name, 'es'), en: tx(p.name, 'en') },
     sub: {
-      es: `${hours(p.duration_min)} · Salida ${fmt12(p.start_time)} desde ${where}`,
-      en: `${hours(p.duration_min).replace(',', '.')} · Departs ${fmt12(p.start_time).replace('a. m.', 'a.m.').replace('p. m.', 'p.m.')} from ${where}`,
+      es: `${hours(p.duration_min)} · Encuentro ${fmt12(p.start_time)} en ${where}`,
+      en: `${hours(p.duration_min).replace(',', '.')} · Meet at ${fmt12(p.start_time).replace('a. m.', 'a.m.').replace('p. m.', 'p.m.')} at ${where}`,
     },
     time: p.start_time,
     shared: { adult: sp.adult, child: sp.child },

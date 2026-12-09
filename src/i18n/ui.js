@@ -72,11 +72,11 @@ const es = {
   from: 'Desde',
   upTo: (n) => `Hasta ${n} personas`,
   upToByBoat: (a, b) => `De ${a} a ${b} personas, según el velero`,
-  duration: (h, t) => `${h} · salida ${t}`,
+  duration: (h, t) => `${h} · encuentro ${t}`,
   row: { adult: 'Compartido · adulto (14+)', child: 'Compartido · niño (3–13)', infant: 'Bebés (menores de 3)', priv: (b, n) => `Privado · ${b}, hasta ${n} personas` },
   free: 'Gratis', na: 'No disponible',
   tour: {
-    boat: 'Embarcación', capacity: 'Capacidad', schedule: 'Horario', departure: 'Salida', marina: 'Marina Santa Marta',
+    boat: 'Embarcación', capacity: 'Capacidad', schedule: 'Horario', departure: 'Encuentro', marina: 'Marina Santa Marta',
     prices: 'Precios', pricesNote: 'Precios en pesos colombianos. Los compartidos son por persona; los privados, por el barco completo.',
     rest: 'el resto del año.', examplePriv: 'Precios de los privados de ejemplo, por confirmar.',
     byBoat: 'Precios por barco', sailboat: 'Velero', day: 'Pasadía', sunset: 'Atardecer',
@@ -91,7 +91,7 @@ const es = {
   },
   priv: {
     name: 'Velero privado', alt: 'Velero privado fondeado en Bahía Concha', lead: 'El velero completo para tu grupo. Escoge el barco según cuántos son.',
-    duration: 'Pasadía o atardecer', or: 'o', line: (h, t) => `${h}, salida ${t}.`,
+    duration: 'Pasadía o atardecer', or: 'o', line: (h, t) => `${h}, encuentro a las ${t}.`,
     includes: ['El barco completo con tripulación', 'Lo mismo que incluye el tour compartido'],
   },
   boats: {
@@ -184,11 +184,11 @@ const en = {
   from: 'From',
   upTo: (n) => `Up to ${n} guests`,
   upToByBoat: (a, b) => `${a} to ${b} guests, depending on the boat`,
-  duration: (h, t) => `${h} · departs ${t}`,
+  duration: (h, t) => `${h} · meet at ${t}`,
   row: { adult: 'Shared · adult (14+)', child: 'Shared · child (3–13)', infant: 'Infants (under 3)', priv: (b, n) => `Private · ${b}, up to ${n} guests` },
   free: 'Free', na: 'Not available',
   tour: {
-    boat: 'Boat', capacity: 'Capacity', schedule: 'Schedule', departure: 'Departure', marina: 'Santa Marta Marina',
+    boat: 'Boat', capacity: 'Capacity', schedule: 'Schedule', departure: 'Meeting time', marina: 'Santa Marta Marina',
     prices: 'Prices', pricesNote: 'Prices in Colombian pesos. Shared trips are per person; private trips are for the whole boat.',
     rest: 'the rest of the year.', examplePriv: 'Private prices are examples, to be confirmed.',
     byBoat: 'Prices per boat', sailboat: 'Sailboat', day: 'Day trip', sunset: 'Sunset',
@@ -203,7 +203,7 @@ const en = {
   },
   priv: {
     name: 'Private sailboat', alt: 'Private sailboat anchored in Bahía Concha', lead: 'The whole sailboat for your group. Choose the boat by group size.',
-    duration: 'Day trip or sunset', or: 'or', line: (h, t) => `${h}, departs ${t}.`,
+    duration: 'Day trip or sunset', or: 'or', line: (h, t) => `${h}, meet at ${t}.`,
     includes: ['The whole boat with crew', 'Everything included in the shared tour'],
   },
   boats: {
@@ -296,11 +296,11 @@ const fr = {
   from: 'À partir de',
   upTo: (n) => `Jusqu’à ${n} personnes`,
   upToByBoat: (a, b) => `De ${a} à ${b} personnes selon le voilier`,
-  duration: (h, t) => `${h} · départ ${t}`,
+  duration: (h, t) => `${h} · rendez-vous ${t}`,
   row: { adult: 'Partagé · adulte (14+)', child: 'Partagé · enfant (3–13)', infant: 'Bébés (moins de 3 ans)', priv: (b, n) => `Privé · ${b}, jusqu’à ${n} personnes` },
   free: 'Gratuit', na: 'Non disponible',
   tour: {
-    boat: 'Bateau', capacity: 'Capacité', schedule: 'Horaires', departure: 'Départ', marina: 'Marina de Santa Marta',
+    boat: 'Bateau', capacity: 'Capacité', schedule: 'Horaires', departure: 'Rendez-vous', marina: 'Marina de Santa Marta',
     prices: 'Tarifs', pricesNote: 'Tarifs en pesos colombiens. Les sorties partagées sont par personne ; les privées, pour le bateau entier.',
     rest: 'le reste de l’année.', examplePriv: 'Tarifs privés donnés à titre d’exemple, à confirmer.',
     byBoat: 'Tarifs par bateau', sailboat: 'Voilier', day: 'Journée', sunset: 'Coucher de soleil',
@@ -315,7 +315,7 @@ const fr = {
   },
   priv: {
     name: 'Voilier privé', alt: 'Voilier privé au mouillage à Bahía Concha', lead: 'Le voilier entier pour votre groupe. Choisissez le bateau selon le nombre de personnes.',
-    duration: 'Journée ou coucher de soleil', or: 'ou', line: (h, t) => `${h}, départ ${t}.`,
+    duration: 'Journée ou coucher de soleil', or: 'ou', line: (h, t) => `${h}, rendez-vous à ${t}.`,
     includes: ['Le bateau entier avec équipage', 'Tout ce qui est inclus dans la sortie partagée'],
   },
   boats: {
@@ -408,11 +408,11 @@ const de = {
   from: 'Ab',
   upTo: (n) => `Bis zu ${n} Personen`,
   upToByBoat: (a, b) => `${a} bis ${b} Personen, je nach Boot`,
-  duration: (h, t) => `${h} · Abfahrt ${t}`,
+  duration: (h, t) => `${h} · Treffpunkt ${t}`,
   row: { adult: 'Geteilt · Erwachsene (14+)', child: 'Geteilt · Kinder (3–13)', infant: 'Babys (unter 3)', priv: (b, n) => `Privat · ${b}, bis zu ${n} Personen` },
   free: 'Kostenlos', na: 'Nicht verfügbar',
   tour: {
-    boat: 'Boot', capacity: 'Kapazität', schedule: 'Zeiten', departure: 'Abfahrt', marina: 'Marina Santa Marta',
+    boat: 'Boot', capacity: 'Kapazität', schedule: 'Zeiten', departure: 'Treffpunkt', marina: 'Marina Santa Marta',
     prices: 'Preise', pricesNote: 'Preise in kolumbianischen Pesos. Geteilte Touren pro Person, private Touren für das ganze Boot.',
     rest: 'den Rest des Jahres.', examplePriv: 'Privatpreise sind Beispielpreise und noch zu bestätigen.',
     byBoat: 'Preise pro Boot', sailboat: 'Segelboot', day: 'Tagestour', sunset: 'Sonnenuntergang',
@@ -427,7 +427,7 @@ const de = {
   },
   priv: {
     name: 'Privates Segelboot', alt: 'Privates Segelboot vor Anker in Bahía Concha', lead: 'Das ganze Segelboot für deine Gruppe. Wähle das Boot nach Gruppengröße.',
-    duration: 'Tagestour oder Sonnenuntergang', or: 'oder', line: (h, t) => `${h}, Abfahrt ${t}.`,
+    duration: 'Tagestour oder Sonnenuntergang', or: 'oder', line: (h, t) => `${h}, Treffpunkt ${t}.`,
     includes: ['Das ganze Boot mit Crew', 'Alles, was in der geteilten Tour enthalten ist'],
   },
   boats: {
