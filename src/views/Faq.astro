@@ -27,6 +27,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: l
   <section class="band panel" id="politicas">
     <div class="wrap post">
       <h2>{Q.policies}</h2>
+      {policies.arrival.length > 0 && <><h3 id="llegada">{Q.arrival}</h3><ul>{policies.arrival.map((x) => <li>{x}</li>)}</ul></>}
       <h3>{Q.booking}</h3>
       <ul>{policies.booking.map((x) => <li>{x}</li>)}</ul>
       <h3>{Q.cancel}</h3>

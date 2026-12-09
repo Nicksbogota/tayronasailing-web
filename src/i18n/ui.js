@@ -140,7 +140,7 @@ const es = {
   faq: {
     title: 'Preguntas frecuentes y políticas | Tayrona Sailing', desc: 'Todo lo que necesitas saber antes de tu paseo en velero al Tayrona: reservas, pagos, cancelaciones, qué llevar y seguridad.',
     h1: 'Preguntas frecuentes', lead: 'Antes de reservar, revisa también nuestras políticas.',
-    policies: 'Políticas de reserva y cancelación', booking: 'Reservas y pago', cancel: 'Cancelaciones', weather: 'Clima y cierres del parque', onboard: 'A bordo', extras: 'Otros servicios a bordo', from: 'desde ',
+    policies: 'Políticas de reserva y cancelación', arrival: 'Horarios, llegada y abordaje', booking: 'Reservas y pago', cancel: 'Cancelaciones', weather: 'Clima y cierres del parque', onboard: 'A bordo', extras: 'Otros servicios a bordo', from: 'desde ',
   },
   about: {
     title: 'Quiénes somos | Tayrona Sailing, Santa Marta', desc: 'Tayrona Sailing es una empresa de navegantes de Santa Marta que opera tres veleros clásicos al Parque Tayrona.',
@@ -252,7 +252,7 @@ const en = {
   faq: {
     title: 'FAQ and policies | Tayrona Sailing', desc: 'Everything you need to know before your sailing trip to Tayrona: bookings, payments, cancellations, what to bring and safety.',
     h1: 'Frequently asked questions', lead: 'Before booking, please also read our policies.',
-    policies: 'Booking and cancellation policy', booking: 'Bookings and payment', cancel: 'Cancellations', weather: 'Weather and park closures', onboard: 'On board', extras: 'Other services on board', from: 'from ',
+    policies: 'Booking and cancellation policy', arrival: 'Schedule, arrival and boarding', booking: 'Bookings and payment', cancel: 'Cancellations', weather: 'Weather and park closures', onboard: 'On board', extras: 'Other services on board', from: 'from ',
   },
   about: {
     title: 'About us | Tayrona Sailing, Santa Marta', desc: 'Tayrona Sailing is a Santa Marta sailing company running three classic sailboats to Tayrona National Park.',
@@ -364,7 +364,7 @@ const fr = {
   faq: {
     title: 'Questions fréquentes et conditions | Tayrona Sailing', desc: 'Tout ce qu’il faut savoir avant votre sortie en voilier au Tayrona : réservation, paiement, annulation, quoi emporter et sécurité.',
     h1: 'Questions fréquentes', lead: 'Avant de réserver, lisez aussi nos conditions.',
-    policies: 'Conditions de réservation et d’annulation', booking: 'Réservation et paiement', cancel: 'Annulations', weather: 'Météo et fermetures du parc', onboard: 'À bord', extras: 'Autres services à bord', from: 'dès ',
+    policies: 'Conditions de réservation et d’annulation', arrival: 'Horaires, arrivée et embarquement', booking: 'Réservation et paiement', cancel: 'Annulations', weather: 'Météo et fermetures du parc', onboard: 'À bord', extras: 'Autres services à bord', from: 'dès ',
   },
   about: {
     title: 'Qui sommes-nous | Tayrona Sailing, Santa Marta', desc: 'Tayrona Sailing est une entreprise de navigateurs de Santa Marta qui exploite trois voiliers classiques vers le parc Tayrona.',
@@ -476,7 +476,7 @@ const de = {
   faq: {
     title: 'Häufige Fragen und Bedingungen | Tayrona Sailing', desc: 'Alles, was du vor deinem Segeltörn zum Tayrona wissen musst: Buchung, Zahlung, Stornierung, was mitbringen und Sicherheit.',
     h1: 'Häufige Fragen', lead: 'Lies vor der Buchung bitte auch unsere Bedingungen.',
-    policies: 'Buchungs- und Stornobedingungen', booking: 'Buchung und Zahlung', cancel: 'Stornierungen', weather: 'Wetter und Parkschließungen', onboard: 'An Bord', extras: 'Weitere Leistungen an Bord', from: 'ab ',
+    policies: 'Buchungs- und Stornobedingungen', arrival: 'Zeiten, Ankunft und Einschiffung', booking: 'Buchung und Zahlung', cancel: 'Stornierungen', weather: 'Wetter und Parkschließungen', onboard: 'An Bord', extras: 'Weitere Leistungen an Bord', from: 'ab ',
   },
   about: {
     title: 'Über uns | Tayrona Sailing, Santa Marta', desc: 'Tayrona Sailing ist ein Seglerunternehmen aus Santa Marta mit drei klassischen Segelbooten für Törns zum Tayrona-Nationalpark.',
