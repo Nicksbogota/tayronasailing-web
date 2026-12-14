@@ -4,6 +4,8 @@ import { siteFor } from '../data/site.js';
 import InstagramBanner from '../components/InstagramBanner.astro';
 import Email from '../components/Email.astro';
 import { LANGS, NAMES, OG, href, basePath } from '../i18n/ui.js';
+// Visitas (14 dic 2026): conteo propio de Viajo Colombia, sin cookies (Panel › Reportes › Visitas). Mismo servidor que la caja de reserva.
+import { travesiaOrigin, usesTravesiaWidget } from '../data/booking.js';
 // multi = la página existe en todos los idiomas (el blog solo está en español).
 // image = foto para la vista previa al compartir (WhatsApp, Facebook…). Debe ser una dirección completa o /fotos/…
 const { title: rawTitle, description: rawDesc, lang = 'es', multi = true, image: rawImage = null, noindex = false } = Astro.props;
@@ -208,5 +210,6 @@ const ld = {
       document.addEventListener('click', (e) => { const d = document.querySelector('.langs[open]'); if (d && !d.contains(e.target)) d.open = false; });
     }
   </script>
+  {usesTravesiaWidget && travesiaOrigin && <script is:inline src={`${travesiaOrigin}/assets/pulse.js`} data-site="ts" defer></script>}
 </body>
 </html>
