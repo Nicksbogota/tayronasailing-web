@@ -1,0 +1,21 @@
+---
+// Precios de los veleros privados, sacados del catálogo de Travesía al publicar la web.
+// Si Nick cambia una tarifa en Viajo Colombia, Travesía avisa a la web y esta tabla se actualiza sola.
+// Si el precio cambia según la temporada, muestra el rango "desde – hasta".
+import { catalog, priceOf, resource } from '../data/catalog.js';
+import { cop } from '../data/site.js';
+const { slug } = Astro.props;
+const p = catalog.products.find((x) => x.slug === slug);
+const rows = (p?.options || []).filter((o) => o.type === 'per_boat').map((o) => {
+  const r = resource(o.resource) || {};
+  const vals = Object.keys(o.prices || {}).map((s) => priceOf(o, s).boat).filter((n) => n > 0);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  return { name: r.name || o.id, cap: o.capacity || r.capacity, lo, hi };
+}).filter((x) => Number.isFinite(x.lo)).sort((a, b) => a.lo - b.lo);
+---
+{rows.length > 0 ? (
+  <table>
+    <thead><tr><th>Velero</th><th>Precio por barco</th></tr></thead>
+    <tbody>{rows.map((x) => <tr><td>{x.name}{x.cap ? ` (hasta ${x.cap})` : ''}</td><td>{x.lo === x.hi ? cop(x.lo) : `${cop(x.lo)} a ${cop(x.hi)}`}</td></tr>)}</tbody>
+  </table>
+) : <p>Consulta el precio en la página de reserva.</p>}

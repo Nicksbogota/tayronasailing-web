@@ -1,6 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-const posts = Object.values(import.meta.glob('./*.md', { eager: true }));
+// Posts en .md y los pocos en .astro (los que sacan datos del catálogo, p. ej. precios). Sin la portada del blog.
+const posts = Object.entries(import.meta.glob(['./*.md', './*.astro', '!./index.astro'], { eager: true }))
+  .map(([f, m]) => ({ url: m.url || f.replace(/^\.\//, '/blog/').replace(/\.astro$/, ''), frontmatter: m.frontmatter }))
+  .filter((p) => p.frontmatter);
 ---
 <Layout title="Blog: guías para navegar Santa Marta y el Tayrona | Tayrona Sailing" description="Consejos de navegantes para planear tu paseo en velero por Santa Marta y el Parque Tayrona." multi={false}>
   <section class="band">

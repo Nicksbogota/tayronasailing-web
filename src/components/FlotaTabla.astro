@@ -1,0 +1,10 @@
+---
+// Veleros y capacidad, del catálogo de Travesía.
+import { catalog } from '../data/catalog.js';
+const uso = { anna: 'Parejas, familias y grupos pequeños', dragon: 'Grupos medianos', sonata: 'Grupos grandes, empresas, celebraciones' };
+const boats = [...catalog.resources].sort((a, b) => (a.capacity || 0) - (b.capacity || 0));
+---
+<table>
+  <thead><tr><th>Velero</th><th>Hasta</th><th>Ideal para</th></tr></thead>
+  <tbody>{boats.map((b) => <tr><td><b>{b.name}</b></td><td>{b.capacity} personas</td><td>{uso[b.id] || ''}</td></tr>)}</tbody>
+</table>

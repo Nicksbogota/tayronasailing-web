@@ -1,0 +1,43 @@
+---
+// Post del blog en .astro (no .md) para poder mostrar precios y barcos sacados del catálogo de Travesía.
+import Post from '../../layouts/Post.astro';
+import PreciosPrivado from '../../components/PreciosPrivado.astro';
+import FlotaTabla from '../../components/FlotaTabla.astro';
+export const frontmatter = {
+  title: 'Velero privado en Santa Marta, cuánto cuesta y qué incluye',
+  description: 'Precios, capacidad y qué esperar al alquilar un velero solo para tu grupo en Santa Marta, para el día en el Tayrona o el atardecer.',
+  date: '2026-12-14',
+};
+---
+<Post frontmatter={frontmatter}>
+  <p>Alquilar un velero privado es la mejor forma de salir al mar con tu familia, tus amigos o tu equipo de trabajo: el barco, la tripulación y el plan son solo para ustedes. Aquí te contamos cuánto cuesta y qué incluye con nosotros.</p>
+
+  <h2>Nuestros tres veleros</h2>
+  <p>Tenemos tres veleros clásicos de doble mástil. El precio es por barco, no por persona:</p>
+  <FlotaTabla />
+  <p><a href="/flota/">Conoce la flota</a></p>
+
+  <h2>Pasadía privada a Bahía Concha (día completo)</h2>
+  <p>Un día en el Parque Tayrona con el barco solo para tu grupo. Salida en la mañana desde la Marina de Santa Marta, navegación por la costa hasta Bahía Concha, tiempo para nadar, snorkel y paddle board, almuerzo y regreso en la tarde.</p>
+  <PreciosPrivado slug="pasadia-velero-bahia-concha" />
+  <p><a href="/tours/pasadia-velero-bahia-concha/">Ver la pasadía y reservar en privado</a></p>
+
+  <h2>Atardecer privado por la bahía</h2>
+  <p>Unas tres horas navegando por la bahía de Santa Marta hasta Taganga, con el atardecer desde el mar y bebidas y snacks a bordo.</p>
+  <PreciosPrivado slug="atardecer-velero-santa-marta" />
+  <p><a href="/tours/atardecer-velero-santa-marta/">Ver el atardecer y reservar en privado</a></p>
+
+  <p><em>Precios en pesos colombianos. El precio final de tu fecha lo ves al reservar.</em></p>
+
+  <h2>¿Privado o compartido?</h2>
+  <ul>
+    <li><strong>Compartido:</strong> pagas por persona y compartes el barco con otros viajeros. Es la mejor opción si son pocos.</li>
+    <li><strong>Privado:</strong> pagas el barco completo. Conviene cuando son un grupo grande, cuando quieren el barco para ustedes o cuando celebran algo.</li>
+  </ul>
+  <p>Haz la cuenta: a partir de cierto número de personas, el privado sale casi igual por persona que el compartido, y el día es solo suyo.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  <p><strong>¿Se puede reservar en línea?</strong> Sí. En la página de cada paseo escoges la opción privada con el velero que quieras, la fecha, y pagas en línea.</p>
+  <p><strong>¿Qué pasa si el clima no deja navegar al Tayrona?</strong> Si la Capitanía de Puerto restringe la navegación al Parque, vamos a bahías cercanas habilitadas. Lee nuestras <a href="/preguntas/#politicas">políticas</a>.</p>
+  <p><strong>¿Puedo celebrar un cumpleaños o una despedida?</strong> Claro. Mira <a href="/blog/celebraciones-en-velero-santa-marta/">nuestra guía para celebraciones en velero</a> y escríbenos por WhatsApp para contarnos qué tienes en mente.</p>
+</Post>
