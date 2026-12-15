@@ -127,7 +127,7 @@ const es = {
   fleet: {
     title: 'Nuestra flota de veleros clásicos | Tayrona Sailing', desc: 'Sonata, Dragon Lady y Anna Lezah: tres veleros clásicos para navegar al Parque Tayrona desde Santa Marta.',
     h1: 'Nuestra flota', lead: 'Tres veleros clásicos, cada uno con su carácter.', see: (n) => `Ver y reservar ${n} privado`,
-    model: 'Modelo', year: 'Año', length: 'Eslora', capacity: 'Capacidad', rig: 'Aparejo', tbc: 'por confirmar', persons: (n) => `${n} personas`, feet: 'pies',
+    model: 'Modelo', year: 'Año', length: 'Eslora', capacity: 'Capacidad', rig: 'Aparejo', tbc: 'por confirmar', persons: (n) => `${n} personas`, feet: 'pies', hullLoa: (h, t) => `${h} pies de casco (${t} con el bauprés)`,
     safetyH: 'Seguridad en todos los barcos', safety: ['Chaleco salvavidas para cada pasajero', 'GPS, radio VHF y luces de navegación', 'Botiquín de primeros auxilios', 'Certificación marítima anual', 'Charla de seguridad antes de zarpar'],
     sailboat: (n) => `Velero ${n}`,
   },
@@ -239,7 +239,7 @@ const en = {
   fleet: {
     title: 'Our fleet of classic sailboats | Tayrona Sailing', desc: 'Sonata, Dragon Lady and Anna Lezah: three classic sailboats to sail to Tayrona National Park from Santa Marta.',
     h1: 'Our fleet', lead: 'Three classic sailboats, each with its own character.', see: (n) => `See and book ${n} privately`,
-    model: 'Model', year: 'Year', length: 'Length', capacity: 'Capacity', rig: 'Rig', tbc: 'to be confirmed', persons: (n) => `${n} guests`, feet: 'ft',
+    model: 'Model', year: 'Year', length: 'Length', capacity: 'Capacity', rig: 'Rig', tbc: 'to be confirmed', persons: (n) => `${n} guests`, feet: 'ft', hullLoa: (h, t) => `${h} ft hull (${t} ft with bowsprit)`,
     safetyH: 'Safety on every boat', safety: ['A life jacket for every guest', 'GPS, VHF radio and navigation lights', 'First aid kit', 'Annual maritime certification', 'Safety briefing before departure'],
     sailboat: (n) => `Sailboat ${n}`,
   },
@@ -351,7 +351,7 @@ const fr = {
   fleet: {
     title: 'Notre flotte de voiliers classiques | Tayrona Sailing', desc: 'Sonata, Dragon Lady et Anna Lezah : trois voiliers classiques pour naviguer jusqu’au parc Tayrona depuis Santa Marta.',
     h1: 'Notre flotte', lead: 'Trois voiliers classiques, chacun avec son caractère.', see: (n) => `Voir et réserver ${n} en privé`,
-    model: 'Modèle', year: 'Année', length: 'Longueur', capacity: 'Capacité', rig: 'Gréement', tbc: 'à confirmer', persons: (n) => `${n} personnes`, feet: 'pieds',
+    model: 'Modèle', year: 'Année', length: 'Longueur', capacity: 'Capacité', rig: 'Gréement', tbc: 'à confirmer', persons: (n) => `${n} personnes`, feet: 'pieds', hullLoa: (h, t) => `${h} pieds de coque (${t} avec le beaupré)`,
     safetyH: 'La sécurité sur tous nos bateaux', safety: ['Un gilet de sauvetage pour chaque passager', 'GPS, radio VHF et feux de navigation', 'Trousse de premiers secours', 'Certification maritime annuelle', 'Consignes de sécurité avant le départ'],
     sailboat: (n) => `Voilier ${n}`,
   },
@@ -463,7 +463,7 @@ const de = {
   fleet: {
     title: 'Unsere Flotte klassischer Segelboote | Tayrona Sailing', desc: 'Sonata, Dragon Lady und Anna Lezah: drei klassische Segelboote für Törns zum Tayrona-Nationalpark ab Santa Marta.',
     h1: 'Unsere Flotte', lead: 'Drei klassische Segelboote, jedes mit eigenem Charakter.', see: (n) => `${n} privat ansehen und buchen`,
-    model: 'Modell', year: 'Baujahr', length: 'Länge', capacity: 'Kapazität', rig: 'Takelage', tbc: 'noch offen', persons: (n) => `${n} Personen`, feet: 'Fuß',
+    model: 'Modell', year: 'Baujahr', length: 'Länge', capacity: 'Kapazität', rig: 'Takelage', tbc: 'noch offen', persons: (n) => `${n} Personen`, feet: 'Fuß', hullLoa: (h, t) => `${h} Fuß Rumpf (${t} mit Bugspriet)`,
     safetyH: 'Sicherheit auf allen Booten', safety: ['Rettungsweste für jeden Gast', 'GPS, UKW-Funk und Navigationslichter', 'Erste-Hilfe-Set', 'Jährliche Schiffszertifizierung', 'Sicherheitseinweisung vor dem Ablegen'],
     sailboat: (n) => `Segelboot ${n}`,
   },

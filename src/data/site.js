@@ -28,7 +28,8 @@ export function siteFor(L = 'es') {
   const fleet = catalog.resources.map((r) => ({
     id: r.id, slug: safeSlug(r.slug, r.name), name: r.name, pax: r.capacity,
     model: r.specs?.model, year: r.specs?.year, rig: r.specs?.rig,
-    length: /^\d+([.,]\d+)?$/.test(String(r.specs?.length ?? '')) ? `${r.specs.length} ${T.fleet.feet}` : r.specs?.length,
+    // Eslora: "51" → "51 pies". "51/58" (casco/total con bauprés) → "51 pies de casco (58 con el bauprés)" en cada idioma.
+    length: ((v) => { const m = v.match(/^(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)$/); return m ? T.fleet.hullLoa(m[1], m[2]) : /^\d+([.,]\d+)?$/.test(v) ? `${v} ${T.fleet.feet}` : r.specs?.length; })(String(r.specs?.length ?? '').trim()),
     note: tx(r.description, L),
     img: r.photos?.find((p) => p.cover)?.url ?? r.photos?.[0]?.url ?? null,
     // Galería del barco: su foto + todas las fotos de las experiencias de ese barco en Travesía (sin repetir).
