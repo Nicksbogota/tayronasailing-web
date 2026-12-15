@@ -25,7 +25,7 @@ La otra forma es llegar navegando a las bahías del parque, sin senderos.
 
 ### Nuestra opción: velero a Bahía Concha
 
-Salimos a las 10:00 a. m. de la Marina de Santa Marta, navegamos cerca de una hora y cuarto hasta Bahía Concha y fondeamos frente a la playa. Hay tiempo para nadar, hacer snorkel y salir en paddle board, con almuerzo a bordo. La entrada al Parque va incluida y regresamos a la marina entre 4:30 y 5:00 p. m.
+Salimos a las 10:00 a. m. de la Marina de Santa Marta, navegamos cerca de una hora y cuarto hasta Bahía Concha y fondeamos frente a la playa. Hay tiempo para nadar, hacer snorkel y salir en paddle board, con almuerzo en la playa o a bordo. La entrada al Parque va incluida y regresamos a la marina entre 4:30 y 5:00 p. m.
 
 [Ver la pasadía en velero](/tours/pasadia-velero-bahia-concha/)
 
@@ -37,7 +37,7 @@ Salimos a las 10:00 a. m. de la Marina de Santa Marta, navegamos cerca de una ho
 | Esfuerzo | Varias horas caminando | Ninguno |
 | Ideal para | Caminantes, quien quiere dormir en el parque | Familias, parejas, grupos, quien quiere un día de mar |
 | Entrada al Parque | Se paga aparte | Incluida con nosotros |
-| Comida | Restaurantes dentro del parque | Almuerzo a bordo |
+| Comida | Restaurantes dentro del parque | Almuerzo incluido |
 | Mal tiempo | Los senderos se embarran | Si cierran el Tayrona al mar, vamos a otra bahía habilitada |
 
 ## ¿Y si tengo tiempo para las dos?
@@ -46,4 +46,4 @@ Mejor. Son experiencias distintas: un día caminando hasta el Cabo San Juan y ot
 
 ## Fechas de cierre
 
-El Parque cierra a la navegación del 1 al 15 de febrero, del 1 al 15 de junio y del 19 de octubre al 2 de noviembre; en esas fechas nuestros veleros van a bahías cercanas habilitadas. Para entrar a pie, revisa las fechas que anuncia Parques Nacionales antes de viajar.
+El Parque cierra a la navegación del 1 al 15 de febrero, del 1 al 15 de junio y del 19 de octubre al 1 de noviembre; en esas fechas nuestros veleros van a bahías cercanas habilitadas. Para entrar a pie, revisa las fechas que anuncia Parques Nacionales antes de viajar.

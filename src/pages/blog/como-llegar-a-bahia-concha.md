@@ -27,8 +27,8 @@ Esta es la forma en que lo hacemos nosotros, y para muchos es lo mejor del día:
 - **Salida:** encuentro a las 9:30 a. m. en el Muelle Charter de la Marina de Santa Marta.
 - **Navegación:** cerca de una hora y cuarto por la costa del Tayrona, viendo desde el mar los cerros y las playas que no se ven desde la carretera.
 - **Llegada:** fondeamos frente a la playa. Bajas nadando o en el bote auxiliar.
-- **En la bahía:** tiempo para nadar, hacer snorkel y salir en paddle board. El almuerzo te espera a bordo.
-- **Regreso:** a las 3:30 p. m. todos a bordo; llegada a la marina entre 4:30 y 5:00 p. m.
+- **En la bahía:** tiempo para nadar, hacer snorkel y salir en paddle board. Almuerzas en la playa o a bordo.
+- **Regreso:** a las 3:20 p. m. todos a bordo; llegada a la marina entre 4:30 y 5:00 p. m.
 - **Entrada al Parque:** va incluida. No pagas nada aparte ni haces fila en la portería.
 
 [Ver la pasadía en velero a Bahía Concha](/tours/pasadia-velero-bahia-concha/)
@@ -40,7 +40,7 @@ Esta es la forma en que lo hacemos nosotros, y para muchos es lo mejor del día:
 | Tiempo de viaje | ~30 min (camino destapado) | ~1 h 15 min navegando |
 | Entrada al Parque | Se paga aparte | Incluida |
 | Límite de visitantes | Hay que madrugar | No haces fila |
-| Comida | La compras allá o la llevas | Almuerzo a bordo incluido |
+| Comida | La compras allá o la llevas | Almuerzo incluido |
 | Snorkel y paddle | Llevas tu equipo o lo alquilas | Incluidos |
 | El camino | Carretera | Parte del paseo |
 
@@ -48,7 +48,7 @@ Si lo que buscas es un día largo de playa y tienes transporte, ve por tierra. S
 
 ## Cuándo no se puede ir
 
-El Parque Tayrona cierra a la navegación del 1 al 15 de febrero, del 1 al 15 de junio y del 19 de octubre al 2 de noviembre. En esas fechas nuestros veleros van a otras bahías habilitadas, como Taganga o Inca Inca. Por tierra, revisa antes las fechas de cierre que anuncia Parques Nacionales.
+El Parque Tayrona cierra a la navegación del 1 al 15 de febrero, del 1 al 15 de junio y del 19 de octubre al 1 de noviembre. En esas fechas nuestros veleros van a otras bahías habilitadas, como Taganga o Inca Inca. Por tierra, revisa antes las fechas de cierre que anuncia Parques Nacionales.
 
 ## Qué llevar
 

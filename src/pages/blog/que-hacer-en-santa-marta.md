@@ -9,7 +9,7 @@ Santa Marta tiene algo que pocas ciudades tienen: en menos de una hora pasas del
 
 ## 1. Navegar hasta el Parque Tayrona
 
-El Tayrona es la razón por la que muchos vienen. Puedes entrar caminando por los senderos o llegar por mar a sus bahías. En velero, el día se va entre la navegación por la costa, el snorkel y la playa, con almuerzo a bordo.
+El Tayrona es la razón por la que muchos vienen. Puedes entrar caminando por los senderos o llegar por mar a sus bahías. En velero, el día se va entre la navegación por la costa, el snorkel y la playa, con almuerzo incluido.
 
 [Pasadía en velero a Bahía Concha](/tours/pasadia-velero-bahia-concha/) · ¿No sabes cuál elegir? Lee [Parque Tayrona en barco o a pie](/blog/parque-tayrona-en-barco-o-a-pie/).
 

@@ -27,6 +27,6 @@ Del 20 de diciembre a mediados de enero, en Semana Santa y en las vacaciones de 
 
 ## Ojo con los cierres del parque
 
-El Parque Tayrona se cierra a la navegación tres veces al año para que el ecosistema descanse: del 1 al 15 de febrero, del 1 al 15 de junio y del 19 de octubre al 2 de noviembre. En esas fechas igual salimos, pero a bahías cercanas habilitadas como Taganga e Inca Inca.
+El Parque Tayrona se cierra a la navegación tres veces al año para que el ecosistema descanse: del 1 al 15 de febrero, del 1 al 15 de junio y del 19 de octubre al 1 de noviembre. En esas fechas igual salimos, pero a bahías cercanas habilitadas como Taganga e Inca Inca.
 
 Si para ti es importante conocer el Tayrona, escoge una fecha fuera de esos cierres.
