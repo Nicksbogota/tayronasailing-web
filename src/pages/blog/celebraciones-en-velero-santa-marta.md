@@ -47,4 +47,6 @@ Mira los precios en nuestra guía de [velero privado en Santa Marta](/blog/veler
 - **Seguridad:** el chaleco salvavidas es obligatorio durante la navegación, y la tripulación manda a bordo.
 - **Clima:** si la Capitanía de Puerto restringe la navegación, te ofrecemos otra fecha. Lee nuestras [políticas](/preguntas/#politicas).
 
-¿Tienes una celebración en mente? Escríbenos por WhatsApp, cuéntanos la fecha, cuántos son y qué quieren celebrar, y te armamos el plan.
+## ¿Quieres algo especial?
+
+Decoración, torta, música o una sorpresa: escríbenos por WhatsApp antes de reservar, cuéntanos la fecha, cuántos son y qué quieren celebrar, y te contamos qué podemos preparar.
