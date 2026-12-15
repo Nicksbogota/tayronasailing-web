@@ -6,6 +6,7 @@ import Email from '../components/Email.astro';
 import { LANGS, NAMES, OG, href, basePath } from '../i18n/ui.js';
 // Visitas (14 dic 2026): conteo propio de Viajo Colombia, sin cookies (Panel › Reportes › Visitas). Mismo servidor que la caja de reserva.
 import { travesiaOrigin, usesTravesiaWidget } from '../data/booking.js';
+import { google } from '../data/reviews.js';
 // multi = la página existe en todos los idiomas (el blog solo está en español).
 // image = foto para la vista previa al compartir (WhatsApp, Facebook…). Debe ser una dirección completa o /fotos/…
 const { title: rawTitle, description: rawDesc, lang = 'es', multi = true, image: rawImage = null, noindex = false } = Astro.props;
@@ -29,6 +30,8 @@ const ld = {
   ...(company.geo ? { geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng } } : {}),
   image: site + '/fotos/hero.jpg', logo: site + '/logo.png',
   sameAs: company.sameAs,
+  // Calificación de Google (la leen ChatGPT, Copilot y Google). Solo si se pudo traer al publicar.
+  ...(google?.rating && google?.count ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: google.rating, reviewCount: google.count, bestRating: 5 } } : {}),
 };
 ---
 <!DOCTYPE html>

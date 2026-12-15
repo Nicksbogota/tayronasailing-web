@@ -156,6 +156,9 @@ details p{margin:10px 0 0}
 .post{max-width:720px}
 .post h2{font-size:28px;margin-top:1.4em}
 .post li{margin-bottom:6px}
+.post table{font-size:15px;margin:16px 0}
+.post td,.post th{padding:10px 8px;vertical-align:top}
+.post th{font-weight:700}
 
 /* pie */
 .foot{background:#06202e;color:#c4d7de;font-size:15px}
@@ -287,6 +290,7 @@ img.photo.tall{aspect-ratio:4/5}
 :root[data-theme=dark] .exp-note b{color:var(--flag)}
 .exp-sec{display:flex;flex-direction:column;gap:10px}
 .exp-sec h2{font-size:21px;font-weight:700;margin:0}
+.exp-sec.lugar h3{font-size:17px;font-weight:700;margin:6px 0 0}
 .exp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}
 .list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .tl{list-style:none;margin:0;padding:0;display:grid}

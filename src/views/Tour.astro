@@ -10,12 +10,14 @@ import Reviews from '../components/Reviews.astro';
 import { siteFor } from '../data/site.js';
 import { travesiaOrigin } from '../data/booking.js';
 import { google } from '../data/reviews.js';
+import { LUGARES } from '../data/lugares.js';
 import { href, LOCALE } from '../i18n/ui.js';
 const { lang = 'es', slug } = Astro.props;
 const { tours, fleet, company, cop, T } = siteFor(lang);
 const U = T.tour, E = T.exp;
 const h = (p) => href(lang, p);
 const t = tours.find((x) => x.slug === slug);
+const lugar = LUGARES[t.slug]?.[lang] || null;
 const others = tours.filter((x) => x.slug !== t.slug).slice(0, 3);
 const opts = t.optionsInfo || null;
 const first = opts ? opts[t.box?.option || 'shared'] || Object.values(opts)[0] : null;
@@ -71,6 +73,11 @@ const openUrl = q ? `https://www.google.com/maps/search/?api=1&query=${encodeURI
         {t.highlight && <div class="exp-note"><b>{E.highlight}</b><span>{t.highlight}</span></div>}
 
         {t.highlights?.length > 0 && <div class="exp-sec"><h2>{E.special}</h2>{t.highlights.map((x) => <p>{x}</p>)}</div>}
+
+        {lugar && <div class="exp-sec lugar"><h2>{lugar.h}</h2>{lugar.p.map((x) => <p>{x}</p>)}
+          <h3>{lugar.h3}</h3><ul class="list">{lugar.li.map(([a, b]) => <li><b>{a}</b> {b}</li>)}</ul>
+          <h3>{lugar.h4}</h3><ul class="list">{lugar.tips.map((x) => <li>{x}</li>)}</ul>
+          {lugar.more && <p><a href={lugar.more[0]}>{lugar.more[1]} →</a></p>}</div>}
 
         {t.schedule?.length > 0 && <div class="exp-sec"><h2>{E.itinerary}</h2><ol class={t.schedule.some(([a]) => String(a).length > 12) ? 'tl stacked' : 'tl'}>{t.schedule.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol></div>}
 
